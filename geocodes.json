@@ -1,0 +1,3817 @@
+{
+ "glenmere-mansion": {
+  "lat": 41.338469,
+  "lng": -74.323968,
+  "label": "Glenmere Mansion, 634, Pine Hill Road, Sugar Loaf Commons, Sugar Loaf, Town of Chester, Or",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "634 Pine Hill Road, Chester, NY 10918, USA",
+  "q": "Glenmere Mansion, Hudson Valley, NY"
+ },
+ "keswick-hall": {
+  "lat": 38.016934,
+  "lng": -78.366386,
+  "label": "Keswick Hall, 701, Club Drive, Keswick, Albemarle County, Virginia, 22947, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "701 Club Drive, Keswick, VA 22947, USA",
+  "q": "Keswick Hall, Charlottesville, VA"
+ },
+ "mount-ida-farm": {
+  "lat": 37.85153,
+  "lng": -78.49428,
+  "label": "37.85153, -78.49428",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "37.85153, -78.49428",
+  "q": "Mount Ida Farm, Charlottesville, VA"
+ },
+ "terra-laguna-beach": {
+  "lat": 33.547908,
+  "lng": -117.782298,
+  "label": "Laguna Festival Arts/Pagent of the Masters, 650, Laguna Canyon Road, Canyon Acres, Laguna ",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "650 Laguna Canyon Rd, Laguna Beach, CA 92651, USA",
+  "q": "Terra Laguna Beach, Laguna Beach, CA"
+ },
+ "ocean-institute": {
+  "lat": 33.461207,
+  "lng": -117.706704,
+  "label": "Ocean Institute, 24200, Dana Point Harbor Drive, South Cove, Dana Point, Orange County, Ca",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "24200 Dana Point Harbor Drive, Dana Point, CA 92629, USA",
+  "q": "Ocean Institute, Laguna Beach, CA"
+ },
+ "seven-degrees": {
+  "lat": 33.550229,
+  "lng": -117.779021,
+  "label": "891, Laguna Canyon Road, Canyon Acres, Laguna Beach, Orange County, California, 92651, Uni",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "891 Laguna Canyon Rd, Laguna Beach, CA 92651, USA",
+  "q": "Seven-Degrees, Laguna Beach, CA"
+ },
+ "silverado-resort": {
+  "lat": 38.34825,
+  "lng": -122.265695,
+  "label": "Silverado Market and Bakery, 1600, Atlas Peak Road, Vichy Springs, Napa County, California",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "1600 Atlas Peak Road, Napa, CA 94558, USA",
+  "q": "Silverado Resort, Napa Valley, CA"
+ },
+ "vintners-resort-vinarosa-resort-and-spa": {
+  "lat": 38.495638,
+  "lng": -122.759428,
+  "label": "Vintners Resort, 4350, Barnes Road, Santa Rosa, Sonoma County, California, 95403, United S",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "4350 Barnes Road, Santa Rosa, CA 95403, USA",
+  "q": "Vintners Resort (Vinarosa Resort & Spa), Napa Valley, CA"
+ },
+ "tre-posti": {
+  "lat": 38.499969,
+  "lng": -122.462929,
+  "label": "641, Main Street, St. Helena, Napa County, California, 94574, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "641 Main St, St Helena, CA 94574, USA",
+  "q": "Tre Posti, Napa Valley, CA"
+ },
+ "l-auberge-de-sedona": {
+  "lat": 34.8687,
+  "lng": -111.759637,
+  "label": "L'Auberge de Sedona, 301, L'Auberge Lane, Uptown Sedona, Sedona, Coconino County, Arizona,",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "301 L'Auberge Lane, Sedona, AZ 86336, USA",
+  "q": "L'Auberge de Sedona, Sedona, AZ"
+ },
+ "blame-her-ranch-ribera": {
+  "lat": 35.267226,
+  "lng": -105.461885,
+  "label": "354 County Road B31a, Ribera, New Mexico, 87560",
+  "source": "manual",
+  "manual": true,
+  "from": "354 County Road B31A, Ribera, NM 87560, USA",
+  "q": "Blame Her Ranch (Ribera), Santa Fe, NM"
+ },
+ "ma-maison": {
+  "lat": 30.252027,
+  "lng": -98.132435,
+  "label": "Ma Maison Wedding & Event Venue, 2550, Bell Springs Road, Dripping Springs, Hays County, T",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "2550 Bell Springs Rd, Dripping Springs, TX 78620, USA",
+  "q": "Ma Maison, Texas Hill Country"
+ },
+ "the-venue-downtown-asheville": {
+  "lat": 35.59653,
+  "lng": -82.551191,
+  "label": "21, North Market Street, Asheville, Buncombe County, North Carolina, 28801, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "21 N Market St, Asheville, NC 28801, USA",
+  "q": "The Venue (downtown Asheville), Asheville, NC"
+ },
+ "savannah-station": {
+  "lat": 32.072607,
+  "lng": -81.102691,
+  "label": "601, Cohen Street, Savannah, Chatham County, Georgia, 31401, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "601 Cohen Street, Savannah, GA 31401, USA",
+  "q": "Savannah Station, Savannah, GA"
+ },
+ "thompson-savannah-by-hyatt": {
+  "lat": 32.077354,
+  "lng": -81.079152,
+  "label": "Bar Julian, 201, Port Street, Eastern Wharf, Savannah, Chatham County, Georgia, 31401, Uni",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "201 Port Street, Savannah, GA 31401, USA",
+  "q": "Thompson Savannah, by Hyatt, Savannah, GA"
+ },
+ "kehoe-iron-works-trustees-garden-incl-charles-h-morris-center": {
+  "lat": 32.076907,
+  "lng": -81.083841,
+  "label": "660, East Broughton Street, Savannah Historic District, Savannah, Chatham County, Georgia,",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "660 E Broughton St, Savannah, GA 31401, USA",
+  "q": "Kehoe Iron Works / Trustees' Garden (incl. Charles H. Morris Center), Savannah, GA"
+ },
+ "the-inn-at-rancho-santa-fe": {
+  "lat": 33.018879,
+  "lng": -117.204941,
+  "label": "The Inn at Rancho Santa Fe, 5951, Linea del Cielo, Rancho Santa Fe, San Diego County, Cali",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "5951 Linea Del Cielo, Rancho Santa Fe, CA 92067, USA",
+  "q": "The Inn at Rancho Santa Fe, San Diego, CA"
+ },
+ "secret-garden-at-rancho-santa-fe": {
+  "lat": 33.021225,
+  "lng": -117.204801,
+  "label": "17025, Avenida de Acacias, Rancho Santa Fe, San Diego County, California, 92067, United St",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "17025 Avenida De Acacias, Rancho Santa Fe, CA 92067, USA",
+  "q": "Secret Garden at Rancho Santa Fe, San Diego, CA"
+ },
+ "chateau-at-incline-village": {
+  "lat": 39.253435,
+  "lng": -119.942306,
+  "label": "Incline Village Golf Courses - Championship Course, 955, Fairway Boulevard, Incline Villag",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "955 Fairway Blvd, Incline Village, NV 89451, USA",
+  "q": "Chateau at Incline Village, Lake Tahoe"
+ },
+ "roundhouse-lodge-whistler-blackcomb": {
+  "lat": 50.11488,
+  "lng": -122.948614,
+  "label": "The Whistler Blackcomb Foundation, 4545, Blackcomb Way, Whistler Base, Blackcomb Base, Whi",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "4545 Blackcomb Way, Whistler, BC V8E 0X9, Canada",
+  "q": "Roundhouse Lodge (Whistler Blackcomb), Whistler, BC"
+ },
+ "hotel-terra-jackson-hole": {
+  "lat": 43.58655,
+  "lng": -110.82895,
+  "label": "43.58655, -110.82895",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "43.58655, -110.82895",
+  "q": "Hotel Terra Jackson Hole, Jackson, WY"
+ },
+ "snake-river-ranch": {
+  "lat": 43.563028,
+  "lng": -110.801609,
+  "label": "5700 Snake River Ranch Rd, Wilson, Wyoming, 83014",
+  "source": "manual",
+  "manual": true,
+  "from": "5700 Snake River Ranch Rd, Wilson, WY 83014, USA",
+  "q": "Snake River Ranch, Jackson, WY"
+ },
+ "rosewood-san-miguel-de-allende": {
+  "lat": 20.909269,
+  "lng": -100.744996,
+  "label": "20.909269, -100.744996",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "20.909269, -100.744996",
+  "q": "Rosewood San Miguel de Allende, San Miguel de Allende, Mexico"
+ },
+ "monticello-montalto": {
+  "lat": 38.00034,
+  "lng": -78.46377,
+  "label": "38.00034, -78.46377",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "38.00034, -78.46377",
+  "q": "Monticello Montalto, Charlottesville, VA"
+ },
+ "uva-venues-alumni-hall-dome-room": {
+  "lat": 38.038206,
+  "lng": -78.508182,
+  "label": "Alumni Hall - University of Virginia, 211, Emmet Street South, Lewis Mountain, Charlottesv",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "211 Emmet Street South, Charlottesville, VA 22903, USA",
+  "q": "UVA venues (Alumni Hall / Dome Room), Charlottesville, VA"
+ },
+ "the-barn-at-smugglers-notch": {
+  "lat": 44.623432,
+  "lng": -72.827163,
+  "label": "55, Stebbins Road, Cambridge, Lamoille County, Vermont, 05464, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "55 Stebbins Rd, Jeffersonville, VT 05464, USA",
+  "q": "The Barn at Smugglers' Notch, Stowe, VT"
+ },
+ "oceancliff": {
+  "lat": 41.464385,
+  "lng": -71.35756,
+  "label": "Ocean Cliff Hotel, 65, Ridge Road, Newport, Newport County, Rhode Island, 02840, United St",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "65 Ridge Rd, Newport, RI 02840, USA",
+  "q": "OceanCliff, Newport, RI"
+ },
+ "banff-park-lodge-resort-hotel-and-conference-centre": {
+  "lat": 51.177411,
+  "lng": -115.574198,
+  "label": "Banff Park Lodge, 201, Lynx Street, Downtown District, Banff, Alberta, T1L 1K5, Canada",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "201 Lynx St, Banff, AB T1L 1K5, Canada",
+  "q": "Banff Park Lodge Resort Hotel & Conference Centre, Banff, AB"
+ },
+ "cipriani-42nd-street": {
+  "lat": 40.75174,
+  "lng": -73.97703,
+  "label": "40.75174, -73.97703",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "40.75174, -73.97703",
+  "q": "Cipriani 42nd Street, Manhattan, NY"
+ },
+ "fairmont-san-francisco": {
+  "lat": 37.79242,
+  "lng": -122.41009,
+  "label": "37.79242, -122.41009",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "37.79242, -122.41009",
+  "q": "Fairmont San Francisco, San Francisco, CA"
+ },
+ "hilton-chicago": {
+  "lat": 41.87252,
+  "lng": -87.62478,
+  "label": "41.87252, -87.62478",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "41.87252, -87.62478",
+  "q": "Hilton Chicago, Chicago, IL"
+ },
+ "liberty-grand-entertainment-complex": {
+  "lat": 43.63138,
+  "lng": -79.42597,
+  "label": "25, British Columbia Road, Fort York-Liberty Village, Spadina—Fort York, Toronto, Ontario,",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "25 British Columbia Rd, Toronto, ON M6K 3C3, Canada",
+  "q": "Liberty Grand Entertainment Complex, Toronto, ON"
+ },
+ "arcadian-loft": {
+  "lat": 43.653625,
+  "lng": -79.382887,
+  "label": "Bay Street, Toronto",
+  "source": "manual",
+  "via": "photon",
+  "manual": true,
+  "from": "401 Bay St, Toronto, ON M5H 2Y4, Canada",
+  "q": "Arcadian Loft, Toronto, ON"
+ },
+ "knox-college-u-of-t": {
+  "lat": 43.661304,
+  "lng": -79.396289,
+  "label": "Knox College Chapel, 59, St. George Street, Downtown, University, University—Rosedale, Tor",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "59 St. George Street, Toronto, ON M5S 2E6, Canada",
+  "q": "Knox College, U of T, Toronto, ON"
+ },
+ "navy-pier-aon-grand-ballroom": {
+  "lat": 41.89163,
+  "lng": -87.60239,
+  "label": "41.89163, -87.60239",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "41.89163, -87.60239",
+  "q": "Navy Pier (Aon Grand Ballroom), Chicago, IL"
+ },
+ "taglyan-cultural-complex": {
+  "lat": 34.092675,
+  "lng": -118.326732,
+  "label": "1201, Vine Street, Hollywood, Los Angeles, Los Angeles County, California, 90038, United S",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "1201 Vine St, Los Angeles, CA 90038, USA",
+  "q": "Taglyan Cultural Complex, Hollywood, CA"
+ },
+ "the-mayflower-hotel-autograph-collection": {
+  "lat": 38.904472,
+  "lng": -77.039289,
+  "label": "The Mayflower Hotel, 1127, Connecticut Avenue Northwest, Golden Triangle, Ward 2, Washingt",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "1127 Connecticut Avenue NW, Washington, DC 20036, USA",
+  "q": "The Mayflower Hotel, Autograph Collection, Washington, DC"
+ },
+ "the-inn-at-new-hyde-park": {
+  "lat": 40.730739,
+  "lng": -73.692006,
+  "label": "214, Jericho Turnpike, Village of New Hyde Park, Town of North Hempstead, Nassau County, N",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "214 Jericho Turnpike, New Hyde Park, NY 11040, USA",
+  "q": "The Inn at New Hyde Park, New Hyde Park, NY"
+ },
+ "embassy-suites-sfo-waterfront": {
+  "lat": 37.591608,
+  "lng": -122.347999,
+  "label": "Embassy Suites San Francisco Airport, 150, Anza Boulevard, Burlingame, San Mateo County, C",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "150 Anza Blvd, Burlingame, CA 94010, USA",
+  "q": "Embassy Suites SFO Waterfront, Burlingame, CA"
+ },
+ "cecil-green-park-house-ubc": {
+  "lat": 49.271377,
+  "lng": -123.257704,
+  "label": "Cecil Green Park House, 6251, Cecil Green Park Road, University of British Columbia, Vanco",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "6251 Cecil Green Park Road, Vancouver, BC V6T 1Z1, Canada",
+  "q": "Cecil Green Park House, UBC, Vancouver, BC"
+ },
+ "raspberry-plain-manor": {
+  "lat": 39.15941,
+  "lng": -77.548252,
+  "label": "",
+  "source": "manual",
+  "via": "photon",
+  "manual": true,
+  "from": "16500 Agape Ln, Leesburg, VA 20176, USA",
+  "q": "Raspberry Plain Manor, Leesburg, VA"
+ },
+ "state-room": {
+  "lat": 42.359678,
+  "lng": -71.056579,
+  "label": "Samuel Adams Taproom, 60, State Street, Dock Square, Downtown, Boston, Suffolk County, Mas",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "60 State Street, Boston, MA 02109, USA",
+  "q": "State Room, Boston, MA"
+ },
+ "four-seasons-hotel-atlanta": {
+  "lat": 33.78632,
+  "lng": -84.38526,
+  "label": "33.78632, -84.38526",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "33.78632, -84.38526",
+  "q": "Four Seasons Hotel Atlanta, Atlanta, GA"
+ },
+ "grand-central-vanderbilt-hall": {
+  "lat": 40.752806,
+  "lng": -73.977179,
+  "label": "Grand Central Terminal, 89, East 42nd Street, Midtown, Manhattan Community Board 5, Manhat",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "89 East 42nd Street, New York, NY 10017, USA",
+  "q": "Grand Central - Vanderbilt Hall, Manhattan, NY"
+ },
+ "doubletree-by-hilton-tarrytown": {
+  "lat": 41.060618,
+  "lng": -73.863331,
+  "label": "Sleepy Hollow Hotel & Conference Center, 455, South Broadway, Village of Tarrytown, Town o",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "455 South Broadway, Tarrytown, NY 10591, USA",
+  "q": "DoubleTree by Hilton Tarrytown, Tarrytown, NY"
+ },
+ "delta-hotels-by-marriott-burnaby-conference-centre": {
+  "lat": 49.256758,
+  "lng": -123.006913,
+  "label": "Grand Villa Casino Hotel and Conference Centre, 4331, Dominion Street, Broadview, Burnaby,",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "4331 Dominion St, Burnaby, BC V5G 1C7, Canada",
+  "q": "Delta Hotels by Marriott Burnaby Conference Centre, Burnaby, BC"
+ },
+ "the-ritz-carlton-atlanta": {
+  "lat": 33.75864,
+  "lng": -84.38716,
+  "label": "33.75864, -84.38716",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "33.75864, -84.38716",
+  "q": "The Ritz-Carlton, Atlanta, Atlanta, GA"
+ },
+ "tribeca-rooftop": {
+  "lat": 40.723434,
+  "lng": -74.008444,
+  "label": "2, Desbrosses Street, Manhattan Community Board 1, Manhattan, New York County, New York, 1",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "2 Desbrosses Street, New York, NY 10013, USA",
+  "q": "Tribeca Rooftop, Manhattan, NY"
+ },
+ "metropolitan-west": {
+  "lat": 40.764251,
+  "lng": -73.997931,
+  "label": "639, West 46th Street, Clinton, Manhattan Community Board 4, Manhattan, New York County, N",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "639 West 46th Street, New York, NY 10036, USA",
+  "q": "Metropolitan West, Manhattan, NY"
+ },
+ "the-clubhouse-at-anaheim-hills": {
+  "lat": 33.843494,
+  "lng": -117.765643,
+  "label": "Anaheim Hills Golf Course, 6501, East Nohl Ranch Road, Anaheim Hills, Anaheim, Orange Coun",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "6501 E Nohl Ranch Road, Anaheim, CA 92807, USA",
+  "q": "The Clubhouse at Anaheim Hills, Anaheim Hills, CA"
+ },
+ "south-seas-island-resort": {
+  "lat": 26.525578,
+  "lng": -82.190744,
+  "label": "5400, South Seas Plantation Road, Captiva, Lee County, Florida, 33924, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "5400 Plantation Rd, Captiva, FL 33924, USA",
+  "q": "South Seas Island Resort, Captiva, FL"
+ },
+ "the-ritz-carlton-sarasota": {
+  "lat": 27.33759,
+  "lng": -82.54904,
+  "label": "27.33759, -82.54904",
+  "source": "manual-coords",
+  "manual": true,
+  "from": "27.33759, -82.54904",
+  "q": "The Ritz-Carlton, Sarasota, Sarasota, FL"
+ },
+ "riverside-grand-ballroom": {
+  "lat": 49.201763,
+  "lng": -123.063555,
+  "label": "Burdette Street, Bridgeport, Richmond, Metro Vancouver Regional District, British Columbia",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "1231 Burdette St, Richmond, BC V6V 2Z2, Canada",
+  "q": "Riverside Grand Ballroom, Richmond, BC"
+ },
+ "the-lodge-at-spruce-peak": {
+  "lat": 44.530125,
+  "lng": -72.781272,
+  "label": "The Lodge at Spruce Peak, Ski Club Lane, Stowe, Lamoille County, Vermont, United States",
+  "source": "nominatim",
+  "q": "The Lodge at Spruce Peak, Stowe, VT"
+ },
+ "topnotch-resort": {
+  "lat": 44.49391,
+  "lng": -72.73918,
+  "label": "Topnotch Resort, 4000, Mountain Road, West Branch, Stowe, Lamoille County, Vermont, 05672,",
+  "source": "nominatim",
+  "q": "Topnotch Resort, Stowe, VT"
+ },
+ "von-trapp-family-lodge-and-resort": {
+  "lat": 44.465437,
+  "lng": -72.745148,
+  "label": "Trapp Family Lodge, Stowe",
+  "source": "photon",
+  "q": "von Trapp Family Lodge & Resort, Stowe, VT"
+ },
+ "boar-s-head-resort": {
+  "lat": 38.048766,
+  "lng": -78.541136,
+  "label": "Boar's Head Resort, 200, Ednam Drive, Ednam Forest, Charlottesville, Albemarle County, Vir",
+  "source": "nominatim",
+  "q": "Boar's Head Resort, Charlottesville, VA"
+ },
+ "pippin-hill-farm-and-vineyards": {
+  "lat": 37.960276,
+  "lng": -78.659937,
+  "label": "Pippin Hill Farm & Vineyards, North Garden",
+  "source": "photon",
+  "q": "Pippin Hill Farm & Vineyards, Charlottesville, VA"
+ },
+ "veritas-vineyard-and-winery": {
+  "lat": 38.015513,
+  "lng": -78.836479,
+  "label": "Veritas Vineyards and Winery, Afton",
+  "source": "photon",
+  "q": "Veritas Vineyard & Winery, Bealeton, VA"
+ },
+ "hyatt-regency-monterey": {
+  "lat": 36.591749,
+  "lng": -121.876986,
+  "label": "Hyatt Regency Monterey Hotel and Spa on Del Monte Golf Course, 1, Old Golf Course Road, De",
+  "source": "nominatim",
+  "q": "Hyatt Regency Monterey, Monterey, CA"
+ },
+ "carmel-valley-ranch": {
+  "lat": 36.51754,
+  "lng": -121.799294,
+  "label": "Carmel Valley Ranch, Club House Road, Monterey County, California, United States",
+  "source": "nominatim",
+  "q": "Carmel Valley Ranch, Monterey, CA"
+ },
+ "barboursville-vineyards": {
+  "lat": 38.160521,
+  "lng": -78.277154,
+  "label": "Barboursville Vineyards Tasting Room, Barboursville",
+  "source": "photon",
+  "q": "Barboursville Vineyards, Charlottesville, VA"
+ },
+ "bernardus-lodge-and-spa": {
+  "lat": 36.501009,
+  "lng": -121.753355,
+  "label": "Bernardus Lodge & Spa, 415, West Carmel Valley Road, Robles Del Rio, Carmel Valley, Monter",
+  "source": "nominatim",
+  "q": "Bernardus Lodge & Spa, Monterey, CA"
+ },
+ "the-inn-at-spanish-bay": {
+  "lat": 36.611725,
+  "lng": -121.942559,
+  "label": "The Inn at Spanish Bay, 2700, 17 Mile Drive, Pacific Grove Acres, Monterey County, Califor",
+  "source": "nominatim",
+  "q": "The Inn at Spanish Bay, Monterey, CA"
+ },
+ "monterey-plaza-hotel-and-spa": {
+  "lat": 36.612045,
+  "lng": -121.897901,
+  "label": "Monterey Plaza Hotel & Spa, 400, Cannery Row, New Monterey, Monterey, Monterey County, Cal",
+  "source": "nominatim",
+  "q": "Monterey Plaza Hotel & Spa, Monterey, CA"
+ },
+ "mission-ranch": {
+  "lat": 36.541645,
+  "lng": -121.921805,
+  "label": "Mission Ranch Carmel, Monterey County, California, United States",
+  "source": "nominatim",
+  "q": "Mission Ranch, Monterey, CA"
+ },
+ "hilton-santa-barbara-beachfront-resort": {
+  "lat": 34.417062,
+  "lng": -119.675738,
+  "label": "Hilton Santa Barbara Beachfront Resort, 633, East Cabrillo Boulevard, Santa Barbara, Santa",
+  "source": "nominatim",
+  "q": "Hilton Santa Barbara Beachfront Resort, Santa Barbara, CA"
+ },
+ "the-ritz-carlton-bacara-santa-barbara": {
+  "lat": 34.434668,
+  "lng": -119.920106,
+  "label": "The Ritz-Carlton Bacara, Santa Barbara, 8301, Hollister Avenue, Goleta, Santa Barbara Coun",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton Bacara Santa Barbara, Goleta, CA"
+ },
+ "folktale-winery-and-vineyards": {
+  "lat": 36.528442,
+  "lng": -121.819547,
+  "label": "Folktale Winery",
+  "source": "photon",
+  "q": "Folktale Winery & Vineyards, Monterey, CA"
+ },
+ "rosewood-miramar-beach": {
+  "lat": 34.421037,
+  "lng": -119.629877,
+  "label": "Rosewood Miramar Beach Hotel, 96, Eucalyptus Lane, Montecito, Santa Barbara County, Califo",
+  "source": "nominatim",
+  "q": "Rosewood Miramar Beach, Santa Barbara, CA"
+ },
+ "montage-laguna-beach": {
+  "lat": 33.514728,
+  "lng": -117.757124,
+  "label": "Montage Laguna Beach, 30801, Wesley Drive, Laguna Beach, Orange County, California, 92651,",
+  "source": "nominatim",
+  "q": "Montage Laguna Beach, Laguna Beach, CA"
+ },
+ "el-encanto-a-belmond-hotel": {
+  "lat": 34.439251,
+  "lng": -119.704416,
+  "label": "Belmond El Encanto Tesla Chargers, Santa Barbara",
+  "source": "photon",
+  "q": "El Encanto a Belmond Hotel, Santa Barbara, CA"
+ },
+ "the-ritz-carlton-laguna-niguel": {
+  "lat": 33.474748,
+  "lng": -117.720127,
+  "label": "The Ritz-Carlton, Laguna Niguel, Ritz Carlton Drive, Niguel Shores, Dana Point, Orange Cou",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton Laguna Niguel, Dana Point, CA"
+ },
+ "the-resort-at-pelican-hill": {
+  "lat": 33.588133,
+  "lng": -117.84357,
+  "label": "The Resort at Pelican Hill, 22701, Pelican Hill Road South, Pelican Crest, Newport Coast, ",
+  "source": "nominatim",
+  "q": "The Resort at Pelican Hill, Newport Coast, CA"
+ },
+ "waldorf-astoria-monarch-beach-resort-and-club": {
+  "lat": 33.482125,
+  "lng": -117.715815,
+  "label": "Waldorf Astoria Monarch Beach, Dana Point",
+  "source": "photon",
+  "q": "Waldorf Astoria Monarch Beach Resort and Club, Dana Point, CA"
+ },
+ "the-ranch-at-laguna-beach": {
+  "lat": 33.512922,
+  "lng": -117.748146,
+  "label": "The Ranch at Laguna Beach, 31106, Pacific Coast Highway, Laguna Beach, Orange County, Cali",
+  "source": "nominatim",
+  "q": "The Ranch at Laguna Beach, Laguna Beach, CA"
+ },
+ "laguna-cliffs-marriott-resort-and-spa": {
+  "lat": 33.464605,
+  "lng": -117.69216,
+  "label": "Laguna Cliffs Marriott Resort & Spa, Dana Point",
+  "source": "photon",
+  "q": "Laguna Cliffs Marriott Resort and Spa, Dana Point, CA"
+ },
+ "surf-and-sand-resort-laguna-beach": {
+  "lat": 33.530696,
+  "lng": -117.773975,
+  "label": "Surf & Sand Laguna Beach, Laguna Beach",
+  "source": "photon",
+  "q": "Surf and Sand Resort Laguna Beach, Laguna Beach, CA"
+ },
+ "casa-romantica-cultural-center-and-gardens": {
+  "lat": 33.422008,
+  "lng": -117.620378,
+  "label": "Casa Romantica Cultural Center and Gardens, San Clemente",
+  "source": "photon",
+  "q": "Casa Romantica Cultural Center and Gardens, Laguna Beach, CA"
+ },
+ "dana-point-yacht-club": {
+  "lat": 33.46071,
+  "lng": -117.704337,
+  "label": "Dana Point Yacht Club, Dana Point",
+  "source": "photon",
+  "q": "Dana Point Yacht Club, Laguna Beach, CA"
+ },
+ "the-meritage-resort-and-spa": {
+  "lat": 38.246115,
+  "lng": -122.274677,
+  "label": "The Meritage Resort and Spa, Napa",
+  "source": "photon",
+  "q": "The Meritage Resort and Spa, Napa Valley, CA"
+ },
+ "carneros-resort-and-spa": {
+  "lat": 38.255708,
+  "lng": -122.335167,
+  "label": "Carneros Resort and Spa",
+  "source": "photon",
+  "q": "Carneros Resort and Spa, Napa Valley, CA"
+ },
+ "the-estate-yountville": {
+  "lat": 38.399828,
+  "lng": -122.360126,
+  "label": "The Estate Yountville, Yountville",
+  "source": "photon",
+  "q": "The Estate Yountville, Napa Valley, CA"
+ },
+ "four-seasons-resort-napa-valley": {
+  "lat": 38.584793,
+  "lng": -122.567908,
+  "label": "Four Seasons Resort and Residences Napa Valley, Calistoga",
+  "source": "photon",
+  "q": "Four Seasons Resort Napa Valley, Napa Valley, CA"
+ },
+ "montage-healdsburg": {
+  "lat": 38.648353,
+  "lng": -122.856938,
+  "label": "Montage Healdsburg, 100, Montage Way, Healdsburg, Sonoma County, California, 95448, United",
+  "source": "nominatim",
+  "q": "Montage Healdsburg, Napa Valley, CA"
+ },
+ "hyatt-regency-sonoma-wine-country": {
+  "lat": 38.435783,
+  "lng": -122.718536,
+  "label": "Hyatt Regency Sonoma Wine Country, Santa Rosa",
+  "source": "photon",
+  "q": "Hyatt Regency Sonoma Wine Country, Napa Valley, CA"
+ },
+ "fairmont-sonoma-mission-inn-and-spa": {
+  "lat": 38.313194,
+  "lng": -122.482546,
+  "label": "Fairmont Sonoma Mission Inn & Spa, Sonoma",
+  "source": "photon",
+  "q": "Fairmont Sonoma Mission Inn & Spa, Napa Valley, CA"
+ },
+ "charles-krug-winery": {
+  "lat": 38.518314,
+  "lng": -122.481485,
+  "label": "Krug Winery, Saint Helena",
+  "source": "photon",
+  "q": "Charles Krug Winery, Napa Valley, CA"
+ },
+ "v-sattui-winery": {
+  "lat": 38.488943,
+  "lng": -122.448564,
+  "label": "V. Sattui Winery, St. Helena",
+  "source": "photon",
+  "q": "V. Sattui Winery, Napa Valley, CA"
+ },
+ "inglenook": {
+  "lat": 38.454346,
+  "lng": -122.431151,
+  "label": "Inglenook, Rutherford",
+  "source": "photon",
+  "q": "Inglenook, Napa Valley, CA"
+ },
+ "kunde-family-winery": {
+  "lat": 38.410389,
+  "lng": -122.539713,
+  "label": "Kunde Family Winery, 9825, Sonoma Highway, Kenwood, Sonoma County, California, 95452, Unit",
+  "source": "nominatim",
+  "q": "Kunde Family Winery, Napa Valley, CA"
+ },
+ "cline-family-cellars": {
+  "lat": 38.213966,
+  "lng": -122.457829,
+  "label": "Cline Cellars",
+  "source": "photon",
+  "q": "Cline Family Cellars, Napa Valley, CA"
+ },
+ "south-coast-winery-resort-and-spa": {
+  "lat": 33.533638,
+  "lng": -117.052062,
+  "label": "South Coast Winery Resort & Spa, 34843, Rancho California Road, Temecula Valley Wine Count",
+  "source": "nominatim",
+  "q": "South Coast Winery Resort & Spa, Temecula, CA"
+ },
+ "paradise-ridge-winery": {
+  "lat": 38.493003,
+  "lng": -122.723769,
+  "label": "Paradise Ridge Winery, 4545, Thomas Lake Harris Drive, Santa Rosa, Sonoma County, Californ",
+  "source": "nominatim",
+  "q": "Paradise Ridge Winery, Napa Valley, CA"
+ },
+ "ponte-winery-ponte-vineyard-inn": {
+  "lat": 33.535529,
+  "lng": -117.051304,
+  "label": "Ponte Vineyard Inn, Temecula",
+  "source": "photon",
+  "q": "Ponte Winery / Ponte Vineyard Inn, Temecula, CA"
+ },
+ "monserate-winery-fallbrook": {
+  "lat": 33.345271,
+  "lng": -117.193801,
+  "label": "Monserate Winery, Fallbrook",
+  "source": "photon",
+  "q": "Monserate Winery (Fallbrook), Temecula, CA"
+ },
+ "fairmont-scottsdale-princess": {
+  "lat": 33.64525,
+  "lng": -111.91803,
+  "label": "Fairmont Scottsdale - Princess, Scottsdale, Maricopa County, Arizona, United States",
+  "source": "nominatim",
+  "q": "Fairmont Scottsdale Princess, Scottsdale, AZ"
+ },
+ "the-phoenician": {
+  "lat": 33.506697,
+  "lng": -111.953331,
+  "label": "The Phoenician Resort, 6000, East Camelback Road, Camelback East, Scottsdale, Maricopa Cou",
+  "source": "nominatim",
+  "q": "The Phoenician, Scottsdale, AZ"
+ },
+ "jw-marriott-camelback-inn-resort-and-spa": {
+  "lat": 33.535387,
+  "lng": -111.964319,
+  "label": "J.W. Marriot Camelback Inn Resort and Spa, Paradise Valley",
+  "source": "photon",
+  "q": "JW Marriott Camelback Inn Resort & Spa, Phoenix / Scottsdale, AZ"
+ },
+ "grand-hyatt-scottsdale-resort-formerly-hyatt-regency-scottsdale-at-gainey-ranch": {
+  "lat": 33.566893,
+  "lng": -111.918258,
+  "label": "Grand Hyatt Scottsdale Resort, Scottsdale",
+  "source": "photon",
+  "q": "Grand Hyatt Scottsdale Resort (formerly Hyatt Regency Scottsdale at Gainey Ranch), Phoenix / Scottsdale, AZ"
+ },
+ "mountain-shadows-resort": {
+  "lat": 33.530378,
+  "lng": -111.963779,
+  "label": "Mountain Shadows Resort Scottsdale, Paradise Valley",
+  "source": "photon",
+  "q": "Mountain Shadows Resort, Phoenix / Scottsdale, AZ"
+ },
+ "omni-scottsdale-resort-and-spa-at-montelucia": {
+  "lat": 33.529412,
+  "lng": -111.972351,
+  "label": "Omni Scottsdale Resort & Spa at Montelucia, Paradise Valley",
+  "source": "photon",
+  "q": "Omni Scottsdale Resort & Spa at Montelucia, Scottsdale, AZ"
+ },
+ "jw-marriott-phoenix-desert-ridge-resort-and-spa": {
+  "lat": 33.683755,
+  "lng": -111.966022,
+  "label": "JW Marriott Phoenix Desert Ridge, Phoenix",
+  "source": "photon",
+  "q": "JW Marriott Phoenix Desert Ridge Resort & Spa, Phoenix, AZ"
+ },
+ "desert-botanical-garden-phoenix": {
+  "lat": 33.461266,
+  "lng": -111.945082,
+  "label": "Desert Botanical Garden, 1201, Camelback East, Scottsdale, Maricopa County, Arizona, 85008",
+  "source": "nominatim",
+  "q": "Desert Botanical Garden (Phoenix), Phoenix, AZ"
+ },
+ "royal-palms-resort-and-spa-phoenix-borderline": {
+  "lat": 33.504774,
+  "lng": -111.968537,
+  "label": "Royal Palms Resort and Spa, Phoenix",
+  "source": "photon",
+  "q": "Royal Palms Resort and Spa (Phoenix - borderline), Phoenix / Scottsdale, AZ"
+ },
+ "el-chorro": {
+  "lat": 33.624721,
+  "lng": -111.942636,
+  "label": "El Pollo Loco, Scottsdale",
+  "source": "photon",
+  "q": "El Chorro, Phoenix / Scottsdale, AZ"
+ },
+ "the-clayton-house": {
+  "lat": 33.490998,
+  "lng": -111.91912,
+  "label": "The Clayton House, Scottsdale",
+  "source": "photon",
+  "q": "The Clayton House, Phoenix / Scottsdale, AZ"
+ },
+ "mccormick-ranch-golf-club": {
+  "lat": 33.549191,
+  "lng": -111.91933,
+  "label": "McCormick Ranch Golf Club, Scottsdale",
+  "source": "photon",
+  "q": "McCormick Ranch Golf Club, Phoenix / Scottsdale, AZ"
+ },
+ "silverleaf-club": {
+  "lat": 33.65587,
+  "lng": -111.858593,
+  "label": "Silverleaf Club, Scottsdale",
+  "source": "photon",
+  "q": "Silverleaf Club, Phoenix / Scottsdale, AZ"
+ },
+ "desert-mountain": {
+  "lat": 33.587232,
+  "lng": -111.809056,
+  "label": "Desert Mountain High School, Scottsdale",
+  "source": "photon",
+  "q": "Desert Mountain, Phoenix / Scottsdale, AZ"
+ },
+ "civana-wellness-resort-carefree": {
+  "lat": 33.822854,
+  "lng": -111.909187,
+  "label": "CIVANA Wellness Resort and Spa, Carefree",
+  "source": "photon",
+  "q": "Civana Wellness Resort (Carefree), Phoenix / Scottsdale, AZ"
+ },
+ "four-seasons-resort-scottsdale-at-troon-north": {
+  "lat": 33.731829,
+  "lng": -111.853856,
+  "label": "Four Seasons Resort Scottsdale at Troon North, 10600, East Crescent Moon Drive, Scottsdale",
+  "source": "nominatim",
+  "q": "Four Seasons Resort Scottsdale at Troon North, Scottsdale, AZ"
+ },
+ "boulders-resort-and-spa-carefree": {
+  "lat": 33.803091,
+  "lng": -111.926173,
+  "label": "Boulders Resort & Spa Scottsdale, Scottsdale",
+  "source": "photon",
+  "q": "Boulders Resort & Spa (Carefree), Phoenix / Scottsdale, AZ"
+ },
+ "hilton-sedona-resort-at-bell-rock": {
+  "lat": 34.774692,
+  "lng": -111.766506,
+  "label": "Hilton Sedona Resort at Bell Rock, 90, Ridge Trail Drive, Village of Oak Creek, Sedona, Ya",
+  "source": "nominatim",
+  "q": "Hilton Sedona Resort at Bell Rock, Sedona, AZ"
+ },
+ "the-scottsdale-resort-and-spa-curio": {
+  "lat": 33.5487,
+  "lng": -111.916246,
+  "label": "The Scottsdale Resort & Spa, Curio Collection by Hilton, Scottsdale",
+  "source": "photon",
+  "q": "The Scottsdale Resort & Spa (Curio), Phoenix / Scottsdale, AZ"
+ },
+ "enchantment-resort": {
+  "lat": 34.914313,
+  "lng": -111.853552,
+  "label": "Enchantment Resort",
+  "source": "photon",
+  "q": "Enchantment Resort, Sedona, AZ"
+ },
+ "the-westin-la-paloma-resort-and-spa": {
+  "lat": 32.314704,
+  "lng": -110.916044,
+  "label": "The Westin La Paloma Resort & Spa, 3800, East Sunrise Drive, Catalina Foothills, Tucson, P",
+  "source": "nominatim",
+  "q": "The Westin La Paloma Resort & Spa, Tucson, AZ"
+ },
+ "hacienda-del-sol-guest-ranch-resort": {
+  "lat": 32.307438,
+  "lng": -110.914112,
+  "label": "Hacienda Del Sol Guest Ranch Resort, 5501, North Hacienda del Sol Road, Catalina Foothills",
+  "source": "nominatim",
+  "q": "Hacienda Del Sol Guest Ranch Resort, Tucson, AZ"
+ },
+ "loews-ventana-canyon-resort": {
+  "lat": 32.3284,
+  "lng": -110.851304,
+  "label": "Loews Ventana Canyon Resort",
+  "source": "photon",
+  "q": "Loews Ventana Canyon Resort, Tucson, AZ"
+ },
+ "omni-tucson-national-resort": {
+  "lat": 32.358276,
+  "lng": -111.025167,
+  "label": "Omni Tucson National Resort, 2727, West Club Drive, Tucson, Pima County, Arizona, 85742, U",
+  "source": "nominatim",
+  "q": "Omni Tucson National Resort, Tucson, AZ"
+ },
+ "the-ritz-carlton-dove-mountain-marana": {
+  "lat": 32.478105,
+  "lng": -111.089782,
+  "label": "The Ritz-Carlton Dove Mountain, North Secret Springs Drive, Dove Mountain, Marana, Pima Co",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton, Dove Mountain (Marana), Marana, AZ"
+ },
+ "arizona-inn": {
+  "lat": 32.241954,
+  "lng": -110.940376,
+  "label": "Arizona Inn, 2200, East Elm Street, Tucson, Pima County, Arizona, 85719, United States",
+  "source": "nominatim",
+  "q": "Arizona Inn, Tucson, AZ"
+ },
+ "skyline-country-club": {
+  "lat": 32.328209,
+  "lng": -110.882895,
+  "label": "Skyline Country Club, 5200, East Saint Andrew's Drive, Tucson, Pima County, Arizona, 85718",
+  "source": "nominatim",
+  "q": "Skyline Country Club, Tucson, AZ"
+ },
+ "eldorado-hotel-and-spa": {
+  "lat": 35.688543,
+  "lng": -105.942114,
+  "label": "Eldorado Hotel and Spa, 309, West San Francisco Street, Historic Guadalupe, Santa Fe, Sant",
+  "source": "nominatim",
+  "q": "Eldorado Hotel & Spa, Santa Fe, NM"
+ },
+ "la-fonda-on-the-plaza": {
+  "lat": 35.686466,
+  "lng": -105.937519,
+  "label": "La Fonda on the Plaza, 100, East San Francisco Street, Barrio de Analco Historic District,",
+  "source": "nominatim",
+  "q": "La Fonda on the Plaza, Santa Fe, NM"
+ },
+ "casino-del-sol-resort": {
+  "lat": 32.130262,
+  "lng": -111.084571,
+  "label": "Casino Del Sol, Tucson",
+  "source": "photon",
+  "q": "Casino Del Sol Resort, Tucson, AZ"
+ },
+ "starr-pass-golf-club": {
+  "lat": 32.215638,
+  "lng": -111.048627,
+  "label": "Starr Pass Golf Course, Tucson",
+  "source": "photon",
+  "q": "Starr Pass Golf Club, Tucson, AZ"
+ },
+ "site-santa-fe": {
+  "lat": 35.681341,
+  "lng": -105.94981,
+  "label": "SITE Santa Fe, 1606, Paseo de Peralta, Santa Fe, Santa Fe County, New Mexico, 87501, Unite",
+  "source": "nominatim",
+  "q": "SITE Santa Fe, Santa Fe, NM"
+ },
+ "inn-and-spa-at-loretto": {
+  "lat": 35.685401,
+  "lng": -105.936906,
+  "label": "Inn and Spa at Loretto, 211, Old Santa Fe Trail, Barrio de Analco Historic District, Santa",
+  "source": "nominatim",
+  "q": "Inn and Spa at Loretto, Santa Fe, NM"
+ },
+ "bishop-s-lodge-auberge-resorts-collection": {
+  "lat": 35.729802,
+  "lng": -105.909878,
+  "label": "Bishop's Lodge, Auberge Resorts Collection, Santa Fe",
+  "source": "photon",
+  "q": "Bishop's Lodge, Auberge Resorts Collection, Santa Fe, NM"
+ },
+ "hotel-santa-fe-and-the-hacienda": {
+  "lat": 35.682294,
+  "lng": -105.946421,
+  "label": "Hotel Santa Fe, The Hacienda and Spa, Santa Fe",
+  "source": "photon",
+  "q": "Hotel Santa Fe & The Hacienda, Santa Fe, NM"
+ },
+ "hilton-santa-fe-buffalo-thunder": {
+  "lat": 35.859597,
+  "lng": -105.993379,
+  "label": "Homewood Suites by Hilton Santa Fe-North, 10, Buffalo Thunder Trail, Cuyamungue, Santa Fe ",
+  "source": "nominatim",
+  "q": "Hilton Santa Fe Buffalo Thunder, Santa Fe, NM"
+ },
+ "gerald-peters-gallery": {
+  "lat": 35.681742,
+  "lng": -105.934001,
+  "label": "Gerald Peters Gallery, 1005, Paseo de Peralta, Barrio de Analco Historic District, Santa F",
+  "source": "nominatim",
+  "q": "Gerald Peters Gallery, Santa Fe, NM"
+ },
+ "la-posada-de-santa-fe-resort-and-spa": {
+  "lat": 35.685666,
+  "lng": -105.932533,
+  "label": "La Posada de Santa Fe, a Tribute Portfolio Resort & Spa, Santa Fe",
+  "source": "photon",
+  "q": "La Posada de Santa Fe Resort & Spa, Santa Fe, NM"
+ },
+ "santa-fe-community-convention-center": {
+  "lat": 35.690401,
+  "lng": -105.939436,
+  "label": "Santa Fe Community Convention Center, 201, West Marcy Street, Santa Fe, Santa Fe County, N",
+  "source": "nominatim",
+  "q": "Santa Fe Community Convention Center, Santa Fe, NM"
+ },
+ "new-mexico-museum-of-art": {
+  "lat": 35.688262,
+  "lng": -105.938918,
+  "label": "New Mexico Museum of Art, West Palace Avenue, Barrio de Analco Historic District, Santa Fe",
+  "source": "nominatim",
+  "q": "New Mexico Museum of Art, Santa Fe, NM"
+ },
+ "new-mexico-history-museum-palace-of-the-governors": {
+  "lat": 35.687921,
+  "lng": -105.938414,
+  "label": "Palace of the Governors, Santa Fe",
+  "source": "photon",
+  "q": "New Mexico History Museum / Palace of the Governors, Santa Fe, NM"
+ },
+ "santa-fe-scottish-rite-center": {
+  "lat": 35.692179,
+  "lng": -105.93631,
+  "label": "Scottish Rite Temple, Santa Fe",
+  "source": "photon",
+  "q": "Santa Fe Scottish Rite Center, Santa Fe, NM"
+ },
+ "biltmore-estate-incl-inn-on-biltmore-estate-and-village-hotel": {
+  "lat": 35.554778,
+  "lng": -82.581692,
+  "label": "Village Hotel on Biltmore Estate, Asheville",
+  "source": "photon",
+  "q": "Biltmore Estate (incl. Inn on Biltmore Estate & Village Hotel), Asheville, NC"
+ },
+ "the-omni-grove-park-inn-and-spa": {
+  "lat": 35.620167,
+  "lng": -82.541948,
+  "label": "The Omni Grove Park Inn, asheville",
+  "source": "photon",
+  "q": "The Omni Grove Park Inn & Spa, Asheville, NC"
+ },
+ "crowne-plaza-resort-asheville": {
+  "lat": 35.594498,
+  "lng": -82.580174,
+  "label": "Crowne Plaza Hotels & Resorts Asheville, 1, Resort Drive, Hazel Green, West Asheville, Ash",
+  "source": "nominatim",
+  "q": "Crowne Plaza Resort Asheville, Asheville, NC"
+ },
+ "the-crest-center-and-pavilion": {
+  "lat": 35.61107,
+  "lng": -82.616126,
+  "label": "Crest Center & Pavilion, Asheville",
+  "source": "photon",
+  "q": "The Crest Center & Pavilion, Asheville, NC"
+ },
+ "renaissance-asheville-downtown-hotel": {
+  "lat": 35.597642,
+  "lng": -82.550078,
+  "label": "Renaissance Asheville Hotel, Asheville",
+  "source": "photon",
+  "q": "Renaissance Asheville Downtown Hotel, Asheville, NC"
+ },
+ "the-charleston-place": {
+  "lat": 32.78126,
+  "lng": -79.93298,
+  "label": "The Charleston Place, 205, Meeting Street, King Street Fashion District, Ansonborough, Cha",
+  "source": "nominatim",
+  "q": "The Charleston Place, Charleston, SC"
+ },
+ "hotel-bennett": {
+  "lat": 32.787319,
+  "lng": -79.936813,
+  "label": "Hotel Bennett, 404, King Street, King Street Design District, Radcliffeborough, Charleston",
+  "source": "nominatim",
+  "q": "Hotel Bennett, Charleston, SC"
+ },
+ "francis-marion-hotel": {
+  "lat": 32.785944,
+  "lng": -79.936768,
+  "label": "Francis Marion Hotel, 387, King Street, King Street Design District, Radcliffeborough, Cha",
+  "source": "nominatim",
+  "q": "Francis Marion Hotel, Charleston, SC"
+ },
+ "the-dewberry-charleston": {
+  "lat": 32.787805,
+  "lng": -79.934514,
+  "label": "The Dewberry, 334, Meeting Street, King Street Design District, Wraggborough, Charleston, ",
+  "source": "nominatim",
+  "q": "The Dewberry Charleston, Charleston, SC"
+ },
+ "lowndes-grove": {
+  "lat": 32.801749,
+  "lng": -79.966212,
+  "label": "Lowndes Grove, 260, Saint Margaret Street, Longborough, North Central, Charleston, Charles",
+  "source": "nominatim",
+  "q": "Lowndes Grove, Charleston, SC"
+ },
+ "william-aiken-house": {
+  "lat": 32.78932,
+  "lng": -79.938264,
+  "label": "William Aiken House, 456, King Street, King Street Design District, Radcliffeborough, Char",
+  "source": "nominatim",
+  "q": "William Aiken House, Charleston, SC"
+ },
+ "the-mills-house-charleston": {
+  "lat": 32.777785,
+  "lng": -79.931734,
+  "label": "The Mills House Hotel, Charleston",
+  "source": "photon",
+  "q": "The Mills House Charleston, Charleston, SC"
+ },
+ "governor-thomas-bennett-house": {
+  "lat": 32.781973,
+  "lng": -79.947436,
+  "label": "Gov. Thomas Bennett House, 69, Barre Street, Halsey Park, Harleston Village, Charleston, C",
+  "source": "nominatim",
+  "q": "Governor Thomas Bennett House, Charleston, SC"
+ },
+ "the-cedar-room": {
+  "lat": 32.797175,
+  "lng": -79.93421,
+  "label": "The Cedar Room, 701, East Bay Street, Eastside, Charleston, Charleston County, South Carol",
+  "source": "nominatim",
+  "q": "The Cedar Room, Charleston, SC"
+ },
+ "cannon-green": {
+  "lat": 32.790653,
+  "lng": -79.946204,
+  "label": "Cannon Green, 103, Spring Street, Midtown, Cannonborough-Elliotborough, Charleston, Charle",
+  "source": "nominatim",
+  "q": "Cannon Green, Charleston, SC"
+ },
+ "middleton-place": {
+  "lat": 32.901802,
+  "lng": -80.138976,
+  "label": "Middleton Place, Ashley River Road, Beacon at Ashley River Landing, Greggs Landing, North ",
+  "source": "nominatim",
+  "q": "Middleton Place, Charleston, SC"
+ },
+ "legare-waring-house": {
+  "lat": 32.80412,
+  "lng": -79.986249,
+  "label": "Legare Waring House, 1500, Old Town Plantation Road, Charleston, Charleston County, South ",
+  "source": "nominatim",
+  "q": "Legare Waring House, Charleston, SC"
+ },
+ "alhambra-hall": {
+  "lat": 32.779673,
+  "lng": -79.870324,
+  "label": "Alhambra Hall, Middle Street, Mount Pleasant, Charleston County, South Carolina, 29464, Un",
+  "source": "nominatim",
+  "q": "Alhambra Hall, Charleston, SC"
+ },
+ "the-westin-savannah-harbor-golf-resort-and-spa": {
+  "lat": 32.083301,
+  "lng": -81.08524,
+  "label": "The Westin Savannah Harbor Golf Resort & Spa, 1, Resort Drive, Savannah, Chatham County, G",
+  "source": "nominatim",
+  "q": "The Westin Savannah Harbor Golf Resort & Spa, Savannah, GA"
+ },
+ "hyatt-regency-savannah": {
+  "lat": 32.081773,
+  "lng": -81.091568,
+  "label": "Hyatt Regency Hotel, 2, West Bay Street, Savannah Historic District, Savannah, Chatham Cou",
+  "source": "nominatim",
+  "q": "Hyatt Regency Savannah, Savannah, GA"
+ },
+ "jw-marriott-savannah-plant-riverside-district": {
+  "lat": 32.083476,
+  "lng": -81.095435,
+  "label": "JW Marriott Savannah Plant Riverside District, 400, West River Street, Savannah Historic D",
+  "source": "nominatim",
+  "q": "JW Marriott Savannah Plant Riverside District, Savannah, GA"
+ },
+ "hotel-bardo-savannah": {
+  "lat": 32.06732,
+  "lng": -81.094657,
+  "label": "Hotel Bardo Savannah, 700, Drayton Street, Savannah Historic District, Savannah, Chatham C",
+  "source": "nominatim",
+  "q": "Hotel Bardo Savannah, Savannah, GA"
+ },
+ "perry-lane-hotel-a-luxury-collection-hotel": {
+  "lat": 32.075247,
+  "lng": -81.091725,
+  "label": "Perry Lane Hotel, a Luxury Collection Hotel, Savannah, Savannah",
+  "source": "photon",
+  "q": "Perry Lane Hotel, a Luxury Collection Hotel, Savannah, GA"
+ },
+ "the-alida-savannah-a-tribute-portfolio-hotel": {
+  "lat": 32.083072,
+  "lng": -81.095659,
+  "label": "The Alida, Savannah, a Tribute Portfolio Hotel, Savannah",
+  "source": "photon",
+  "q": "The Alida, Savannah, a Tribute Portfolio Hotel, Savannah, GA"
+ },
+ "georgia-state-railroad-museum": {
+  "lat": 32.075525,
+  "lng": -81.103469,
+  "label": "Georgia State Railroad Museum, 655, Louisville Road, Savannah, Chatham County, Georgia, 31",
+  "source": "nominatim",
+  "q": "Georgia State Railroad Museum, Savannah, GA"
+ },
+ "ships-of-the-sea-maritime-museum": {
+  "lat": 32.081188,
+  "lng": -81.097296,
+  "label": "Ships of the Sea Mairitme Museum, Savannah",
+  "source": "photon",
+  "q": "Ships of the Sea Maritime Museum, Savannah, GA"
+ },
+ "savannah-convention-center": {
+  "lat": 32.084624,
+  "lng": -81.086874,
+  "label": "Savannah International Trade & Convention Center, 1, Wayne Shackleford Boulevard, Savannah",
+  "source": "nominatim",
+  "q": "Savannah Convention Center, Savannah, GA"
+ },
+ "grand-hyatt-indian-wells-resort-and-villas": {
+  "lat": 33.723682,
+  "lng": -116.332311,
+  "label": "Grand Hyatt Indian Wells Resort & Villas, Indian Wells",
+  "source": "photon",
+  "q": "Grand Hyatt Indian Wells Resort & Villas, Palm Springs, CA"
+ },
+ "jw-marriott-desert-springs-resort-and-spa": {
+  "lat": 33.754716,
+  "lng": -116.360676,
+  "label": "JW Marriott Desert Springs Resort & Spa, Palm Desert",
+  "source": "photon",
+  "q": "JW Marriott Desert Springs Resort & Spa, Palm Springs, CA"
+ },
+ "renaissance-esmeralda-resort-and-spa": {
+  "lat": 33.722876,
+  "lng": -116.325775,
+  "label": "Esmeralda Renaissance Resort & Spa, Indian Wells",
+  "source": "photon",
+  "q": "Renaissance Esmeralda Resort & Spa, Palm Springs, CA"
+ },
+ "the-westin-rancho-mirage-golf-resort-and-spa": {
+  "lat": 33.800022,
+  "lng": -116.4175,
+  "label": "The Westin Mission Hills Golf Resort & Spa, Rancho Mirage",
+  "source": "photon",
+  "q": "The Westin Rancho Mirage Golf Resort & Spa, Palm Springs, CA"
+ },
+ "omni-rancho-las-palmas-resort-and-spa": {
+  "lat": 33.742343,
+  "lng": -116.406939,
+  "label": "Omni Rancho Las Palmas Resort & Spa, 41000, Bob Hope Drive, Rancho Mirage, Riverside Count",
+  "source": "nominatim",
+  "q": "Omni Rancho Las Palmas Resort & Spa, Rancho Mirage, CA"
+ },
+ "renaissance-palm-springs-hotel": {
+  "lat": 33.824619,
+  "lng": -116.539151,
+  "label": "Renaissance Palm Springs Hotel, 888, Ride Share, Section 14, Palm Springs, Riverside Count",
+  "source": "nominatim",
+  "q": "Renaissance Palm Springs Hotel, Palm Springs, CA"
+ },
+ "the-ritz-carlton-rancho-mirage": {
+  "lat": 33.767644,
+  "lng": -116.456931,
+  "label": "The Ritz-Carlton, Rancho Mirage, Rancho Mirage",
+  "source": "photon",
+  "q": "The Ritz-Carlton, Rancho Mirage, Palm Springs, CA"
+ },
+ "parker-palm-springs": {
+  "lat": 33.79613,
+  "lng": -116.500456,
+  "label": "The Parker Palm Springs, 4200, East Palm Canyon Drive, Palm Springs, Riverside County, Cal",
+  "source": "nominatim",
+  "q": "Parker Palm Springs, Palm Springs, CA"
+ },
+ "ace-hotel-and-swim-club-palm-springs": {
+  "lat": 33.800886,
+  "lng": -116.540276,
+  "label": "Ace Hotel & Swim Club Palm Springs, 701, East Palm Canyon Drive, Palm Springs, Riverside C",
+  "source": "nominatim",
+  "q": "Ace Hotel & Swim Club Palm Springs, Palm Springs, CA"
+ },
+ "hotel-paseo-autograph-collection": {
+  "lat": 33.718563,
+  "lng": -116.379851,
+  "label": "HOTEL PASEO, Autograph Collection, Palm Desert",
+  "source": "photon",
+  "q": "Hotel Paseo, Autograph Collection, Palm Springs, CA"
+ },
+ "the-saguaro-palm-springs": {
+  "lat": 33.802146,
+  "lng": -116.527698,
+  "label": "The Saguaro Palm Springs, 1800, East Palm Canyon Drive, Palm Springs, Riverside County, Ca",
+  "source": "nominatim",
+  "q": "The Saguaro Palm Springs, Palm Springs, CA"
+ },
+ "miramonte-indian-wells-resort-and-spa-tommy-bahama-miramonte": {
+  "lat": 33.720447,
+  "lng": -116.331056,
+  "label": "Miramonte Indian Wells Resort & Spa, Curio Collection by Hilton, Indian Wells",
+  "source": "photon",
+  "q": "Miramonte Indian Wells Resort & Spa (Tommy Bahama Miramonte), Palm Springs, CA"
+ },
+ "sands-hotel-and-spa": {
+  "lat": 33.721895,
+  "lng": -116.352177,
+  "label": "Sands Hotel & Spa, Indian Wells",
+  "source": "photon",
+  "q": "Sands Hotel & Spa, Palm Springs, CA"
+ },
+ "desert-willow-golf-resort": {
+  "lat": 33.766571,
+  "lng": -116.369014,
+  "label": "Desert Willow Golf Resort, Palm Desert",
+  "source": "photon",
+  "q": "Desert Willow Golf Resort, Palm Springs, CA"
+ },
+ "rancho-bernardo-inn": {
+  "lat": 33.031244,
+  "lng": -117.066607,
+  "label": "Rancho Bernardo Inn, 17550, Bernardo Oaks Drive, Oaks North, Rancho Bernardo, San Diego, S",
+  "source": "nominatim",
+  "q": "Rancho Bernardo Inn, San Diego, CA"
+ },
+ "ingleside-estate-ingleside-inn": {
+  "lat": 33.816294,
+  "lng": -116.548626,
+  "label": "Ingleside Inn, Palm Springs",
+  "source": "photon",
+  "q": "Ingleside Estate (Ingleside Inn), Palm Springs, CA"
+ },
+ "fairmont-grand-del-mar": {
+  "lat": 32.938247,
+  "lng": -117.197152,
+  "label": "Fairmont Grand Del Mar, 5300, Grand del Mar Court, Carmel Valley, San Diego, San Diego Cou",
+  "source": "nominatim",
+  "q": "Fairmont Grand Del Mar, San Diego, CA"
+ },
+ "la-valle-coastal-club-and-resort": {
+  "lat": 32.992447,
+  "lng": -117.206509,
+  "label": "La Valle Coastal Club, Rancho Santa Fe",
+  "source": "photon",
+  "q": "La Valle Coastal Club and Resort, San Diego, CA"
+ },
+ "grand-tradition-estate-and-gardens": {
+  "lat": 33.364139,
+  "lng": -117.249088,
+  "label": "Grand Tradition, Fallbrook",
+  "source": "photon",
+  "q": "Grand Tradition Estate & Gardens, San Diego, CA"
+ },
+ "hyatt-regency-lake-tahoe": {
+  "lat": 39.240729,
+  "lng": -119.942699,
+  "label": "Hyatt Regency Lake Tahoe Resort, Spa and Casino, Incline Village",
+  "source": "photon",
+  "q": "Hyatt Regency Lake Tahoe, Lake Tahoe"
+ },
+ "ritz-carlton-lake-tahoe": {
+  "lat": 39.267073,
+  "lng": -120.127621,
+  "label": "The Ritz-Carlton, Lake Tahoe, Truckee",
+  "source": "photon",
+  "q": "Ritz-Carlton Lake Tahoe, Lake Tahoe"
+ },
+ "edgewood-tahoe-resort": {
+  "lat": 38.968,
+  "lng": -119.942976,
+  "label": "Edgewood Tahoe Golf Course, Lake Tahoe",
+  "source": "photon",
+  "q": "Edgewood Tahoe Resort, Lake Tahoe"
+ },
+ "north-tahoe-event-center": {
+  "lat": 38.962941,
+  "lng": -119.938259,
+  "label": "Tahoe Blue Event Center, Stateline",
+  "source": "photon",
+  "q": "North Tahoe Event Center, Lake Tahoe"
+ },
+ "fairmont-chateau-whistler": {
+  "lat": 50.117157,
+  "lng": -122.945197,
+  "label": "Fairmont Chateau Whistler, 4599, Chateau Boulevard, Blackcomb Base, Whistler Village, Whis",
+  "source": "nominatim",
+  "q": "Fairmont Chateau Whistler, Whistler, BC"
+ },
+ "granlibakken-tahoe": {
+  "lat": 39.15583,
+  "lng": -120.154359,
+  "label": "Granlibakken Tahoe, Tahoe City",
+  "source": "photon",
+  "q": "Granlibakken Tahoe, Lake Tahoe"
+ },
+ "squamish-lil-wat-cultural-centre": {
+  "lat": 50.118777,
+  "lng": -122.947432,
+  "label": "Squamish Lil'wat Cultural Centre, 4584, Blackcomb Way, Blackcomb Base, Whistler Village, W",
+  "source": "nominatim",
+  "q": "Squamish Lil'wat Cultural Centre, Whistler, BC"
+ },
+ "the-westin-resort-and-spa-whistler": {
+  "lat": 50.112059,
+  "lng": -122.955785,
+  "label": "The Westin Resort & Spa Whistler, 4090, Whistler Way, Whistler Base, Blackcomb Base, Nordi",
+  "source": "nominatim",
+  "q": "The Westin Resort & Spa Whistler, Whistler, BC"
+ },
+ "four-seasons-resort-and-residences-whistler": {
+  "lat": 50.119011,
+  "lng": -122.943947,
+  "label": "Four Seasons Resort Whistler, Whistler",
+  "source": "photon",
+  "q": "Four Seasons Resort and Residences Whistler, Whistler, BC"
+ },
+ "whistler-conference-centre": {
+  "lat": 50.114816,
+  "lng": -122.957794,
+  "label": "Whistler Conference Centre, 4010, Whistler Way, Whistler Base, Blackcomb Base, Nordic, Whi",
+  "source": "nominatim",
+  "q": "Whistler Conference Centre, Whistler, BC"
+ },
+ "hilton-whistler-resort-and-spa": {
+  "lat": 50.113037,
+  "lng": -122.955797,
+  "label": "Hilton Whistler Resort, Whistler",
+  "source": "photon",
+  "q": "Hilton Whistler Resort & Spa, Whistler, BC"
+ },
+ "the-cloudveil": {
+  "lat": 43.4809,
+  "lng": -110.76095,
+  "label": "The Cloudveil, 112, Center Street, Jackson, Teton County, Wyoming, 83001, United States",
+  "source": "nominatim",
+  "q": "The Cloudveil, Jackson, WY"
+ },
+ "teton-mountain-lodge-and-spa": {
+  "lat": 43.586494,
+  "lng": -110.83026,
+  "label": "Teton Mountain Lodge, Teton Village",
+  "source": "photon",
+  "q": "Teton Mountain Lodge & Spa, Jackson, WY"
+ },
+ "snow-king-resort": {
+  "lat": 43.473652,
+  "lng": -110.755824,
+  "label": "Trailborn Jackson Hole, 400, Snow King Loop, Jackson, Teton County, Wyoming, 83001, United",
+  "source": "nominatim",
+  "q": "Snow King Resort, Jackson, WY"
+ },
+ "jackson-lake-lodge": {
+  "lat": 43.877263,
+  "lng": -110.577511,
+  "label": "Jackson Lake Lodge, 500, Jackson Lake Lodge Road, Teton County, Wyoming, 83013, United Sta",
+  "source": "nominatim",
+  "q": "Jackson Lake Lodge, Jackson, WY"
+ },
+ "montage-deer-valley": {
+  "lat": 40.616107,
+  "lng": -111.511531,
+  "label": "Montage Deer Valley, 9100, Marsac Avenue, Park City, Summit County, Utah, 84060, United St",
+  "source": "nominatim",
+  "q": "Montage Deer Valley, Park City, UT"
+ },
+ "four-seasons-resort-and-residences-jackson-hole": {
+  "lat": 43.589429,
+  "lng": -110.827143,
+  "label": "Four Seasons Resort and Residences, Teton Village",
+  "source": "photon",
+  "q": "Four Seasons Resort and Residences Jackson Hole, Jackson, WY"
+ },
+ "st-regis-deer-valley": {
+  "lat": 40.638398,
+  "lng": -111.47433,
+  "label": "St. Regis Deer Valley, Gap Loop, Park City, Wasatch County, Utah, 84060, United States",
+  "source": "nominatim",
+  "q": "St. Regis Deer Valley, Park City, UT"
+ },
+ "grand-hyatt-deer-valley": {
+  "lat": 40.620733,
+  "lng": -111.441522,
+  "label": "Grand Hyatt Deer Valley",
+  "source": "photon",
+  "q": "Grand Hyatt Deer Valley, Park City, UT"
+ },
+ "goldener-hirsch": {
+  "lat": 40.622501,
+  "lng": -111.488891,
+  "label": "Goldener Hirsch Inn, 7570, Royal Street, Park City, Summit County, Utah, 84060, United Sta",
+  "source": "nominatim",
+  "q": "Goldener Hirsch, Park City, UT"
+ },
+ "stein-eriksen-lodge-deer-valley": {
+  "lat": 40.622411,
+  "lng": -111.490988,
+  "label": "Stein Eriksen Lodge, Park City",
+  "source": "photon",
+  "q": "Stein Eriksen Lodge Deer Valley, Park City, UT"
+ },
+ "waldorf-astoria-park-city": {
+  "lat": 40.690672,
+  "lng": -111.54955,
+  "label": "Waldorf Astoria Park City, 2100, Millenium Trail, Park City, Summit County, Utah, 84098, U",
+  "source": "nominatim",
+  "q": "Waldorf Astoria Park City, Park City, UT"
+ },
+ "pendry-park-city": {
+  "lat": 40.683666,
+  "lng": -111.555589,
+  "label": "Pendry Park City, 2417, High Mountain Road, Park City, Summit County, Utah, 84098, United ",
+  "source": "nominatim",
+  "q": "Pendry Park City, Park City, UT"
+ },
+ "hyatt-centric-park-city": {
+  "lat": 40.682425,
+  "lng": -111.557327,
+  "label": "Hyatt Centric Park City, 3551, North Escala Court, Park City, Summit County, Utah, 84098, ",
+  "source": "nominatim",
+  "q": "Hyatt Centric Park City, Park City, UT"
+ },
+ "empire-canyon-lodge": {
+  "lat": 40.615202,
+  "lng": -111.509977,
+  "label": "Empire Canyon Lodge, Empire Lodge, Park City, Summit County, Utah, 84055, United States",
+  "source": "nominatim",
+  "q": "Empire Canyon Lodge, Park City, UT"
+ },
+ "silver-lake-lodge": {
+  "lat": 40.621971,
+  "lng": -111.488047,
+  "label": "Silver Lake Lodge, Royal Street, Park City, Summit County, Utah, 84060, United States",
+  "source": "nominatim",
+  "q": "Silver Lake Lodge, Park City, UT"
+ },
+ "live-aqua-urban-resort-san-miguel-de-allende": {
+  "lat": 20.919893,
+  "lng": -100.73934,
+  "label": "Spice Market by Live Aqua San Miguel de Allende, San Miguel de Allende",
+  "source": "photon",
+  "q": "Live Aqua Urban Resort San Miguel de Allende, San Miguel de Allende, Mexico"
+ },
+ "snake-river-sporting-club": {
+  "lat": 43.264552,
+  "lng": -110.777907,
+  "label": "Snake River Sporting Club, 14885, Sporting Club Road, Teton County, Wyoming, 83001, United",
+  "source": "nominatim",
+  "q": "Snake River Sporting Club, Jackson, WY"
+ },
+ "palisades-tahoe-olympic-valley": {
+  "lat": 39.19257,
+  "lng": -120.247143,
+  "label": "Palisades Tahoe Olympic Valley, Olympic Valley",
+  "source": "photon",
+  "q": "Palisades Tahoe (Olympic Valley), Lake Tahoe"
+ },
+ "castle-hill-cider": {
+  "lat": 38.088848,
+  "lng": -78.290908,
+  "label": "Castle Hill Cider, 6065, Turkey Sag Road, Keswick, Albemarle County, Virginia, 22947, Unit",
+  "source": "nominatim",
+  "q": "Castle Hill Cider, Keswick, VA"
+ },
+ "the-wool-factory": {
+  "lat": 38.019423,
+  "lng": -78.456372,
+  "label": "The Wool Factory, 1837, Broadway Street, Belmont, Pantops, Albemarle County, Virginia, 229",
+  "source": "nominatim",
+  "q": "The Wool Factory, Charlottesville, VA"
+ },
+ "farmington-country-club": {
+  "lat": 38.061369,
+  "lng": -78.541476,
+  "label": "Farmington Country Club, 1625, Country Club Circle, Charlottesville, Albemarle County, Vir",
+  "source": "nominatim",
+  "q": "Farmington Country Club, Charlottesville, VA"
+ },
+ "rosecliff": {
+  "lat": 41.465002,
+  "lng": -71.304538,
+  "label": "Rosecliff Mansion, 548, Bellevue Avenue, Newport, Newport County, Rhode Island, 02840, Uni",
+  "source": "nominatim",
+  "q": "Rosecliff, Newport, RI"
+ },
+ "early-mountain-vineyards": {
+  "lat": 38.351961,
+  "lng": -78.310127,
+  "label": "Early Mountain Vineyards, Madison",
+  "source": "photon",
+  "q": "Early Mountain Vineyards, Charlottesville, VA"
+ },
+ "hotel-viking": {
+  "lat": 41.487556,
+  "lng": -71.310024,
+  "label": "Hotel Viking, 1, Bellevue Avenue, Newport, Newport County, Rhode Island, 02840, United Sta",
+  "source": "nominatim",
+  "q": "Hotel Viking, Newport, RI"
+ },
+ "newport-harbor-island-resort": {
+  "lat": 41.491815,
+  "lng": -71.327696,
+  "label": "Newport Harbor Island Resort, 1, Goat Island Road, Newport, Newport County, Rhode Island, ",
+  "source": "nominatim",
+  "q": "Newport Harbor Island Resort, Newport, RI"
+ },
+ "fairmont-le-chateau-frontenac": {
+  "lat": 46.811817,
+  "lng": -71.205144,
+  "label": "Fairmont Le Château Frontenac, 1, Rue des Carrières, Vieux-Québec, Vieux-Québec–Cap-Blanc–",
+  "source": "nominatim",
+  "q": "Fairmont Le Château Frontenac, Quebec City, QC"
+ },
+ "le-capitole-hotel": {
+  "lat": 46.812822,
+  "lng": -71.214011,
+  "label": "Le Capitole Hôtel, 972, Rue Saint-Jean, Vieux-Québec, Vieux-Québec–Cap-Blanc–Colline-Parle",
+  "source": "nominatim",
+  "q": "Le Capitole Hôtel, Quebec City, QC"
+ },
+ "manege-militaire-voltigeurs-de-quebec": {
+  "lat": 46.806369,
+  "lng": -71.213919,
+  "label": "Manège militaire Voltigeurs de Québec, 805, Avenue Wilfrid-Laurier, Colline Parlementaire,",
+  "source": "nominatim",
+  "q": "Manège militaire Voltigeurs de Québec, Quebec City, QC"
+ },
+ "hotel-chateau-laurier-quebec": {
+  "lat": 46.8066,
+  "lng": -71.215138,
+  "label": "Hôtel Château Laurier Quebec, 1220, Place George-V Ouest, Colline Parlementaire, Vieux-Qué",
+  "source": "nominatim",
+  "q": "Hôtel Château Laurier Québec, Quebec City, QC"
+ },
+ "grand-hotel": {
+  "lat": 45.851004,
+  "lng": -84.626188,
+  "label": "Grand Hotel, 286, Cadotte Avenue, Harrisonville, Mackinac Island, Mackinac County, Michiga",
+  "source": "nominatim",
+  "q": "Grand Hotel, Mackinac Island, MI"
+ },
+ "fairmont-banff-springs": {
+  "lat": 51.164076,
+  "lng": -115.561775,
+  "label": "Fairmont Banff Springs, 405, Spray Avenue, Banff, Alberta, T1L 1J4, Canada",
+  "source": "nominatim",
+  "q": "Fairmont Banff Springs, Banff, AB"
+ },
+ "fairmont-chateau-lake-louise": {
+  "lat": 51.417677,
+  "lng": -116.217054,
+  "label": "The Fairmont Chateau Lake Louise, Lake Louise",
+  "source": "photon",
+  "q": "Fairmont Chateau Lake Louise, Banff, AB"
+ },
+ "banff-centre-for-arts-and-creativity": {
+  "lat": 51.172401,
+  "lng": -115.562097,
+  "label": "Kinnear Centre for Creativity and Innovation, Banff",
+  "source": "photon",
+  "q": "Banff Centre for Arts and Creativity, Banff, AB"
+ },
+ "la-cantera-resort-and-spa-signia-by-hilton": {
+  "lat": 29.60305,
+  "lng": -98.622108,
+  "label": "Signia by Hilton La Cantera Resort & Spa, San Antonio",
+  "source": "photon",
+  "q": "La Cantera Resort & Spa (Signia by Hilton), Texas Hill Country"
+ },
+ "rimrock-resort-hotel-rimrock-banff-emblems-collection": {
+  "lat": 51.151709,
+  "lng": -115.560177,
+  "label": "Rimrock Resort Hotel",
+  "source": "photon",
+  "q": "Rimrock Resort Hotel (Rimrock Banff, Emblems Collection), Banff, AB"
+ },
+ "fairmont-pacific-rim": {
+  "lat": 49.288241,
+  "lng": -123.117099,
+  "label": "Fairmont Pacific Rim, 1038, Canada Place, Financial District, Downtown, Vancouver, Metro V",
+  "source": "nominatim",
+  "q": "Fairmont Pacific Rim, Vancouver, BC"
+ },
+ "hyatt-regency-lost-pines-resort-and-spa": {
+  "lat": 30.163313,
+  "lng": -97.444756,
+  "label": "Hyatt Regency Lost Pines Resort And Spa",
+  "source": "photon",
+  "q": "Hyatt Regency Lost Pines Resort & Spa, Texas Hill Country"
+ },
+ "hyatt-regency-jersey-city-on-the-hudson": {
+  "lat": 40.717099,
+  "lng": -74.031972,
+  "label": "Hyatt Regency Jersey City on the Hudson, 2, Exchange Place, Downtown Jersey City, Jersey C",
+  "source": "nominatim",
+  "q": "Hyatt Regency Jersey City on the Hudson, Jersey City, NJ"
+ },
+ "gaylord-palms-resort-emerald-plaza": {
+  "lat": 28.342499,
+  "lng": -81.527926,
+  "label": "Gaylord Palms Resort & Convention Center, Kissimmee",
+  "source": "photon",
+  "q": "Gaylord Palms Resort (Emerald Plaza), Kissimmee, FL"
+ },
+ "andrew-w-mellon-auditorium": {
+  "lat": 38.892443,
+  "lng": -77.03003,
+  "label": "Andrew W Mellon Auditorium, Constitution Avenue Northwest, Ward 2, Washington, District of",
+  "source": "nominatim",
+  "q": "Andrew W. Mellon Auditorium, Washington, DC"
+ },
+ "national-building-museum": {
+  "lat": 38.897755,
+  "lng": -77.017551,
+  "label": "National Building Museum, 401, F Street Northwest, Downtown East, Ward 6, Washington, Dist",
+  "source": "nominatim",
+  "q": "National Building Museum, Washington, DC"
+ },
+ "omni-barton-creek-resort-and-spa": {
+  "lat": 30.291093,
+  "lng": -97.85786,
+  "label": "Omni Barton Creek Resort",
+  "source": "photon",
+  "q": "Omni Barton Creek Resort & Spa, Texas Hill Country"
+ },
+ "union-station": {
+  "lat": 38.897766,
+  "lng": -77.007414,
+  "label": "Union Station, Union Station Drive Northeast, NoMa, Near Northeast, Ward 6, Washington, Di",
+  "source": "nominatim",
+  "q": "Union Station, Washington, DC"
+ },
+ "fairmont-hotel-vancouver": {
+  "lat": 49.28377,
+  "lng": -123.120986,
+  "label": "Fairmont Hotel Vancouver, 900, West Georgia Street, Financial District, Downtown, Vancouve",
+  "source": "nominatim",
+  "q": "Fairmont Hotel Vancouver, Vancouver, BC"
+ },
+ "the-royal-ontario-museum": {
+  "lat": 43.667656,
+  "lng": -79.394699,
+  "label": "Royal Ontario Museum, Toronto",
+  "source": "photon",
+  "q": "The Royal Ontario Museum, Toronto, ON"
+ },
+ "fairmont-royal-york": {
+  "lat": 43.645909,
+  "lng": -79.381364,
+  "label": "Fairmont Royal York Hotel, 100, Front Street West, South Core, Downtown, St Lawrence-East ",
+  "source": "nominatim",
+  "q": "Fairmont Royal York, Toronto, ON"
+ },
+ "fairmont-waterfront": {
+  "lat": 49.28727,
+  "lng": -123.113634,
+  "label": "Fairmont Waterfront, 900, Canada Place, Financial District, Downtown, Vancouver, Metro Van",
+  "source": "nominatim",
+  "q": "Fairmont Waterfront, Vancouver, BC"
+ },
+ "pinnacle-hotel-harbourfront": {
+  "lat": 49.288517,
+  "lng": -123.120724,
+  "label": "Pinnacle Hotel Harbourfront, 1133, West Hastings Street, Coal Harbour, Downtown, Vancouver",
+  "source": "nominatim",
+  "q": "Pinnacle Hotel Harbourfront, Vancouver, BC"
+ },
+ "shangri-la-toronto": {
+  "lat": 43.649202,
+  "lng": -79.386292,
+  "label": "Shangri-La, 188, University Avenue, Entertainment District, Downtown, Wellington Place, Sp",
+  "source": "nominatim",
+  "q": "Shangri-La Toronto, Toronto, ON"
+ },
+ "the-ritz-carlton-toronto": {
+  "lat": 43.645339,
+  "lng": -79.387085,
+  "label": "The Ritz-Carlton Hotel, 181, Wellington Street West, Entertainment District, Downtown, Wel",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton, Toronto, Toronto, ON"
+ },
+ "atlanta-marriott-marquis": {
+  "lat": 33.761653,
+  "lng": -84.38511,
+  "label": "Atlanta Marriott Marquis, 265, Peachtree Center Avenue Northeast, Hotel District, Atlanta,",
+  "source": "nominatim",
+  "q": "Atlanta Marriott Marquis, Atlanta, GA"
+ },
+ "casa-loma": {
+  "lat": 43.678101,
+  "lng": -79.409416,
+  "label": "Casa Loma, 1, Austin Terrace, Casa Loma, Toronto—St. Paul's, Toronto, Ontario, M5R 1X9, Ca",
+  "source": "nominatim",
+  "q": "Casa Loma, Toronto, ON"
+ },
+ "the-westin-bayshore": {
+  "lat": 49.292133,
+  "lng": -123.129135,
+  "label": "Westin Bayshore, Vancouver",
+  "source": "photon",
+  "q": "The Westin Bayshore, Vancouver, BC"
+ },
+ "terranea-resort": {
+  "lat": 33.739756,
+  "lng": -118.397814,
+  "label": "Terranea Resort, 100, Terranea Way, Rancho Palos Verdes, Los Angeles County, California, 9",
+  "source": "nominatim",
+  "q": "Terranea Resort, Rancho Palos Verdes, CA"
+ },
+ "eden-roc-miami-beach": {
+  "lat": 25.819473,
+  "lng": -80.121767,
+  "label": "Eden Roc Resort Miami Beach, 4525, Collins Avenue, Miami Beach, Miami-Dade County, Florida",
+  "source": "nominatim",
+  "q": "Eden Roc Miami Beach, Miami Beach, FL"
+ },
+ "mgm-national-harbor": {
+  "lat": 38.795057,
+  "lng": -77.00916,
+  "label": "MGM National Harbor, 101, MGM National Avenue, Oxon Hill, Prince George's County, Maryland",
+  "source": "nominatim",
+  "q": "MGM National Harbor, Oxon Hill, MD"
+ },
+ "four-seasons-resort-orlando-at-walt-disney-world": {
+  "lat": 28.402024,
+  "lng": -81.545491,
+  "label": "Four Seasons Resort Orlando at Walt Disney World Resort, Bay Lake",
+  "source": "photon",
+  "q": "Four Seasons Resort Orlando at Walt Disney World, Orlando, FL"
+ },
+ "mandarin-oriental-new-york": {
+  "lat": 40.76901,
+  "lng": -73.982912,
+  "label": "Mandarin Oriental, 80, Columbus Circle, Manhattan Community Board 4, Manhattan, New York C",
+  "source": "nominatim",
+  "q": "Mandarin Oriental New York, Manhattan, NY"
+ },
+ "science-world": {
+  "lat": 49.273454,
+  "lng": -123.103674,
+  "label": "Science World, 1455, Quebec Street, Downtown, Vancouver, Metro Vancouver Regional District",
+  "source": "nominatim",
+  "q": "Science World, Vancouver, BC"
+ },
+ "the-bath-club": {
+  "lat": 25.841377,
+  "lng": -80.121077,
+  "label": "The Bath Club, 5937, Collins Avenue, Miami Beach, Miami-Dade County, Florida, 33140, Unite",
+  "source": "nominatim",
+  "q": "The Bath Club, Miami Beach, FL"
+ },
+ "the-carlu": {
+  "lat": 43.661014,
+  "lng": -79.383222,
+  "label": "The Carlu, Yonge Street, Yonge-Bay Corridor, Downtown, University—Rosedale, Toronto, Ontar",
+  "source": "nominatim",
+  "q": "The Carlu, Toronto, ON"
+ },
+ "the-plaza-hotel": {
+  "lat": 40.76446,
+  "lng": -73.974494,
+  "label": "The Plaza, 768, 5th Avenue, Midtown East, Manhattan Community Board 5, Manhattan, New York",
+  "source": "nominatim",
+  "q": "The Plaza Hotel, Manhattan, NY"
+ },
+ "willard-intercontinental": {
+  "lat": 38.897039,
+  "lng": -77.032413,
+  "label": "Willard InterContinental Hotel, 1401, Pennsylvania Avenue Northwest, Ward 2, Washington, D",
+  "source": "nominatim",
+  "q": "Willard InterContinental, Washington, DC"
+ },
+ "chicago-cultural-center": {
+  "lat": 41.883863,
+  "lng": -87.624802,
+  "label": "Chicago Cultural Center, 78, East Washington Street, Jewelers Row, Loop, Chicago, South Ch",
+  "source": "nominatim",
+  "q": "Chicago Cultural Center, Chicago, IL"
+ },
+ "field-museum": {
+  "lat": 41.866222,
+  "lng": -87.616891,
+  "label": "Field Museum, 1400, South Lake Shore Drive, Indian Village, Kenwood, Chicago, Hyde Park To",
+  "source": "nominatim",
+  "q": "Field Museum, Chicago, IL"
+ },
+ "hotel-del-coronado": {
+  "lat": 32.679978,
+  "lng": -117.178426,
+  "label": "Hotel Del Coronado, 1500, Coronado Shores, Coronado, San Diego County, California, 92118, ",
+  "source": "nominatim",
+  "q": "Hotel del Coronado, Coronado, CA"
+ },
+ "the-ritz-carlton-san-francisco": {
+  "lat": 37.791868,
+  "lng": -122.407082,
+  "label": "The Ritz-Carlton, 600, Stockton Street, Chinatown, San Francisco, California, 94108, Unite",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton San Francisco, San Francisco, CA"
+ },
+ "terrace-on-the-park": {
+  "lat": 40.7445,
+  "lng": -73.850735,
+  "label": "Terrace on the Park, Corona",
+  "source": "photon",
+  "q": "Terrace on the Park, Flushing, NY"
+ },
+ "the-westin-kierland-resort-and-spa": {
+  "lat": 33.62574,
+  "lng": -111.931884,
+  "label": "The Westin Kierland Resort & Spa, East Main Street, Paradise Valley, Scottsdale, Maricopa ",
+  "source": "nominatim",
+  "q": "The Westin Kierland Resort & Spa, Scottsdale, AZ"
+ },
+ "the-westin-harbour-castle": {
+  "lat": 43.640982,
+  "lng": -79.375192,
+  "label": "Mizzen - Westin Harbour Castle, Toronto",
+  "source": "photon",
+  "q": "The Westin Harbour Castle, Toronto, ON"
+ },
+ "the-westin-st-francis": {
+  "lat": 37.78775,
+  "lng": -122.408976,
+  "label": "The Westin St. Francis, 335, Powell Street, Union Square, Tenderloin, San Francisco, Calif",
+  "source": "nominatim",
+  "q": "The Westin St. Francis, San Francisco, CA"
+ },
+ "hyatt-regency-new-brunswick": {
+  "lat": 40.496298,
+  "lng": -74.441038,
+  "label": "Hyatt Regency New Brunswick, 2, Albany Street, New Brunswick, Middlesex County, New Jersey",
+  "source": "nominatim",
+  "q": "Hyatt Regency New Brunswick, New Brunswick, NJ"
+ },
+ "hyatt-regency-san-francisco-airport": {
+  "lat": 37.593813,
+  "lng": -122.365367,
+  "label": "Hyatt Regency San Francisco Airport, 1333, Old Bayshore Highway, Burlingame, San Mateo Cou",
+  "source": "nominatim",
+  "q": "Hyatt Regency San Francisco Airport, Burlingame, CA"
+ },
+ "wyndham-grand-clearwater-beach": {
+  "lat": 27.97501,
+  "lng": -82.828508,
+  "label": "Wyndham Grand, South Gulfview Boulevard, Clearwater Beach, Clearwater, Pinellas County, Fl",
+  "source": "nominatim",
+  "q": "Wyndham Grand Clearwater Beach, Clearwater, FL"
+ },
+ "american-visionary-art-museum": {
+  "lat": 39.280055,
+  "lng": -76.606858,
+  "label": "American Visionary Art Museum, 800, Key Highway, Federal Hill, Baltimore, Maryland, 21230,",
+  "source": "nominatim",
+  "q": "American Visionary Art Museum, Baltimore, MD"
+ },
+ "the-george-washington-masonic-national-memorial": {
+  "lat": 38.807512,
+  "lng": -77.065993,
+  "label": "George Washington Masonic National Memorial, Alexandria",
+  "source": "photon",
+  "q": "The George Washington Masonic National Memorial, Alexandria, VA"
+ },
+ "fairmont-copley-plaza": {
+  "lat": 42.349061,
+  "lng": -71.076181,
+  "label": "The Fairmont Copley Plaza Hotel, 138, Saint James Avenue, Back Bay, Boston, Suffolk County",
+  "source": "nominatim",
+  "q": "Fairmont Copley Plaza, Boston, MA"
+ },
+ "four-seasons-hotel-westlake-village": {
+  "lat": 34.151582,
+  "lng": -118.804807,
+  "label": "Four Seasons Hotel Westlake Village, 2, Dole Drive, Westlake Village, Los Angeles County, ",
+  "source": "nominatim",
+  "q": "Four Seasons Hotel Westlake Village, Westlake Village, CA"
+ },
+ "garfield-park-conservatory": {
+  "lat": 41.886827,
+  "lng": -87.718585,
+  "label": "Garfield Park Conservatory, 300, East Garfield Park, Chicago, West Chicago Township, Cook ",
+  "source": "nominatim",
+  "q": "Garfield Park Conservatory, Chicago, IL"
+ },
+ "guild-inn-estate": {
+  "lat": 43.747693,
+  "lng": -79.192187,
+  "label": "The Guild Inn Estate Original Building, 201, Guildwood Parkway, Guildwood, Scarborough—Gui",
+  "source": "nominatim",
+  "q": "Guild Inn Estate, Scarborough, ON"
+ },
+ "hilton-san-diego-bayfront": {
+  "lat": 32.703689,
+  "lng": -117.158386,
+  "label": "Hilton San Diego Bayfront, 1, Park Boulevard, Downtown San Diego, San Diego, San Diego Cou",
+  "source": "nominatim",
+  "q": "Hilton San Diego Bayfront, San Diego, CA"
+ },
+ "lotte-new-york-palace": {
+  "lat": 40.75798,
+  "lng": -73.974769,
+  "label": "Lotte New York Palace, 455, Madison Avenue, Midtown East, Manhattan Community Board 5, Man",
+  "source": "nominatim",
+  "q": "Lotte New York Palace, Manhattan, NY"
+ },
+ "national-museum-of-women-in-the-arts": {
+  "lat": 38.900026,
+  "lng": -77.029271,
+  "label": "National Museum of Women in the Arts, 1250, New York Avenue Northwest, Downtown, Ward 2, W",
+  "source": "nominatim",
+  "q": "National Museum of Women in the Arts, Washington, DC"
+ },
+ "hotel-colonnade-coral-gables-autograph-collection": {
+  "lat": 25.750145,
+  "lng": -80.258214,
+  "label": "Hotel Colonnade Coral Gables, Autograph Collection, Coral Gables",
+  "source": "photon",
+  "q": "Hotel Colonnade Coral Gables, Autograph Collection, Coral Gables, FL"
+ },
+ "omni-la-costa-resort-and-spa": {
+  "lat": 33.091403,
+  "lng": -117.264448,
+  "label": "Omni La Costa Resort & Spa, Estrella de Mar Road, Carlsbad, San Diego County, California, ",
+  "source": "nominatim",
+  "q": "Omni La Costa Resort & Spa, Carlsbad, CA"
+ },
+ "river-rock-casino-resort": {
+  "lat": 49.19631,
+  "lng": -123.127799,
+  "label": "River Rock Casino Resort, 8811, River Road, Bridgeport Village, City Centre, Richmond, Met",
+  "source": "nominatim",
+  "q": "River Rock Casino Resort, Richmond, BC"
+ },
+ "odyssey-cruises": {
+  "lat": 38.874952,
+  "lng": -77.021123,
+  "label": "City Cruises Washington DC, Washington",
+  "source": "photon",
+  "q": "Odyssey Cruises, Washington, DC"
+ },
+ "roy-thomson-hall": {
+  "lat": 43.646559,
+  "lng": -79.386339,
+  "label": "Roy Thomson Hall, 60, Simcoe Street, Entertainment District, Downtown, Wellington Place, S",
+  "source": "nominatim",
+  "q": "Roy Thomson Hall, Toronto, ON"
+ },
+ "palmer-house-a-hilton-hotel": {
+  "lat": 41.880333,
+  "lng": -87.62695,
+  "label": "The Palmer House Hilton, Chicago",
+  "source": "photon",
+  "q": "Palmer House, a Hilton Hotel, Chicago, IL"
+ },
+ "sheraton-boston": {
+  "lat": 42.346511,
+  "lng": -71.083867,
+  "label": "Sheraton Boston Hotel, 39, Dalton Street, Back Bay, Boston, Suffolk County, Massachusetts,",
+  "source": "nominatim",
+  "q": "Sheraton Boston, Boston, MA"
+ },
+ "the-westin-copley-place": {
+  "lat": 42.348575,
+  "lng": -71.077203,
+  "label": "The Westin Copley Place, 10, Huntington Avenue, Back Bay, Boston, Suffolk County, Massachu",
+  "source": "nominatim",
+  "q": "The Westin Copley Place, Boston, MA"
+ },
+ "diyanet-center-of-america": {
+  "lat": 38.983491,
+  "lng": -76.843842,
+  "label": "Diyanet Center of America, 9704, Good Luck Road, Seabrook Acres, Seabrook, Prince George's",
+  "source": "nominatim",
+  "q": "Diyanet Center of America, Lanham, MD"
+ },
+ "hilton-pearl-river": {
+  "lat": 41.04837,
+  "lng": -74.001655,
+  "label": "Hilton Pearl River, 500, Veterans Memorial Drive, Pearl River, Town of Orangetown, Rocklan",
+  "source": "nominatim",
+  "q": "Hilton Pearl River, Pearl River, NY"
+ },
+ "hilton-san-francisco-union-square": {
+  "lat": 37.785734,
+  "lng": -122.410437,
+  "label": "Hilton San Francisco Union Square, 333, O'Farrell Street, Union Square, Tenderloin, San Fr",
+  "source": "nominatim",
+  "q": "Hilton San Francisco Union Square, San Francisco, CA"
+ },
+ "jw-marriott-marco-island-beach-resort": {
+  "lat": 25.927791,
+  "lng": -81.728574,
+  "label": "JW Marriott Marco Island Beach Resort, 400, South Collier Boulevard, Marco Island, Collier",
+  "source": "nominatim",
+  "q": "JW Marriott Marco Island Beach Resort, Marco Island, FL"
+ },
+ "marriott-phoenix-resort-tempe-at-the-buttes": {
+  "lat": 33.403665,
+  "lng": -111.970141,
+  "label": "Marriott Phoenix Resort Tempe at The Buttes, 2000, West Westcourt Way, Tempe, Maricopa Cou",
+  "source": "nominatim",
+  "q": "Marriott Phoenix Resort Tempe at the Buttes, Tempe, AZ"
+ },
+ "renaissance-esmeralda-indian-wells": {
+  "lat": 33.722876,
+  "lng": -116.325775,
+  "label": "Esmeralda Renaissance Resort & Spa, Indian Wells Lane, Indian Wells, Riverside County, Cal",
+  "source": "nominatim",
+  "q": "Renaissance Esmeralda Indian Wells, Indian Wells, CA"
+ },
+ "ritz-carlton-amelia-island": {
+  "lat": 30.594206,
+  "lng": -81.444715,
+  "label": "The Ritz-Carlton, Amelia Island, Amelia Island Parkway, American Beach, Nassau County, Flo",
+  "source": "nominatim",
+  "q": "Ritz-Carlton, Amelia Island, Amelia Island, FL"
+ },
+ "the-don-cesar": {
+  "lat": 27.70927,
+  "lng": -82.737277,
+  "label": "The Don CeSar, 3400, Gulf Boulevard, Saint Pete Beach, Pinellas County, Florida, 33706, Un",
+  "source": "nominatim",
+  "q": "The Don CeSar, St. Pete Beach, FL"
+ },
+ "seascape-beach-resort": {
+  "lat": 36.952081,
+  "lng": -121.878933,
+  "label": "Seascape Beach Resort, Rio Del Mar",
+  "source": "photon",
+  "q": "Seascape Beach Resort, Aptos, CA"
+ },
+ "the-eglinton-grand": {
+  "lat": 43.704324,
+  "lng": -79.410504,
+  "label": "The Eglinton Grand, Eglinton Avenue West, Chaplin Estates, Lawrence Park South, Eglinton—L",
+  "source": "nominatim",
+  "q": "The Eglinton Grand, Toronto, ON"
+ },
+ "the-langham-huntington-pasadena": {
+  "lat": 34.120753,
+  "lng": -118.133423,
+  "label": "The Langham Huntington, 1401, South Oak Knoll Avenue, Oak Knoll, Pasadena Council District",
+  "source": "nominatim",
+  "q": "The Langham Huntington, Pasadena, Pasadena, CA"
+ },
+ "the-ritz-carlton-half-moon-bay": {
+  "lat": 37.435337,
+  "lng": -122.441445,
+  "label": "Ritz Carlton Half Moon Bay, Fairway Drive, Half Moon Bay, San Mateo County, California, 94",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton Half Moon Bay, Half Moon Bay, CA"
+ },
+ "turning-stone-resort-and-casino": {
+  "lat": 43.115055,
+  "lng": -75.588787,
+  "label": "Turning Stone Resort Casino, 5218, Patrick Road, Town of Verona, Oneida County, New York, ",
+  "source": "nominatim",
+  "q": "Turning Stone Resort & Casino, Verona, NY"
+ },
+ "200-peachtree": {
+  "lat": 33.758972,
+  "lng": -84.388235,
+  "label": "200 Peachtree St., 200, Peachtree Street Northeast, Hotel District, Atlanta, Fulton County",
+  "source": "nominatim",
+  "q": "200 Peachtree, Atlanta, GA"
+ },
+ "balboa-bay-resort": {
+  "lat": 33.615105,
+  "lng": -117.914149,
+  "label": "The Balboa Bay Club & Resort, 1221, West Coast Highway, West Newport, Newport Beach, Orang",
+  "source": "nominatim",
+  "q": "Balboa Bay Resort, Newport Beach, CA"
+ },
+ "boston-park-plaza": {
+  "lat": 42.350962,
+  "lng": -71.069616,
+  "label": "Hilton Boston Park Plaza, 50, Park Plaza, Downtown, Boston, Suffolk County, Massachusetts,",
+  "source": "nominatim",
+  "q": "Boston Park Plaza, Boston, MA"
+ },
+ "dorothy-chandler-pavilion": {
+  "lat": 34.056613,
+  "lng": -118.248922,
+  "label": "Dorothy Chandler Pavilion, 135, North Grand Avenue, Civic Center, Downtown, Los Angeles, L",
+  "source": "nominatim",
+  "q": "Dorothy Chandler Pavilion, Los Angeles, CA"
+ },
+ "fairmont-miramar-hotel-and-bungalows": {
+  "lat": 34.018022,
+  "lng": -118.501613,
+  "label": "Fairmont Miramar - Hotel & Bungalows, 101, Wilshire Boulevard, Downtown Santa Monica, Sant",
+  "source": "nominatim",
+  "q": "Fairmont Miramar Hotel & Bungalows, Santa Monica, CA"
+ },
+ "fort-lauderdale-marriott-harbor-beach-resort-and-spa": {
+  "lat": 26.105926,
+  "lng": -80.105828,
+  "label": "Fort Lauderdale Marriott Harbor Beach Resort & Spa, 3030, Holiday Drive, Harbor Beach, For",
+  "source": "nominatim",
+  "q": "Fort Lauderdale Marriott Harbor Beach Resort & Spa, Fort Lauderdale, FL"
+ },
+ "grand-bay-hotel-san-francisco": {
+  "lat": 37.523506,
+  "lng": -122.261039,
+  "label": "Grand Bay Hotel San Francisco, 223, Twin Dolphin Drive, Redwood City, San Mateo County, Ca",
+  "source": "nominatim",
+  "q": "Grand Bay Hotel San Francisco, Redwood City, CA"
+ },
+ "hilton-short-hills": {
+  "lat": 40.741761,
+  "lng": -74.367354,
+  "label": "Hilton Short Hills, 41, John F. Kennedy Parkway, Short Hills, Millburn, Essex County, New ",
+  "source": "nominatim",
+  "q": "Hilton Short Hills, Short Hills, NJ"
+ },
+ "hotel-casa-del-mar": {
+  "lat": 34.006419,
+  "lng": -118.491266,
+  "label": "Hotel Casa Del Mar, 1910, Ocean Way, Downtown Santa Monica, Santa Monica, Los Angeles Coun",
+  "source": "nominatim",
+  "q": "Hotel Casa Del Mar, Santa Monica, CA"
+ },
+ "hyatt-regency-orange-county": {
+  "lat": 33.789577,
+  "lng": -117.916845,
+  "label": "Hyatt Regency Orange County, 11999, Harbor Boulevard, Anaheim Resort District, Garden Grov",
+  "source": "nominatim",
+  "q": "Hyatt Regency Orange County, Garden Grove, CA"
+ },
+ "intercontinental-chicago-magnificent-mile": {
+  "lat": 41.891348,
+  "lng": -87.623558,
+  "label": "InterContinental Chicago Hotel, 505, North Michigan Avenue, Magnificent Mile, Near North S",
+  "source": "nominatim",
+  "q": "InterContinental Chicago Magnificent Mile, Chicago, IL"
+ },
+ "jw-marriott-chicago": {
+  "lat": 41.879266,
+  "lng": -87.633028,
+  "label": "JW Marriott Chicago, 151, West Adams Street, Financial District, Loop, Chicago, South Chic",
+  "source": "nominatim",
+  "q": "JW Marriott Chicago, Chicago, IL"
+ },
+ "hyatt-regency-clearwater-beach-resort-and-spa": {
+  "lat": 27.973694,
+  "lng": -82.828807,
+  "label": "Hyatt Regency, Clearwater Beach",
+  "source": "photon",
+  "q": "Hyatt Regency Clearwater Beach Resort & Spa, Clearwater, FL"
+ },
+ "jw-marriott-indianapolis": {
+  "lat": 39.766585,
+  "lng": -86.167694,
+  "label": "JW Marriott Indianapolis, 10, South West Street, Indianapolis, Center Township, Marion Cou",
+  "source": "nominatim",
+  "q": "JW Marriott Indianapolis, Indianapolis, IN"
+ },
+ "kimpton-sawyer-hotel": {
+  "lat": 38.581506,
+  "lng": -121.499451,
+  "label": "Kimpton Sawyer Hotel, 500, J Street, Downtown, Sacramento, Sacramento County, California, ",
+  "source": "nominatim",
+  "q": "Kimpton Sawyer Hotel, Sacramento, CA"
+ },
+ "lord-baltimore-hotel": {
+  "lat": 39.289775,
+  "lng": -76.616111,
+  "label": "Lord Baltimore Hotel, 20, West Baltimore Street, Chinatown, Downtown, Baltimore, Maryland,",
+  "source": "nominatim",
+  "q": "Lord Baltimore Hotel, Baltimore, MD"
+ },
+ "oxford-exchange": {
+  "lat": 27.944948,
+  "lng": -82.464597,
+  "label": "Oxford Exchange, 420, West Kennedy Boulevard, Riverside, Harbour Island, Tampa, Hillsborou",
+  "source": "nominatim",
+  "q": "Oxford Exchange, Tampa, FL"
+ },
+ "phoenix-art-museum": {
+  "lat": 33.466744,
+  "lng": -112.072103,
+  "label": "Phoenix Art Museum, 1625, North Central Avenue, Encanto, Phoenix, Maricopa County, Arizona",
+  "source": "nominatim",
+  "q": "Phoenix Art Museum, Phoenix, AZ"
+ },
+ "renaissance-orlando-at-seaworld": {
+  "lat": 28.411767,
+  "lng": -81.469148,
+  "label": "Renaissance Orlando at SeaWorld®, 6677, Sea Harbor Drive, Orlando, Orange County, Florida,",
+  "source": "nominatim",
+  "q": "Renaissance Orlando at SeaWorld, Orlando, FL"
+ },
+ "palais-royale-ballroom": {
+  "lat": 43.636684,
+  "lng": -79.447144,
+  "label": "Palais Royale, Toronto",
+  "source": "photon",
+  "q": "Palais Royale Ballroom, Toronto, ON"
+ },
+ "the-drake-hotel": {
+  "lat": 41.900421,
+  "lng": -87.623419,
+  "label": "The Drake Hotel, 140, East Walton Place, Gold Coast, Near North Side, Chicago, North Chica",
+  "source": "nominatim",
+  "q": "The Drake Hotel, Chicago, IL"
+ },
+ "sheraton-grand-chicago-riverwalk": {
+  "lat": 41.889137,
+  "lng": -87.61948,
+  "label": "Sheraton Grand Chicago, Chicago",
+  "source": "photon",
+  "q": "Sheraton Grand Chicago Riverwalk, Chicago, IL"
+ },
+ "the-legacy-castle": {
+  "lat": 40.95617,
+  "lng": -74.283399,
+  "label": "The Legacy Castle, Alexander Avenue, Pompton Plains, Pequannock Township, Morris County, N",
+  "source": "nominatim",
+  "q": "The Legacy Castle, Pompton Plains, NJ"
+ },
+ "the-ritz-carlton-marina-del-rey": {
+  "lat": 33.984304,
+  "lng": -118.451163,
+  "label": "The Ritz-Carlton Marina del Rey, Admiralty Way, Marina del Rey, Los Angeles County, Califo",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton, Marina del Rey, Marina del Rey, CA"
+ },
+ "the-opus-westchester-autograph-collection": {
+  "lat": 41.03289,
+  "lng": -73.767306,
+  "label": "The Opus Westchester, Autograph Collection, White Plains",
+  "source": "photon",
+  "q": "The Opus Westchester, Autograph Collection, White Plains, NY"
+ },
+ "union-station-chicago-great-hall": {
+  "lat": 41.878691,
+  "lng": -87.639261,
+  "label": "Chicago Union Station, Chicago",
+  "source": "photon",
+  "q": "Union Station Chicago (Great Hall), Chicago, IL"
+ },
+ "buffalo-marriott-lecom-harborcenter": {
+  "lat": 42.876871,
+  "lng": -78.876924,
+  "label": "Buffalo Marriott at LECOM Harborcenter, Buffalo",
+  "source": "photon",
+  "q": "Buffalo Marriott LECOM Harborcenter, Buffalo, NY"
+ },
+ "east-wind-long-island": {
+  "lat": 40.944939,
+  "lng": -72.817931,
+  "label": "East Wind Long Island, 5720, NY-25A, Wading River, Town of Riverhead, Suffolk County, New ",
+  "source": "nominatim",
+  "q": "East Wind Long Island, Wading River, NY"
+ },
+ "four-seasons-hotel-washington-dc": {
+  "lat": 38.904475,
+  "lng": -77.05723,
+  "label": "Four Seasons Hotel Washington, DC, 2800, Pennsylvania Avenue Northwest, Georgetown, Ward 2",
+  "source": "nominatim",
+  "q": "Four Seasons Hotel Washington DC, Georgetown, DC"
+ },
+ "hilton-anaheim": {
+  "lat": 33.800537,
+  "lng": -117.918428,
+  "label": "Hilton Anaheim, 777, North Palm Court, Anaheim Resort District, Anaheim, Orange County, Ca",
+  "source": "nominatim",
+  "q": "Hilton Anaheim, Anaheim, CA"
+ },
+ "eau-palm-beach-resort-and-spa": {
+  "lat": 26.583029,
+  "lng": -80.038519,
+  "label": "Eau Resort & Spa, Manalapan",
+  "source": "photon",
+  "q": "Eau Palm Beach Resort & Spa, Manalapan, FL"
+ },
+ "hilton-orlando-bonnet-creek": {
+  "lat": 28.355726,
+  "lng": -81.534842,
+  "label": "Signia by Hilton Orlando - An Official Walt Disney World® Hotel, 14100, Bonnet Creek Resor",
+  "source": "nominatim",
+  "q": "Hilton Orlando Bonnet Creek, Orlando, FL"
+ },
+ "hilton-virginia-beach-oceanfront": {
+  "lat": 36.858832,
+  "lng": -75.977625,
+  "label": "Hilton - Virginia Beach Oceanfront, 3001, Atlantic Avenue, Virginia Beach, Virginia, 23451",
+  "source": "nominatim",
+  "q": "Hilton Virginia Beach Oceanfront, Virginia Beach, VA"
+ },
+ "hyatt-centric-fisherman-s-wharf": {
+  "lat": 37.805863,
+  "lng": -122.416148,
+  "label": "Hyatt Centric Fisherman's Wharf San Francisco, 555, North Point Street, Fisherman's Wharf,",
+  "source": "nominatim",
+  "q": "Hyatt Centric Fisherman's Wharf, San Francisco, CA"
+ },
+ "jekyll-island-club-resort": {
+  "lat": 31.059341,
+  "lng": -81.422127,
+  "label": "Jekyll Island Club Resort, 371, Riverview Drive, Glynn County, Georgia, 31527, United Stat",
+  "source": "nominatim",
+  "q": "Jekyll Island Club Resort, Jekyll Island, GA"
+ },
+ "millennium-biltmore-los-angeles": {
+  "lat": 34.049304,
+  "lng": -118.253518,
+  "label": "Millennium Biltmore Hotel, 506, South Grand Avenue, Jewelry District, Historic Core, Downt",
+  "source": "nominatim",
+  "q": "Millennium Biltmore Los Angeles, Los Angeles, CA"
+ },
+ "museum-of-science": {
+  "lat": 42.367411,
+  "lng": -71.071109,
+  "label": "Museum of Science, 1, Science Park, West End, Boston, Suffolk County, Massachusetts, 02214",
+  "source": "nominatim",
+  "q": "Museum of Science, Boston, MA"
+ },
+ "orlando-world-center-marriott": {
+  "lat": 28.361145,
+  "lng": -81.509315,
+  "label": "Orlando World Center Marriott, 8701, World Center Drive, Orlando, Orange County, Florida, ",
+  "source": "nominatim",
+  "q": "Orlando World Center Marriott, Orlando, FL"
+ },
+ "richard-nixon-library": {
+  "lat": 33.889506,
+  "lng": -117.818946,
+  "label": "Richard Nixon Presidential Library & Museum, Shaw Lane, Yorba Linda, Orange County, Califo",
+  "source": "nominatim",
+  "q": "Richard Nixon Library, Yorba Linda, CA"
+ },
+ "santa-clara-marriott": {
+  "lat": 37.390681,
+  "lng": -121.974255,
+  "label": "Santa Clara Marriott, Santa Clara, Santa Clara County, California, United States",
+  "source": "nominatim",
+  "q": "Santa Clara Marriott, Santa Clara, CA"
+ },
+ "paradise-point-resort-and-spa": {
+  "lat": 32.775078,
+  "lng": -117.239086,
+  "label": "Paradise Point Resort and Spa, San Diego",
+  "source": "photon",
+  "q": "Paradise Point Resort & Spa, San Diego, CA"
+ },
+ "renaissance-baltimore-harborplace": {
+  "lat": 39.287358,
+  "lng": -76.611443,
+  "label": "The Gallery at Harborplace, Baltimore",
+  "source": "photon",
+  "q": "Renaissance Baltimore Harborplace, Baltimore, MD"
+ },
+ "sheraton-virginia-beach-oceanfront": {
+  "lat": 36.863626,
+  "lng": -75.979052,
+  "label": "Sheraton - Virginia Beach Oceanfront, 3501, Atlantic Avenue, Virginia Beach, Virginia, 234",
+  "source": "nominatim",
+  "q": "Sheraton Virginia Beach Oceanfront, Virginia Beach, VA"
+ },
+ "signia-by-hilton-san-jose": {
+  "lat": 37.333061,
+  "lng": -121.888704,
+  "label": "Signia, 170, South Market Street, Downtown Historic District, Japantown, San Jose, Santa C",
+  "source": "nominatim",
+  "q": "Signia by Hilton San Jose, San Jose, CA"
+ },
+ "the-fermenting-cellar": {
+  "lat": 43.649877,
+  "lng": -79.360516,
+  "label": "The Fermenting Cellar, 28, Distillery Lane, Distillery District, Downtown, St Lawrence-Eas",
+  "source": "nominatim",
+  "q": "The Fermenting Cellar, Toronto, ON"
+ },
+ "the-palms-hotel-and-spa": {
+  "lat": 25.806103,
+  "lng": -80.124041,
+  "label": "The Palms Hotel & Spa, 3025, Collins Avenue, Miami Beach, Miami-Dade County, Florida, 3314",
+  "source": "nominatim",
+  "q": "The Palms Hotel & Spa, Miami Beach, FL"
+ },
+ "allegria-hotel": {
+  "lat": 40.584318,
+  "lng": -73.666414,
+  "label": "Allegria Hotel, 80, West Broadway, City of Long Beach, Nassau County, New York, 11561, Uni",
+  "source": "nominatim",
+  "q": "Allegria Hotel, Long Beach, NY"
+ },
+ "the-royal-ambassador": {
+  "lat": 43.866982,
+  "lng": -79.841126,
+  "label": "Royal Ambassador Banquet Hall, Caledon",
+  "source": "photon",
+  "q": "The Royal Ambassador, Caledon East, ON"
+ },
+ "conrad-indianapolis": {
+  "lat": 39.767455,
+  "lng": -86.159434,
+  "label": "Conrad Indianapolis, West Court Street, Indianapolis, Center Township, Marion County, Indi",
+  "source": "nominatim",
+  "q": "Conrad Indianapolis, Indianapolis, IN"
+ },
+ "wyndham-grand-orlando-resort-bonnet-creek": {
+  "lat": 28.358473,
+  "lng": -81.53499,
+  "label": "Wyndham Grand Orlando Resort Bonnet Creek",
+  "source": "photon",
+  "q": "Wyndham Grand Orlando Resort Bonnet Creek, Orlando, FL"
+ },
+ "danversport": {
+  "lat": 42.557792,
+  "lng": -70.917496,
+  "label": "Danversport, 161, Elliott Street, Danversport, Danvers, Essex County, Massachusetts, 01923",
+  "source": "nominatim",
+  "q": "Danversport, Danvers, MA"
+ },
+ "embassy-grand-convention-centre": {
+  "lat": 43.767804,
+  "lng": -79.658988,
+  "label": "Embassy Grand Convention Centre, 8800, The Gore Road, Ebenezer, Brampton, Peel Region, Ont",
+  "source": "nominatim",
+  "q": "Embassy Grand Convention Centre, Brampton, ON"
+ },
+ "graydon-hall-manor": {
+  "lat": 43.764075,
+  "lng": -79.342503,
+  "label": "Graydon Hall Manor, 185, Graydon Hall Drive, Graydon Hall, Fenside-Parkwoods, Don Valley E",
+  "source": "nominatim",
+  "q": "Graydon Hall Manor, North York, ON"
+ },
+ "intercontinental-boston": {
+  "lat": 42.353792,
+  "lng": -71.052007,
+  "label": "InterContinental Boston, 510, Atlantic Avenue, Waterfront, Downtown, Boston, Suffolk Count",
+  "source": "nominatim",
+  "q": "InterContinental Boston, Boston, MA"
+ },
+ "intercontinental-los-angeles-downtown": {
+  "lat": 34.050022,
+  "lng": -118.260036,
+  "label": "InterContinental Los Angeles Downtown, 900, Wilshire Boulevard, Financial District, Downto",
+  "source": "nominatim",
+  "q": "InterContinental Los Angeles Downtown, Los Angeles, CA"
+ },
+ "graduate-annapolis-graduate-by-hilton": {
+  "lat": 38.978178,
+  "lng": -76.498304,
+  "label": "Graduate by Hilton Annapolis, Annapolis",
+  "source": "photon",
+  "q": "Graduate Annapolis (Graduate by Hilton), Annapolis, MD"
+ },
+ "mandarin-oriental-boston": {
+  "lat": 42.348687,
+  "lng": -71.0816,
+  "label": "Mandarin Oriental, 776, Boylston Street, Back Bay, Boston, Suffolk County, Massachusetts, ",
+  "source": "nominatim",
+  "q": "Mandarin Oriental Boston, Boston, MA"
+ },
+ "samuel-riggs-iv-alumni-center": {
+  "lat": 38.989569,
+  "lng": -76.949092,
+  "label": "Samuel Riggs IV Alumni Center, 3910, Fieldhouse Drive, Old Town, College Park, Prince Geor",
+  "source": "nominatim",
+  "q": "Samuel Riggs IV Alumni Center, College Park, MD"
+ },
+ "seaport-hotel": {
+  "lat": 42.347003,
+  "lng": -71.042622,
+  "label": "Omni Boston at the Seaport, 450, Summer Street, Seaport, Boston, Suffolk County, Massachus",
+  "source": "nominatim",
+  "q": "Seaport Hotel, Boston, MA"
+ },
+ "scottish-rite-of-freemasonry": {
+  "lat": 39.335217,
+  "lng": -76.61889,
+  "label": "Scottish Rite Temple Freemasonry, Baltimore",
+  "source": "photon",
+  "q": "Scottish Rite of Freemasonry, Baltimore, MD"
+ },
+ "the-newbury-boston": {
+  "lat": 42.352933,
+  "lng": -71.071488,
+  "label": "The Newbury Boston, 1, Newbury Street, Back Bay, Boston, Suffolk County, Massachusetts, 02",
+  "source": "nominatim",
+  "q": "The Newbury Boston, Boston, MA"
+ },
+ "sheraton-grand-at-wild-horse-pass": {
+  "lat": 33.266597,
+  "lng": -111.991732,
+  "label": "Sheraton Grand at Wild Horse Pass, Chandler",
+  "source": "photon",
+  "q": "Sheraton Grand at Wild Horse Pass, Phoenix, AZ"
+ },
+ "the-palace-at-somerset-park": {
+  "lat": 40.53092,
+  "lng": -74.534102,
+  "label": "The Palace at Somerset Park, 333, Davidson Avenue, Franklin Township, Somerset County, New",
+  "source": "nominatim",
+  "q": "The Palace at Somerset Park, Somerset, NJ"
+ },
+ "the-ritz-carlton-key-biscayne": {
+  "lat": 25.691548,
+  "lng": -80.158025,
+  "label": "The Ritz-Carlton Key Biscayne, Miami, 455, Grand Bay Drive South, Key Biscayne, Miami-Dade",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton Key Biscayne, Key Biscayne, FL"
+ },
+ "the-ritz-carlton-tysons-corner": {
+  "lat": 38.924261,
+  "lng": -77.223872,
+  "label": "The Ritz-Carlton, Tysons Corner, 1700, Tysons Boulevard, McLean, Fairfax County, Virginia,",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton, Tysons Corner, McLean, VA"
+ },
+ "watkins-glen-harbor-hotel": {
+  "lat": 42.383286,
+  "lng": -76.873735,
+  "label": "Watkins Glen Harbor Hotel, 16, North Franklin Street, Watkins Glen, Town of Dix, Schuyler ",
+  "source": "nominatim",
+  "q": "Watkins Glen Harbor Hotel, Watkins Glen, NY"
+ },
+ "anaheim-marriott": {
+  "lat": 33.799045,
+  "lng": -117.918297,
+  "label": "Anaheim Marriott, 700, West Convention Way, Anaheim Resort District, Anaheim, Orange Count",
+  "source": "nominatim",
+  "q": "Anaheim Marriott, Anaheim, CA"
+ },
+ "the-waterfront-beach-resort-a-hilton-hotel": {
+  "lat": 33.652951,
+  "lng": -117.993757,
+  "label": "The Hilton Waterfront Beach Resort, Huntington Beach",
+  "source": "photon",
+  "q": "The Waterfront Beach Resort, a Hilton Hotel, Huntington Beach, CA"
+ },
+ "congress-plaza-hotel": {
+  "lat": 41.874959,
+  "lng": -87.624832,
+  "label": "Congress Plaza Hotel, 520, South Michigan Avenue, Printer's Row, Loop, Chicago, South Chic",
+  "source": "nominatim",
+  "q": "Congress Plaza Hotel, Chicago, IL"
+ },
+ "grand-hyatt-tampa-bay": {
+  "lat": 27.965209,
+  "lng": -82.550119,
+  "label": "Grand Hyatt Tampa Bay, 2900, Bayport Drive, Tampa, Hillsborough County, Florida, 33607, Un",
+  "source": "nominatim",
+  "q": "Grand Hyatt Tampa Bay, Tampa, FL"
+ },
+ "bahia-mar-fort-lauderdale-beach-doubletree": {
+  "lat": 26.113546,
+  "lng": -80.106113,
+  "label": "Bahia Mar Fort Lauderdale Beach - a DoubleTree by Hilton Hotel, Fort Lauderdale",
+  "source": "photon",
+  "q": "Bahia Mar Fort Lauderdale Beach, DoubleTree, Fort Lauderdale, FL"
+ },
+ "heritage-hall": {
+  "lat": 49.25729,
+  "lng": -123.100817,
+  "label": "Heritage Hall, 3102, Main Street, Mount Pleasant, Vancouver, Metro Vancouver Regional Dist",
+  "source": "nominatim",
+  "q": "Heritage Hall, Vancouver (Main St), BC"
+ },
+ "hyatt-regency-sacramento": {
+  "lat": 38.577809,
+  "lng": -121.490973,
+  "label": "Hyatt Regency Sacramento, 1209, L Street, Downtown, Sacramento, Sacramento County, Califor",
+  "source": "nominatim",
+  "q": "Hyatt Regency Sacramento, Sacramento, CA"
+ },
+ "indianapolis-marriott-downtown": {
+  "lat": 39.766396,
+  "lng": -86.164799,
+  "label": "Marriott Indianapolis Downtown, 350, West Maryland Street, Indianapolis, Center Township, ",
+  "source": "nominatim",
+  "q": "Indianapolis Marriott Downtown, Indianapolis, IN"
+ },
+ "intercontinental-buckhead-atlanta": {
+  "lat": 33.845386,
+  "lng": -84.3678,
+  "label": "InterContinental Buckhead Atlanta, 3315, Peachtree Road Northeast, Buckhead, Atlanta, Fult",
+  "source": "nominatim",
+  "q": "InterContinental Buckhead Atlanta, Atlanta, GA"
+ },
+ "hyatt-regency-chesapeake-bay-golf-resort-spa-and-marina": {
+  "lat": 38.562042,
+  "lng": -76.048383,
+  "label": "Hyatt Regency Chesapeake Bay Golf Resort, Spa & Marina, Cambridge",
+  "source": "photon",
+  "q": "Hyatt Regency Chesapeake Bay Golf Resort, Spa and Marina, Cambridge, MD"
+ },
+ "intercontinental-miami": {
+  "lat": 25.772449,
+  "lng": -80.185469,
+  "label": "InterContinental Miami, 100, Chopin Plaza, Torch of Friendship, Miami, Miami-Dade County, ",
+  "source": "nominatim",
+  "q": "InterContinental Miami, Miami, FL"
+ },
+ "long-island-marriott": {
+  "lat": 40.723598,
+  "lng": -73.587652,
+  "label": "Long Island Marriott, 101, James Doolittle Boulevard, East Garden City, Uniondale, Town of",
+  "source": "nominatim",
+  "q": "Long Island Marriott, Uniondale, NY"
+ },
+ "los-coyotes-country-club": {
+  "lat": 33.886719,
+  "lng": -117.979728,
+  "label": "Los Coyotes Country Club, 8888, Los Coyotes Drive, Buena Park, Orange County, California, ",
+  "source": "nominatim",
+  "q": "Los Coyotes Country Club, Buena Park, CA"
+ },
+ "margaritaville-hollywood-beach-resort": {
+  "lat": 26.01881,
+  "lng": -80.116231,
+  "label": "Margaritaville Hollywood Beach Resort, 1111, North Ocean Drive, Hollywood, Broward County,",
+  "source": "nominatim",
+  "q": "Margaritaville Hollywood Beach Resort, Hollywood, FL"
+ },
+ "maritime-parc": {
+  "lat": 40.709542,
+  "lng": -74.041691,
+  "label": "Maritime Parc, Hudson River Waterfront Walkway, Colgate Center, Communipaw, Jersey City, H",
+  "source": "nominatim",
+  "q": "Maritime Parc, Jersey City, NJ"
+ },
+ "renaissance-boston-waterfront": {
+  "lat": 42.348021,
+  "lng": -71.039223,
+  "label": "Renaissance Boston Seaport District, 606, Congress Street, Seaport, Boston, Suffolk County",
+  "source": "nominatim",
+  "q": "Renaissance Boston Waterfront, Boston, MA"
+ },
+ "royal-sonesta-boston": {
+  "lat": 42.366568,
+  "lng": -71.075115,
+  "label": "The Royal Sonesta Boston, 40, Edwin H. Land Boulevard, East Cambridge, Cambridge, Middlese",
+  "source": "nominatim",
+  "q": "Royal Sonesta Boston, Cambridge, MA"
+ },
+ "tampa-marriott-water-street": {
+  "lat": 27.940915,
+  "lng": -82.453872,
+  "label": "Tampa Marriott Water Street, 505, Water Street, Wilhelmina, Harbour Island, Tampa, Hillsbo",
+  "source": "nominatim",
+  "q": "Tampa Marriott Water Street, Tampa, FL"
+ },
+ "the-rockleigh": {
+  "lat": 41.00426,
+  "lng": -73.941135,
+  "label": "The Rockleigh, Paris Avenue, Rockleigh, Bergen County, New Jersey, 07647, United States",
+  "source": "nominatim",
+  "q": "The Rockleigh, Rockleigh, NJ"
+ },
+ "the-us-grant": {
+  "lat": 32.715947,
+  "lng": -117.161512,
+  "label": "The US Grant, A Luxury Collection Hotel, 326, Broadway, Lower Sweetwater, Chula Vista, San",
+  "source": "nominatim",
+  "q": "The US Grant, San Diego, CA"
+ },
+ "the-westin-fort-lauderdale-beach-resort": {
+  "lat": 26.126926,
+  "lng": -80.10428,
+  "label": "The Westin Fort Lauderdale Beach Resort, 321, North Fort Lauderdale Beach Boulevard, Birch",
+  "source": "nominatim",
+  "q": "The Westin Fort Lauderdale Beach Resort, Fort Lauderdale, FL"
+ },
+ "the-westin-tampa-waterside": {
+  "lat": 27.938472,
+  "lng": -82.454887,
+  "label": "The Westin Tampa Waterside, South Harbour Island Boulevard, Wilhelmina, Harbour Island, Ta",
+  "source": "nominatim",
+  "q": "The Westin Tampa Waterside, Tampa, FL"
+ },
+ "vizcaya-museum-and-gardens": {
+  "lat": 25.744699,
+  "lng": -80.211577,
+  "label": "Vizcaya Museum and Gardens, Brickell Hammock, Miami, Miami-Dade County, Florida, United St",
+  "source": "nominatim",
+  "q": "Vizcaya Museum and Gardens, Miami, FL"
+ },
+ "the-westin-peachtree-plaza": {
+  "lat": 33.75944,
+  "lng": -84.388376,
+  "label": "The Westin Peachtree Plaza, Atlanta, Atlanta",
+  "source": "photon",
+  "q": "The Westin Peachtree Plaza, Atlanta, GA"
+ },
+ "w-fort-lauderdale": {
+  "lat": 26.128612,
+  "lng": -80.10397,
+  "label": "W Fort Lauderdale, Riomar Street, Birch Ocean Front, Fort Lauderdale, Broward County, Flor",
+  "source": "nominatim",
+  "q": "W Fort Lauderdale, Fort Lauderdale, FL"
+ },
+ "the-whitley-luxury-collection-buckhead": {
+  "lat": 33.850533,
+  "lng": -84.363189,
+  "label": "The Whitley, a Luxury Collection Hotel, Atlanta Buckhead, Atlanta",
+  "source": "photon",
+  "q": "The Whitley, Luxury Collection, Buckhead, Atlanta, GA"
+ },
+ "burnaby-lake-rowing-pavilion": {
+  "lat": 49.245432,
+  "lng": -122.95905,
+  "label": "Burnaby Lake Rowing Pavilion, 6871, Roberts Street, Central Valley, Burnaby, Metro Vancouv",
+  "source": "nominatim",
+  "q": "Burnaby Lake Rowing Pavilion, Burnaby, BC"
+ },
+ "chateau-le-jardin": {
+  "lat": 43.789574,
+  "lng": -79.626731,
+  "label": "Château Le Jardin, Highway 27, Vaughan, York Region, Ontario, L4H 0A7, Canada",
+  "source": "nominatim",
+  "q": "Chateau Le Jardin, Vaughan, ON"
+ },
+ "baltimore-marriott-inner-harbor-at-camden-yards": {
+  "lat": 39.286765,
+  "lng": -76.621437,
+  "label": "Baltimore Marriott Inner Harbor Camden Yards, Baltimore",
+  "source": "photon",
+  "q": "Baltimore Marriott Inner Harbor at Camden Yards, Baltimore, MD"
+ },
+ "congressional-country-club": {
+  "lat": 38.995887,
+  "lng": -77.175557,
+  "label": "Congressional Country Club, 8500, River Road, Quarry Springs, Bethesda, Montgomery County,",
+  "source": "nominatim",
+  "q": "Congressional Country Club, Bethesda, MD"
+ },
+ "crystal-gateway-marriott": {
+  "lat": 38.858745,
+  "lng": -77.052668,
+  "label": "Crystal Gateway Marriott, 1700, Richmond Highway, National Landing, Crystal City, Arlingto",
+  "source": "nominatim",
+  "q": "Crystal Gateway Marriott, Arlington, VA"
+ },
+ "foxchase-manor": {
+  "lat": 38.775167,
+  "lng": -77.530501,
+  "label": "Foxchase Manor, 8310, Chatsworth Drive, Chatsworth Village, Manassas, Prince William Count",
+  "source": "nominatim",
+  "q": "Foxchase Manor, Manassas, VA"
+ },
+ "doubletree-chicago-magnificent-mile": {
+  "lat": 41.892812,
+  "lng": -87.619958,
+  "label": "DoubleTree Hotel Chicago - Magnificent Mile, Chicago",
+  "source": "photon",
+  "q": "DoubleTree Chicago Magnificent Mile, Chicago, IL"
+ },
+ "granite-links-golf-club": {
+  "lat": 42.242182,
+  "lng": -71.057602,
+  "label": "Granite Links Golf Club, Quincy",
+  "source": "photon",
+  "q": "Granite Links Golf Club, Quincy, MA"
+ },
+ "hyatt-regency-boston": {
+  "lat": 42.353835,
+  "lng": -71.060339,
+  "label": "Hyatt Regency Boston, Chauncy Street, Downtown Crossing, Downtown, Boston, Suffolk County,",
+  "source": "nominatim",
+  "q": "Hyatt Regency Boston, Boston, MA"
+ },
+ "hyatt-regency-cambridge": {
+  "lat": 42.354096,
+  "lng": -71.105426,
+  "label": "Hyatt Regency Boston / Cambridge, 575, Memorial Drive, MIT, Cambridge, Middlesex County, M",
+  "source": "nominatim",
+  "q": "Hyatt Regency Cambridge, Cambridge, MA"
+ },
+ "hotel-maya-a-doubletree-by-hilton": {
+  "lat": 33.757086,
+  "lng": -118.198663,
+  "label": "Hotel Maya - a DoubleTree by Hilton Hotel, Long Beach",
+  "source": "photon",
+  "q": "Hotel Maya, a DoubleTree by Hilton, Long Beach, CA"
+ },
+ "hyatt-regency-crystal-city": {
+  "lat": 38.848684,
+  "lng": -77.051535,
+  "label": "Hyatt Regency Crystal City at Reagan National Airport, 2799, Richmond Highway, National La",
+  "source": "nominatim",
+  "q": "Hyatt Regency Crystal City, Arlington, VA"
+ },
+ "hyatt-regency-indianapolis": {
+  "lat": 39.76647,
+  "lng": -86.160819,
+  "label": "Hyatt Regency Indianapolis, 101, West Washington Street, Indianapolis, Center Township, Ma",
+  "source": "nominatim",
+  "q": "Hyatt Regency Indianapolis, Indianapolis, IN"
+ },
+ "hyatt-regency-newport-beach": {
+  "lat": 33.617795,
+  "lng": -117.88869,
+  "label": "Hyatt Regency, 1107, Jamboree Road, Island Lagoon, Newport Beach, Orange County, Californi",
+  "source": "nominatim",
+  "q": "Hyatt Regency Newport Beach, Newport Beach, CA"
+ },
+ "marriott-marina-del-rey": {
+  "lat": 33.982156,
+  "lng": -118.460155,
+  "label": "Marina del Rey Marriott, 4100, Admiralty Way, Marina del Rey, Los Angeles County, Californ",
+  "source": "nominatim",
+  "q": "Marriott Marina del Rey, Marina del Rey, CA"
+ },
+ "mechanics-hall": {
+  "lat": 42.26566,
+  "lng": -71.800679,
+  "label": "Mechanics Hall, 321, Main Street, Central Business District, Worcester, Worcester County, ",
+  "source": "nominatim",
+  "q": "Mechanics Hall, Worcester, MA"
+ },
+ "hyatt-regency-mission-bay-spa-and-marina": {
+  "lat": 32.764905,
+  "lng": -117.240343,
+  "label": "Hyatt Regency Mission Bay Spa and Marina, San Diego",
+  "source": "photon",
+  "q": "Hyatt Regency Mission Bay Spa & Marina, San Diego, CA"
+ },
+ "millennium-knickerbocker-chicago": {
+  "lat": 41.899784,
+  "lng": -87.622727,
+  "label": "Millennium Knickerbocker Hotel Chicago, 163, East Walton Place, Gold Coast, Near North Sid",
+  "source": "nominatim",
+  "q": "Millennium Knickerbocker Chicago, Chicago, IL"
+ },
+ "natirar-pendry": {
+  "lat": 40.704132,
+  "lng": -74.641279,
+  "label": "The Pool at Pendry Natirar, 400, Natirar Drive, Peapack-Gladstone, Somerset County, New Je",
+  "source": "nominatim",
+  "q": "Natirar (Pendry), Peapack, NJ"
+ },
+ "renaissance-newport-beach": {
+  "lat": 33.667608,
+  "lng": -117.862607,
+  "label": "Renaissance Newport Beach Hotel, 4500, MacArthur Boulevard, Newport Beach, Orange County, ",
+  "source": "nominatim",
+  "q": "Renaissance Newport Beach, Newport Beach, CA"
+ },
+ "sheraton-park-hotel-at-the-anaheim-resort": {
+  "lat": 33.800993,
+  "lng": -117.916013,
+  "label": "Sheraton Park Hotel at the Anaheim Resort, 1855, South Harbor Boulevard, Anaheim Resort Di",
+  "source": "nominatim",
+  "q": "Sheraton Park Hotel at the Anaheim Resort, Anaheim, CA"
+ },
+ "sheraton-universal": {
+  "lat": 34.137363,
+  "lng": -118.359729,
+  "label": "Sheraton, 333, Universal Hollywood Drive, Los Angeles, Los Angeles County, California, 916",
+  "source": "nominatim",
+  "q": "Sheraton Universal, Universal City, CA"
+ },
+ "sofitel-los-angeles-at-beverly-hills": {
+  "lat": 34.076374,
+  "lng": -118.377515,
+  "label": "Sofitel Los Angeles at Beverly Hills, Beverly Boulevard, Beverly Grove, Los Angeles, Los A",
+  "source": "nominatim",
+  "q": "Sofitel Los Angeles at Beverly Hills, Los Angeles, CA"
+ },
+ "the-ritz-carlton-pentagon-city": {
+  "lat": 38.862451,
+  "lng": -77.060591,
+  "label": "The Ritz-Carlton Pentagon City, 1250, South Hayes Street, National Landing, Pentagon City,",
+  "source": "nominatim",
+  "q": "The Ritz-Carlton, Pentagon City, Arlington, VA"
+ },
+ "the-grand-lodge-of-maryland": {
+  "lat": 39.500628,
+  "lng": -76.660992,
+  "label": "The Grand Lodge, Cockeysville",
+  "source": "photon",
+  "q": "The Grand Lodge of Maryland, Cockeysville, MD"
+ },
+ "the-westin-indianapolis": {
+  "lat": 39.766414,
+  "lng": -86.163706,
+  "label": "The Westin Indianapolis, 241, West Washington Street, Indianapolis, Center Township, Mario",
+  "source": "nominatim",
+  "q": "The Westin Indianapolis, Indianapolis, IN"
+ },
+ "the-marigold-chand-palace": {
+  "lat": 40.486939,
+  "lng": -74.507152,
+  "label": "The Marigold, Churchill Avenue, Clyde, Franklin Township, Somerset County, New Jersey, 088",
+  "source": "nominatim",
+  "q": "The Marigold (Chand Palace), Somerset, NJ"
+ },
+ "windsor-arms-hotel": {
+  "lat": 43.668784,
+  "lng": -79.391145,
+  "label": "Windsor Arms Hotel, 18, St Thomas Street, Bay-Cloverhill, Downtown, Annex, University—Rose",
+  "source": "nominatim",
+  "q": "Windsor Arms Hotel, Toronto, ON"
+ },
+ "the-imperia-by-dhaba": {
+  "lat": 40.53461,
+  "lng": -74.505831,
+  "label": "Imperia, Franklin Township",
+  "source": "photon",
+  "q": "The Imperia (by Dhaba), Somerset, NJ"
+ },
+ "boston-marriott-cambridge": {
+  "lat": 42.363284,
+  "lng": -71.08681,
+  "label": "Boston Marriott Cambridge, 90, Broadway, MIT, Cambridge, Middlesex County, Massachusetts, ",
+  "source": "nominatim",
+  "q": "Boston Marriott Cambridge, Cambridge, MA"
+ },
+ "chaminade-resort-and-spa": {
+  "lat": 36.996489,
+  "lng": -121.985165,
+  "label": "Chaminade Resort & Spa, Paul Sweet Trail, Chaminade (Resort & Conference Center), Live Oak",
+  "source": "nominatim",
+  "q": "Chaminade Resort & Spa, Santa Cruz, CA"
+ },
+ "crowne-plaza-indianapolis-downtown-union-station": {
+  "lat": 39.762875,
+  "lng": -86.160955,
+  "label": "Crowne Plaza Indianapolis Downtown (Union Station), 39, West Jackson Place, Indianapolis, ",
+  "source": "nominatim",
+  "q": "Crowne Plaza Indianapolis Downtown Union Station, Indianapolis, IN"
+ },
+ "dolce-by-wyndham-parsippany": {
+  "lat": 40.861706,
+  "lng": -74.412407,
+  "label": "Dolce by Wyndham Parsippany, 199, Smith Road, Parsippany-Troy Hills, Morris County, New Je",
+  "source": "nominatim",
+  "q": "Dolce by Wyndham Parsippany, Parsippany, NJ"
+ },
+ "grand-marquis": {
+  "lat": 40.43034,
+  "lng": -74.303652,
+  "label": "Grand Marquis, 1550, US 9, Old Bridge Township, Middlesex County, New Jersey, 08857, Unite",
+  "source": "nominatim",
+  "q": "Grand Marquis, Old Bridge, NJ"
+ },
+ "doubletree-by-hilton-somerset-hotel-and-conference-center": {
+  "lat": 40.537133,
+  "lng": -74.519437,
+  "label": "DoubleTree by Hilton Somerset Hotel and Conference Center, Somerset",
+  "source": "photon",
+  "q": "DoubleTree by Hilton Somerset Hotel & Conference Center, Somerset, NJ"
+ },
+ "grand-luxe-event-boutique": {
+  "lat": 43.781612,
+  "lng": -79.390586,
+  "label": "The Grand Luxe Event Boutique, North York",
+  "source": "photon",
+  "q": "Grand Luxe Event Boutique, Toronto, ON"
+ },
+ "hilton-cocoa-beach-oceanfront": {
+  "lat": 28.33877,
+  "lng": -80.607617,
+  "label": "Hilton Cocoa Beach Oceanfront, 1550, North Atlantic Avenue, Cocoa Beach, Brevard County, F",
+  "source": "nominatim",
+  "q": "Hilton Cocoa Beach Oceanfront, Cocoa Beach, FL"
+ },
+ "hilton-long-island-huntington": {
+  "lat": 40.76388,
+  "lng": -73.425033,
+  "label": "Hilton Long Island/Huntington, 598, Broadhollow Road, Lower Melville, Melville, Town of Hu",
+  "source": "nominatim",
+  "q": "Hilton Long Island/Huntington, Melville, NY"
+ },
+ "hilton-los-angeles-universal-city": {
+  "lat": 34.136907,
+  "lng": -118.358349,
+  "label": "Hilton Los Angeles/Universal City, Hotel Drive, Universal City, Los Angeles, Los Angeles C",
+  "source": "nominatim",
+  "q": "Hilton Los Angeles/Universal City, Universal City, CA"
+ },
+ "hilton-woodcliff-lake": {
+  "lat": 41.043045,
+  "lng": -74.079522,
+  "label": "Hilton, 200, Tice Boulevard, Woodcliff Lake, Bergen County, New Jersey, 07677, United Stat",
+  "source": "nominatim",
+  "q": "Hilton Woodcliff Lake, Woodcliff Lake, NJ"
+ },
+ "hyatt-regency-jacksonville-riverfront": {
+  "lat": 30.324371,
+  "lng": -81.655951,
+  "label": "Hyatt Regency Jacksonville Riverfront, 225, East Coastline Drive, South Jacksonville, Jack",
+  "source": "nominatim",
+  "q": "Hyatt Regency Jacksonville Riverfront, Jacksonville, FL"
+ },
+ "hilton-phoenix-tapatio-cliffs-resort": {
+  "lat": 33.59461,
+  "lng": -112.064024,
+  "label": "Pointe Hilton Tapatio Cliffs Resort, Phoenix",
+  "source": "photon",
+  "q": "Hilton Phoenix Tapatio Cliffs Resort, Phoenix, AZ"
+ },
+ "hyatt-regency-long-beach": {
+  "lat": 33.763158,
+  "lng": -118.190952,
+  "label": "Hyatt Regency Long Beach, 200, South Pine Avenue, Long Beach, Los Angeles County, Californ",
+  "source": "nominatim",
+  "q": "Hyatt Regency Long Beach, Long Beach, CA"
+ },
+ "hyatt-regency-coconut-point-resort-and-spa": {
+  "lat": 26.397944,
+  "lng": -81.837774,
+  "label": "Hyatt Regency Coconut Point Resort And Spa, Bonita Springs",
+  "source": "photon",
+  "q": "Hyatt Regency Coconut Point Resort & Spa, Bonita Springs, FL"
+ },
+ "hyatt-regency-long-island": {
+  "lat": 40.815233,
+  "lng": -73.171196,
+  "label": "Hyatt Regency Long Island, 1717, Motor Parkway, Town of Islip, Suffolk County, New York, 1",
+  "source": "nominatim",
+  "q": "Hyatt Regency Long Island, Hauppauge, NY"
+ },
+ "hyatt-regency-westlake": {
+  "lat": 34.155233,
+  "lng": -118.825302,
+  "label": "Hyatt Regency Westlake, 880, South Westlake Boulevard, Triunfo Corner, Thousand Oaks, Vent",
+  "source": "nominatim",
+  "q": "Hyatt Regency Westlake, Westlake Village, CA"
+ },
+ "marriott-sanibel-harbour-resort-and-spa": {
+  "lat": 26.489355,
+  "lng": -82.011922,
+  "label": "Marriott Sanibel Harbour Resort & Spa, 17260, Harbour Pointe Drive, Punta Rassa Condos, Fo",
+  "source": "nominatim",
+  "q": "Marriott Sanibel Harbour Resort & Spa, Fort Myers, FL"
+ },
+ "san-ramon-marriott": {
+  "lat": 37.762854,
+  "lng": -121.965437,
+  "label": "San Ramon Marriott, Bishop Drive, Bishop Ranch Business Park, San Ramon, Contra Costa Coun",
+  "source": "nominatim",
+  "q": "San Ramon Marriott, San Ramon, CA"
+ },
+ "india-cultural-center": {
+  "lat": 28.045333,
+  "lng": -82.536084,
+  "label": "Indian Cultural Center, Tampa",
+  "source": "photon",
+  "q": "India Cultural Center, Tampa, FL"
+ },
+ "loews-chicago-o-hare": {
+  "lat": 41.974396,
+  "lng": -87.863654,
+  "label": "Loews Chicago O'Hare Hotel, Rosemont",
+  "source": "photon",
+  "q": "Loews Chicago O'Hare, Rosemont, IL"
+ },
+ "the-ashley-castle": {
+  "lat": 33.285356,
+  "lng": -111.893083,
+  "label": "The Ashley Castle, 1300, South Price Road, Chandler, Maricopa County, Arizona, 85286, Unit",
+  "source": "nominatim",
+  "q": "The Ashley Castle, Chandler, AZ"
+ },
+ "the-grove": {
+  "lat": 40.857049,
+  "lng": -74.230036,
+  "label": "The Grove, Pompton Avenue, Cedar Grove, Essex County, New Jersey, 07009, United States",
+  "source": "nominatim",
+  "q": "The Grove, Cedar Grove, NJ"
+ },
+ "villa-siena": {
+  "lat": 33.350655,
+  "lng": -111.808974,
+  "label": "Villa Siena, 890, West Elliot Road, Gilbert, Maricopa County, Arizona, 85233, United State",
+  "source": "nominatim",
+  "q": "Villa Siena, Gilbert, AZ"
+ },
+ "the-scottsdale-resort-at-mccormick-ranch": {
+  "lat": 33.548922,
+  "lng": -111.915446,
+  "label": "Luna Spa at The Scottsdale Resort & Spa, Scottsdale",
+  "source": "photon",
+  "q": "The Scottsdale Resort at McCormick Ranch, Scottsdale, AZ"
+ },
+ "the-westin-governor-morris": {
+  "lat": 40.797587,
+  "lng": -74.458557,
+  "label": "The Westin Governor Morris, Morris Township",
+  "source": "photon",
+  "q": "The Westin Governor Morris, Morristown, NJ"
+ },
+ "the-westin-south-coast-plaza": {
+  "lat": 33.690821,
+  "lng": -117.884144,
+  "label": "Westin South Coast Plaza, Costa Mesa",
+  "source": "photon",
+  "q": "The Westin South Coast Plaza, Costa Mesa, CA"
+ },
+ "wythe-hotel": {
+  "lat": 40.721904,
+  "lng": -73.958061,
+  "label": "Wythe Hotel, 80, Wythe Avenue, Williamsburg, Brooklyn, Kings County, New York, 11249, Unit",
+  "source": "nominatim",
+  "q": "Wythe Hotel, Brooklyn, NY"
+ },
+ "hutton-brickyards": {
+  "lat": 41.933822,
+  "lng": -73.967158,
+  "label": "Hutton Brickyards, North Street, Ponck Hockie, Rondout, City of Kingston, Ulster County, N",
+  "source": "nominatim",
+  "q": "Hutton Brickyards, Hudson Valley, NY"
+ },
+ "mountain-top-resort": {
+  "lat": 43.729818,
+  "lng": -72.937564,
+  "label": "Mountain Top Resort & Nordic Center, 195, Mountain Top Road, Chittenden, Rutland County, V",
+  "source": "nominatim",
+  "q": "Mountain Top Resort, Stowe, VT"
+ },
+ "quail-lodge-and-golf-club-the-quail": {
+  "lat": null,
+  "lng": null,
+  "q": "Quail Lodge & Golf Club (The Quail), Monterey, CA"
+ },
+ "miraval-berkshires-resort-and-spa-wyndhurst-mansion": {
+  "lat": null,
+  "lng": null,
+  "q": "Miraval Berkshires Resort & Spa (Wyndhurst Mansion), Lenox, MA"
+ },
+ "stowe-mountain-resort-the-great-room-and-cliff-house": {
+  "lat": null,
+  "lng": null,
+  "q": "Stowe Mountain Resort - The Great Room & Cliff House, Stowe, VT"
+ },
+ "holman-ranch": {
+  "lat": null,
+  "lng": null,
+  "q": "Holman Ranch, Monterey, CA"
+ },
+ "the-lodge-at-pebble-beach": {
+  "lat": null,
+  "lng": null,
+  "q": "The Lodge at Pebble Beach, Monterey, CA"
+ },
+ "oak-mountain-winery": {
+  "lat": null,
+  "lng": null,
+  "q": "Oak Mountain Winery, Temecula, CA"
+ },
+ "solage-auberge-collection": {
+  "lat": null,
+  "lng": null,
+  "q": "Solage, Auberge Collection, Napa Valley, CA"
+ },
+ "stanly-ranch-auberge-collection": {
+  "lat": null,
+  "lng": null,
+  "q": "Stanly Ranch, Auberge Collection, Napa Valley, CA"
+ },
+ "appellation-healdsburg": {
+  "lat": null,
+  "lng": null,
+  "q": "Appellation Healdsburg, Napa Valley, CA"
+ },
+ "the-scott-resort-and-spa": {
+  "lat": 33.508464,
+  "lng": -111.924934,
+  "label": "The Scott Resort & Spa, 4925, North Scottsdale Road, Scottsdale, Maricopa County, Arizona,",
+  "source": "nominatim",
+  "q": "The Scott Resort & Spa, Phoenix / Scottsdale, AZ"
+ },
+ "hotel-valley-ho": {
+  "lat": 33.49333,
+  "lng": -111.934044,
+  "label": "Hotel Valley Ho, East Main Street, 5th Avenue Shops & Boutiques, Scottsdale, Maricopa Coun",
+  "source": "nominatim",
+  "q": "Hotel Valley Ho, Phoenix / Scottsdale, AZ"
+ },
+ "sanctuary-camelback-mountain-resort-and-spa": {
+  "lat": null,
+  "lng": null,
+  "q": "Sanctuary Camelback Mountain Resort & Spa, Phoenix / Scottsdale, AZ"
+ },
+ "jw-marriott-tucson-starr-pass-resort-and-spa": {
+  "lat": 32.210727,
+  "lng": -111.040034,
+  "label": "JW Marriott Tucson Starr Pass Resort & Spa, 3800, West Starr Pass Boulevard, Tucson, Pima ",
+  "source": "nominatim",
+  "q": "JW Marriott Tucson Starr Pass Resort & Spa, Tucson, AZ"
+ },
+ "the-lodge-at-ventana-canyon": {
+  "lat": null,
+  "lng": null,
+  "q": "The Lodge at Ventana Canyon, Tucson, AZ"
+ },
+ "tanque-verde-ranch": {
+  "lat": 32.240847,
+  "lng": -110.681233,
+  "label": "Tanque Verde Ranch, Wildhorse Trail, Pima County, Arizona, United States",
+  "source": "nominatim",
+  "q": "Tanque Verde Ranch, Tucson, AZ"
+ },
+ "arizona-biltmore-phoenix-borderline": {
+  "lat": null,
+  "lng": null,
+  "q": "Arizona Biltmore (Phoenix - borderline), Phoenix, AZ"
+ },
+ "el-rancho-de-las-golondrinas": {
+  "lat": 35.57042,
+  "lng": -106.110736,
+  "label": "El Rancho de las Golondrinas, 334, Los Pinos Road, Santa Fe County, New Mexico, 87507, Uni",
+  "source": "nominatim",
+  "q": "El Rancho de las Golondrinas, Santa Fe, NM"
+ },
+ "el-conquistador-tucson-a-hilton-resort": {
+  "lat": null,
+  "lng": null,
+  "q": "El Conquistador Tucson, A Hilton Resort, Tucson, AZ"
+ },
+ "four-seasons-resort-rancho-encantado-santa-fe-tesuque": {
+  "lat": null,
+  "lng": null,
+  "q": "Four Seasons Resort Rancho Encantado Santa Fe (Tesuque), Santa Fe, NM"
+ },
+ "magnolia-plantation-and-gardens": {
+  "lat": 32.874611,
+  "lng": -80.083242,
+  "label": "Magnolia Plantation and Gardens, 3500, Ashley River Road, Shadowmoss, Charleston, Charlest",
+  "source": "nominatim",
+  "q": "Magnolia Plantation & Gardens, Charleston, SC"
+ },
+ "boone-hall-plantation": {
+  "lat": 32.854156,
+  "lng": -79.81712,
+  "label": "Boone Hall Plantation, US 17, Mount Pleasant, Charleston County, South Carolina, 29466, Un",
+  "source": "nominatim",
+  "q": "Boone Hall Plantation, Charleston, SC"
+ },
+ "the-club-at-las-campanas-hacienda-clubhouse": {
+  "lat": null,
+  "lng": null,
+  "q": "The Club at Las Campanas (Hacienda Clubhouse), Santa Fe, NM"
+ },
+ "rancho-valencia-resort-and-spa": {
+  "lat": null,
+  "lng": null,
+  "q": "Rancho Valencia Resort & Spa, San Diego, CA"
+ },
+ "everline-resort-and-spa-olympic-valley": {
+  "lat": null,
+  "lng": null,
+  "q": "Everline Resort & Spa (Olympic Valley), Lake Tahoe"
+ },
+ "harborside-east": {
+  "lat": null,
+  "lng": null,
+  "q": "Harborside East, Charleston, SC"
+ },
+ "the-chateaux-deer-valley": {
+  "lat": null,
+  "lng": null,
+  "q": "The Chateaux Deer Valley, Park City, UT"
+ },
+ "spring-creek-ranch": {
+  "lat": null,
+  "lng": null,
+  "q": "Spring Creek Ranch, Jackson, WY"
+ },
+ "diamond-cross-ranch": {
+  "lat": null,
+  "lng": null,
+  "q": "Diamond Cross Ranch, Jackson, WY"
+ },
+ "plumpjack-inn-olympic-valley": {
+  "lat": null,
+  "lng": null,
+  "q": "PlumpJack Inn (Olympic Valley), Lake Tahoe"
+ },
+ "fairbanks-ranch-country-club": {
+  "lat": 32.979596,
+  "lng": -117.211406,
+  "label": "Fairbanks Ranch Country Club, 15150, San Dieguito Road, San Dieguito (NCFUA Subarea-II), R",
+  "source": "nominatim",
+  "q": "Fairbanks Ranch Country Club, San Diego, CA"
+ },
+ "trump-winery": {
+  "lat": 37.945946,
+  "lng": -78.510208,
+  "label": "Albemarle Estate at Trump Winery, 355, Ellerslie Drive, Charlottesville, Albemarle County,",
+  "source": "nominatim",
+  "q": "Trump Winery, Charlottesville, VA"
+ },
+ "kimball-terrace": {
+  "lat": null,
+  "lng": null,
+  "q": "Kimball Terrace, Park City, UT"
+ },
+ "the-garrison": {
+  "lat": null,
+  "lng": null,
+  "q": "The Garrison, Hudson Valley, NY"
+ },
+ "belle-mer": {
+  "lat": null,
+  "lng": null,
+  "q": "Belle Mer, Newport, RI"
+ },
+ "newport-marriott-hotel-and-spa": {
+  "lat": null,
+  "lng": null,
+  "q": "Newport Marriott Hotel & Spa, Newport, RI"
+ },
+ "biltmore-hotel": {
+  "lat": 25.740896,
+  "lng": -80.277706,
+  "label": "Biltmore Hotel Miami Coral Gables, 1200, Anastasia Avenue, Coral Gables, Miami-Dade County",
+  "source": "nominatim",
+  "q": "Biltmore Hotel, Coral Gables, FL"
+ },
+ "jw-marriott-san-antonio-hill-country-resort-and-spa": {
+  "lat": null,
+  "lng": null,
+  "q": "JW Marriott San Antonio Hill Country Resort & Spa, Texas Hill Country"
+ },
+ "gardiner-house": {
+  "lat": null,
+  "lng": null,
+  "q": "Gardiner House, Newport, RI"
+ },
+ "georgia-aquarium": {
+  "lat": 33.763267,
+  "lng": -84.395117,
+  "label": "Georgia Aquarium, 225, Baker Street Northwest, Atlanta, Fulton County, Georgia, 30313, Uni",
+  "source": "nominatim",
+  "q": "Georgia Aquarium, Atlanta, GA"
+ },
+ "chapelle-du-musee-de-l-amerique-francophone-chapelle-du-seminaire": {
+  "lat": null,
+  "lng": null,
+  "q": "Chapelle du Musée de l'Amérique francophone (Chapelle du Séminaire), Quebec City, QC"
+ },
+ "abigail-kirsch-at-tappan-hill-mansion": {
+  "lat": null,
+  "lng": null,
+  "q": "Abigail Kirsch at Tappan Hill Mansion, Tarrytown, NY"
+ },
+ "gotham-hall": {
+  "lat": null,
+  "lng": null,
+  "q": "Gotham Hall, Manhattan, NY"
+ },
+ "the-cruz-building": {
+  "lat": null,
+  "lng": null,
+  "q": "The Cruz Building, Miami, FL"
+ },
+ "the-pierre-a-taj-hotel": {
+  "lat": null,
+  "lng": null,
+  "q": "The Pierre, A Taj Hotel, Manhattan, NY"
+ },
+ "conrad-new-york-downtown": {
+  "lat": null,
+  "lng": null,
+  "q": "Conrad New York Downtown, Manhattan, NY"
+ },
+ "silver-creek-valley-country-club": {
+  "lat": 37.278318,
+  "lng": -121.769867,
+  "label": "Silver Creek Valley Country Club, Silver Garden Way, Silver Creek, San Jose, Santa Clara C",
+  "source": "nominatim",
+  "q": "Silver Creek Valley Country Club, San Jose, CA"
+ },
+ "crystal-springs-resort": {
+  "lat": null,
+  "lng": null,
+  "q": "Crystal Springs Resort, Hamburg, NJ"
+ },
+ "fairmont-washington-dc-georgetown": {
+  "lat": null,
+  "lng": null,
+  "q": "Fairmont Washington DC Georgetown, Washington, DC"
+ },
+ "the-boca-raton": {
+  "lat": null,
+  "lng": null,
+  "q": "The Boca Raton, Boca Raton, FL"
+ },
+ "armature-works": {
+  "lat": 27.961231,
+  "lng": -82.464059,
+  "label": "Armature Works, 1910, North Ola Avenue, Mathews Place, Tampa Heights, Tampa, Hillsborough ",
+  "source": "nominatim",
+  "q": "Armature Works, Tampa, FL"
+ },
+ "the-westin-mission-hills-golf-resort-and-spa": {
+  "lat": 33.800022,
+  "lng": -116.4175,
+  "label": "The Westin Mission Hills Golf Resort & Spa, 71333, Dinah Shore Drive, Rancho Mirage, River",
+  "source": "nominatim",
+  "q": "The Westin Mission Hills Golf Resort & Spa, Rancho Mirage, CA"
+ },
+ "arizona-grand-resort": {
+  "lat": 33.365942,
+  "lng": -111.970921,
+  "label": "Arizona Grand Resort, 8000, South Arizona Grand Parkway, South Mountain, Phoenix, Maricopa",
+  "source": "nominatim",
+  "q": "Arizona Grand Resort, Phoenix, AZ"
+ },
+ "the-st-regis-new-york": {
+  "lat": null,
+  "lng": null,
+  "q": "The St. Regis New York, Manhattan, NY"
+ },
+ "southern-exchange-ballrooms": {
+  "lat": null,
+  "lng": null,
+  "q": "Southern Exchange Ballrooms, Atlanta, GA"
+ },
+ "chicago-botanic-garden": {
+  "lat": null,
+  "lng": null,
+  "q": "Chicago Botanic Garden, Glencoe, IL"
+ },
+ "ashyana-banquets": {
+  "lat": null,
+  "lng": null,
+  "q": "Ashyana Banquets, Downers Grove, IL"
+ },
+ "baltimore-marriott-waterfront": {
+  "lat": null,
+  "lng": null,
+  "q": "Baltimore Marriott Waterfront, Baltimore, MD"
+ },
+ "w-washington-dc": {
+  "lat": 38.904514,
+  "lng": -77.018385,
+  "label": "Homewood Suites by Hilton Washington DC Convention Center, 465, Ward 2, Washington, Distri",
+  "source": "nominatim",
+  "q": "W Washington DC, Washington, DC"
+ },
+ "mandarin-oriental-washington-dc": {
+  "lat": null,
+  "lng": null,
+  "q": "Mandarin Oriental Washington DC, Washington, DC"
+ },
+ "marriott-newport-beach-hotel-and-spa": {
+  "lat": null,
+  "lng": null,
+  "q": "Marriott Newport Beach Hotel & Spa, Newport Beach, CA"
+ },
+ "hyatt-regency-buffalo-hotel-and-conference-center": {
+  "lat": null,
+  "lng": null,
+  "q": "Hyatt Regency Buffalo Hotel & Conference Center, Buffalo, NY"
+ },
+ "old-mill-toronto-hotel-and-spa": {
+  "lat": null,
+  "lng": null,
+  "q": "Old Mill Toronto Hotel & Spa, Toronto, ON"
+ },
+ "omni-amelia-island-resort": {
+  "lat": null,
+  "lng": null,
+  "q": "Omni Amelia Island Resort, Fernandina Beach, FL"
+ },
+ "swaneset-bay-resort-and-country-club": {
+  "lat": 49.306007,
+  "lng": -122.659713,
+  "label": "Swaneset Bay Resort & Country Club, 16651, Rannie Road, Pitt Meadows, Metro Vancouver Regi",
+  "source": "nominatim",
+  "q": "Swaneset Bay Resort & Country Club, Pitt Meadows, BC"
+ },
+ "metropolitan-pavilion": {
+  "lat": 40.74044,
+  "lng": -73.996133,
+  "label": "Metropolitan Pavilion, 125, West 18th Street, Chelsea District, Manhattan Community Board ",
+  "source": "nominatim",
+  "q": "Metropolitan Pavilion, Manhattan, NY"
+ },
+ "lake-pearl": {
+  "lat": null,
+  "lng": null,
+  "q": "Lake Pearl, Wrentham, MA"
+ },
+ "morton-arboretum": {
+  "lat": 41.817321,
+  "lng": -88.062471,
+  "label": "Morton Arboretum, 4100, Lisle, DuPage County, Illinois, 60532, United States",
+  "source": "nominatim",
+  "q": "Morton Arboretum, Lisle, IL"
+ },
+ "the-venetian": {
+  "lat": null,
+  "lng": null,
+  "q": "The Venetian, Garfield, NJ"
+ },
+ "b-resort-and-spa": {
+  "lat": null,
+  "lng": null,
+  "q": "B Resort & Spa, Lake Buena Vista, FL"
+ },
+ "westwood-plateau-golf-and-country-club": {
+  "lat": 49.316456,
+  "lng": -122.785431,
+  "label": "Westwood Plateau Golf & Country Club, Finch Court, Westwood Plateau, Coquitlam, Metro Vanc",
+  "source": "nominatim",
+  "q": "Westwood Plateau Golf & Country Club, Coquitlam, BC"
+ },
+ "the-ritz-carlton-washington-dc": {
+  "lat": null,
+  "lng": null,
+  "q": "The Ritz-Carlton, Washington DC, Washington, DC"
+ },
+ "hilton-baltimore-inner-harbor": {
+  "lat": null,
+  "lng": null,
+  "q": "Hilton Baltimore Inner Harbor, Baltimore, MD"
+ },
+ "diamond-bar-center": {
+  "lat": 33.998619,
+  "lng": -117.79787,
+  "label": "Diamond Bar Center, 1600, Grand Avenue, Diamond Bar, Los Angeles County, California, 91765",
+  "source": "nominatim",
+  "q": "Diamond Bar Center, Diamond Bar, CA"
+ },
+ "grand-victorian": {
+  "lat": null,
+  "lng": null,
+  "q": "Grand Victorian, Niagara-on-the-Lake, ON"
+ },
+ "moon-flower-hill": {
+  "lat": 30.434592,
+  "lng": -97.878583,
+  "label": "",
+  "source": "manual",
+  "via": "photon",
+  "manual": true,
+  "from": "14000 Farm to Market Road 2769, Volente, TX 78641, USA"
+ },
+ "la-quinta-resort-and-club": {
+  "lat": 33.688811,
+  "lng": -116.311043,
+  "label": "La Quinta Resort & Spa, 49-499, Eisenhower Drive, La Quinta, Riverside County, California,",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "49-499 Eisenhower Dr, La Quinta, CA 92253, USA"
+ },
+ "bourne-mansion": {
+  "lat": 40.735134,
+  "lng": -73.11734,
+  "label": "500, Montauk Highway, West Sayville, Oakdale, Town of Islip, Suffolk County, New York, 117",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "500 Montauk Hwy, Oakdale, NY 11769, USA"
+ },
+ "ojai-valley-inn": {
+  "lat": 34.436062,
+  "lng": -119.25924,
+  "label": "Ojai Valley Inn Golf Course, 905, Country Club Road, Arbolada, Ojai, Ventura County, Calif",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "905 Country Club Road, Ojai, CA 93023, USA"
+ },
+ "viansa-sonoma": {
+  "lat": 38.21458,
+  "lng": -122.454864,
+  "label": "25200, Arnold Drive, Sonoma County, California, 95476, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "25200 Arnold Drive, Sonoma, CA 95476, USA"
+ },
+ "saguaro-buttes": {
+  "lat": 32.144748,
+  "lng": -110.734749,
+  "label": "5825, South Old Spanish Trail, Tucson, Pima County, Arizona, 85747, United States",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "5825 S Old Spanish Trail, Tucson, AZ 85747, USA"
+ },
+ "camp-lucy": {
+  "lat": 30.183121,
+  "lng": -98.139704,
+  "label": "Sacred Oaks at Camp Lucy, 3509, Creek Road, Dripping Springs, Hays County, Texas, 78620, U",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "3509 Creek Road, Dripping Springs, TX 78620, USA"
+ },
+ "indian-wells-golf-resort": {
+  "lat": 33.724424,
+  "lng": -116.32945,
+  "label": "IW Club, 44-500, Indian Wells Lane, Indian Wells, Riverside County, California, 92210, Uni",
+  "source": "manual",
+  "via": "nominatim",
+  "manual": true,
+  "from": "44-500 Indian Wells Lane, Indian Wells, CA 92210, USA"
+ },
+ "cedar-lakes-estate": {
+  "lat": null,
+  "lng": null,
+  "q": "Cedar Lakes Estate, Hudson Valley, NY"
+ },
+ "agave-of-sedona": {
+  "lat": null,
+  "lng": null,
+  "q": "Agave of Sedona, Sedona, AZ"
+ },
+ "contigo-ranch": {
+  "lat": null,
+  "lng": null,
+  "q": "Contigo Ranch, Texas Hill Country"
+ },
+ "kendall-point": {
+  "lat": null,
+  "lng": null,
+  "q": "Kendall Point, Texas Hill Country"
+ },
+ "blue-hill-at-stone-barns": {
+  "lat": null,
+  "lng": null,
+  "q": "Blue Hill at Stone Barns, Hudson Valley, NY"
+ },
+ "diamond-ballroom-and-catering": {
+  "lat": null,
+  "lng": null,
+  "q": "Diamond Ballroom & Catering, Vancouver, BC"
+ },
+ "kapok-special-events": {
+  "lat": null,
+  "lng": null,
+  "q": "Kapok Special Events, Clearwater, FL"
+ }
+}
