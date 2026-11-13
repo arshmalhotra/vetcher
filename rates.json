@@ -1,0 +1,1334 @@
+{
+ "miraval-berkshires-resort-and-spa-wyndhurst-mansion": {
+  "name": "Miraval Berkshires Resort & Spa (Wyndhurst Mansion)",
+  "rate": "$1200-1700",
+  "basis": "All-inclusive wellness resort; Michelin listing from $1,225, about $1,683 with taxes in August",
+  "source": "web search, Nov 2026"
+ },
+ "topnotch-resort": {
+  "name": "Topnotch Resort",
+  "rate": "$310-550",
+  "basis": "KAYAK average: $311 weeknight, $553 weekend night",
+  "source": "web search, Nov 2026"
+ },
+ "bernardus-lodge-and-spa": {
+  "name": "Bernardus Lodge & Spa",
+  "rate": "$600-1100",
+  "basis": "KAYAK about C$717-1,110 by month; other aggregators average $775-1,344",
+  "source": "web search, Nov 2026"
+ },
+ "el-encanto-a-belmond-hotel": {
+  "name": "El Encanto a Belmond Hotel",
+  "rate": "$1000-1200",
+  "basis": "KAYAK weeknight average about $1,050; Momondo and HotelsCombined average about $1,180",
+  "source": "web search, Nov 2026"
+ },
+ "the-ranch-at-laguna-beach": {
+  "name": "The Ranch at Laguna Beach",
+  "rate": "$600-800",
+  "basis": "KAYAK average: $611 weeknight, $761 weekend night",
+  "source": "web search, Nov 2026"
+ },
+ "surf-and-sand-resort-laguna-beach": {
+  "name": "Surf and Sand Resort Laguna Beach",
+  "rate": "$900-1150",
+  "basis": "KAYAK average $881 weeknight, $907 weekend; other aggregators $1,017-1,143",
+  "source": "web search, Nov 2026"
+ },
+ "four-seasons-resort-napa-valley": {
+  "name": "Four Seasons Resort Napa Valley",
+  "rate": "$1200-1400",
+  "basis": "KAYAK averages $1,214 and $1,363; recent bookings $851-920; plus about $80 resort fee",
+  "source": "web search, Nov 2026"
+ },
+ "vintners-resort-vinarosa-resort-and-spa": {
+  "name": "Vintners Resort (Vinarosa Resort & Spa)",
+  "rate": "$380-550",
+  "basis": "KAYAK averages $379 and $551; HotelsCombined recent average $439",
+  "source": "web search, Nov 2026"
+ },
+ "sanctuary-camelback-mountain-resort-and-spa": {
+  "name": "Sanctuary Camelback Mountain Resort & Spa",
+  "rate": "$900-1100",
+  "basis": "KAYAK average: $906 weeknight, $1,112 weekend night",
+  "source": "web search, Nov 2026"
+ },
+ "royal-palms-resort-and-spa-phoenix-borderline": {
+  "name": "Royal Palms Resort and Spa (Phoenix - borderline)",
+  "rate": "$400-700",
+  "basis": "Momondo average $650, HotelsCombined $707, KAYAK weeknight about $398",
+  "source": "web search, Nov 2026"
+ },
+ "l-auberge-de-sedona": {
+  "name": "L'Auberge de Sedona",
+  "rate": "$500-900",
+  "basis": "KAYAK averages about $580; by day of week $469-818",
+  "source": "web search, Nov 2026"
+ },
+ "tanque-verde-ranch": {
+  "name": "Tanque Verde Ranch",
+  "rate": "$340-550",
+  "basis": "KAYAK averages $343 and $547; Expedia from $429 with taxes",
+  "source": "web search, Nov 2026"
+ },
+ "the-lodge-at-ventana-canyon": {
+  "name": "The Lodge at Ventana Canyon",
+  "rate": "$280-320",
+  "basis": "KAYAK average: $283 weeknight, $307 weekend night",
+  "source": "web search, Nov 2026"
+ },
+ "arizona-inn": {
+  "name": "Arizona Inn",
+  "rate": "$230-400",
+  "basis": "Momondo typical $232, HotelsCombined average $305, KAYAK Canada about C$340-400",
+  "source": "web search, Nov 2026"
+ },
+ "barboursville-vineyards": {
+  "name": "Barboursville Vineyards",
+  "rate": "$250-550",
+  "basis": "ResNexus (1804 Inn direct booking) - rooms/cottages $265-$310/night, suites $520-$570/night - https://resnexus.com/resnexus/reservations/Book/5145EC27-CB3A-4BCB-868B-AE763D6E8C3B",
+  "source": "Muse, Nov 2026"
+ },
+ "agave-of-sedona": {
+  "name": "Agave of Sedona",
+  "rate": null,
+  "basis": "WeddingWire / agaveofsedona.com - event venue; only lodging is on-site Agave Villas booked by inquiry with wedding packages, no published per-room nightly rate - https://www.weddingwire.com/biz/agave-of-sedona-weddings-and-event-venue/9bee99b0d57ddd88.html",
+  "source": "Muse, Nov 2026"
+ },
+ "starr-pass-golf-club": {
+  "name": "Starr Pass Golf Club",
+  "rate": "$550-700",
+  "basis": "KAYAK (JW Marriott Tucson Starr Pass Resort & Spa, the resort the golf club sits in) - most expensive month October $638/night, high-season weekend avg $656 - https://www.kayak.com/Tucson-Hotels-JW-Marriott-Tucson-Starr-Pass-Resort-Spa.102160.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "four-seasons-resort-rancho-encantado-santa-fe-tesuque": {
+  "name": "Four Seasons Resort Rancho Encantado Santa Fe (Tesuque)",
+  "rate": "$900-1250",
+  "basis": "HotelsCombined - expected nightly rate ~$1,119, deals from $557 - http://www.hotelscombined.com/Hotel/Four_Seasons_Resort_Rancho_Encantado_Santa_Fe.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "la-posada-de-santa-fe-resort-and-spa": {
+  "name": "La Posada de Santa Fe Resort & Spa",
+  "rate": "$450-600",
+  "basis": "KAYAK - most expensive month August $534/night, most expensive day avg $587 - https://www.KAYAK.com/Santa-Fe-Hotels-La-Posada-de-Santa-Fe-A-Tribute-Portfolio-Resort-Spa.11871.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "blame-her-ranch-ribera": {
+  "name": "Blame Her Ranch (Ribera)",
+  "rate": "$5500-6500 whole-ranch buyout (sleeps 24)",
+  "basis": "Eventective rate sheet / Dream Exotic Rentals - NOT per room: whole-ranch buyout incl. lodging for 24 guests, peak (Apr-Oct) Fri-Sun $5,500/night, listed from $6,500/night - https://media.eventective.com/2692101.pdf",
+  "source": "Muse, Nov 2026"
+ },
+ "the-dewberry-charleston": {
+  "name": "The Dewberry Charleston",
+  "rate": "$600-900",
+  "basis": "HotelsCombined - expected nightly rate ~$882, good-deal range $478-$882 - https://www.hotelscombined.com.au/Hotel/The_Dewberry_Charleston.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "middleton-place": {
+  "name": "Middleton Place",
+  "rate": "$300-450",
+  "basis": "KAYAK (The Inn at Middleton Place, on-site lodging) - high-season (April) weekend avg $363/night, most expensive month October $409 - https://www.KAYAK.com.au/Charleston-Hotels-The-Inn-At-Middleton-Place.65558.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-alida-savannah-a-tribute-portfolio-hotel": {
+  "name": "The Alida, Savannah, a Tribute Portfolio Hotel",
+  "rate": "$400-550",
+  "basis": "KAYAK - most expensive month March $487/night - https://www.kayak.com/Savannah-Hotels-The-Alida-Savannah-a-Tribute-Portfolio-Hotel.892883.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "savannah-convention-center": {
+  "name": "Savannah Convention Center",
+  "rate": null,
+  "basis": "Cvent - convention center with no guest rooms of its own; adjacent lodging is The Westin Savannah Harbor (403 rooms) - https://www.cvent.com/venues/savannah/convention-center/savannah-convention-center/venue-b0822624-05d6-4c4e-8b00-4fbd3075eaf1",
+  "source": "Muse, Nov 2026"
+ },
+ "ace-hotel-and-swim-club-palm-springs": {
+  "name": "Ace Hotel & Swim Club Palm Springs",
+  "rate": "$400-500",
+  "basis": "KAYAK - most expensive month April $445/night, high-season weekend avg $432 - https://www.kayak.com/Palm-Springs-Hotels-Ace-Hotel-and-Swim-Club.32348.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "la-valle-coastal-club-and-resort": {
+  "name": "La Valle Coastal Club and Resort",
+  "rate": "$300-600",
+  "basis": "KAYAK (Guesthouse Hotel at La Valle, on-site hotel, formerly Morgan Run) - high-season weekend avg $588/night - https://www.kayak.com/Rancho-Sante-Fe-Hotels-Morgan-Run-Resort.2644.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "granlibakken-tahoe": {
+  "name": "Granlibakken Tahoe",
+  "rate": "$250-350",
+  "basis": "KAYAK - most expensive month December $331/night - http://www.kayak.com/Tahoe-City-Hotels-Granlibakken-Tahoe.69282.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "plumpjack-inn-olympic-valley": {
+  "name": "PlumpJack Inn (Olympic Valley)",
+  "rate": "$400-650",
+  "basis": "Travelocity - $622/night Dec 11-12 (ski season); KAYAK high-season (January) avg $409 - https://www.KAYAK.com/Olympic-Valley-Hotels-PlumpJack-Squaw-Valley-Inn.12006.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-terra-jackson-hole": {
+  "name": "Hotel Terra Jackson Hole",
+  "rate": "$650-1000",
+  "basis": "KAYAK - most expensive month July ~$900+/night peak; Expedia shoulder-season $384-$438 - https://www.kayak.co.uk/Teton-Village-Hotels-Hotel-Terra-Jackson-Hole---A-Noble-House-Resort.184905.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "teton-mountain-lodge-and-spa": {
+  "name": "Teton Mountain Lodge & Spa",
+  "rate": "$900-1200",
+  "basis": "KAYAK - most expensive month July $1,131/night, high-season weekend avg $990 - https://www.Kayak.com/Teton-Village-Hotels-Teton-Mountain-Lodge-and-Spa.25741.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-cloudveil": {
+  "name": "The Cloudveil",
+  "rate": "$600-900",
+  "basis": "KAYAK - high-season (July) weekend avg $570/night, most expensive day avg $899 - https://www.kayak.com/Jackson-Hotels-The-Cloudveil-Autograph-Collection.7158577.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "jackson-lake-lodge": {
+  "name": "Jackson Lake Lodge",
+  "rate": "$500-700",
+  "basis": "National Park Reservations (Grand Teton Lodge Co.) - standard rooms from $517/night, mountain-view from $659; seasonal late May-early Oct - https://www.nationalparkreservations.com/lodge/grandteton-jackson-lake-lodge/rooms/",
+  "source": "Muse, Nov 2026"
+ },
+ "goldener-hirsch": {
+  "name": "Goldener Hirsch",
+  "rate": "$900-1700",
+  "basis": "Trivago - $1,693-$1,723/night Dec 20-22 (peak ski/holiday); KAYAK high-season weekend avg $825 - https://www.trivago.com/en-US/oar/hotel-goldener-hirsch-auberge-collection-park-city?search=100-1034512",
+  "source": "Muse, Nov 2026"
+ },
+ "waldorf-astoria-park-city": {
+  "name": "Waldorf Astoria Park City",
+  "rate": "$1000-1800",
+  "basis": "Trivago - $1,255-$1,904/night Dec 19-27 (peak ski/holiday), from $384 low season - https://www.trivago.com/en-US/oar/resort-waldorf-astoria-park-city?search=100-1211360",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-viking": {
+  "name": "Hotel Viking",
+  "rate": "$550-850",
+  "basis": "KAYAK - high season August, weekend avg $642/night - https://www.ca.kayak.com/Newport-Hotels-Hotel-Viking.35428.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "le-capitole-hotel": {
+  "name": "Le Capitole Hôtel",
+  "rate": "$500-600",
+  "basis": "KAYAK - high-season avg weekend night $544, September most expensive month - https://www.kayak.com/hotels/Le_Capitole_de_Quebec%2CQuebec_City-c14398-h96494-details/",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-chateau-laurier-quebec": {
+  "name": "Hôtel Château Laurier Québec",
+  "rate": "$250-350",
+  "basis": "KAYAK - most expensive month September $282/night - https://www.kayak.com/Quebec-City-Hotels-Hotel-Chateau-Laurier-Quebec.27072.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "banff-park-lodge-resort-hotel-and-conference-centre": {
+  "name": "Banff Park Lodge Resort Hotel & Conference Centre",
+  "rate": "$550-700",
+  "basis": "KAYAK - most expensive month August $702/night - https://www.kayak.com/Banff-Hotels-Banff-Park-Lodge.15828.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "banff-centre-for-arts-and-creativity": {
+  "name": "Banff Centre for Arts and Creativity",
+  "rate": "$200-300",
+  "basis": "Banff Centre booking engine - CAD $319/night Lloyd Hall/PDC rooms (~US$230); campus conference hotel, rates in CAD - https://gettaroom.b4checkin.com/banffcentre/rlp/CSC2605",
+  "source": "Muse, Nov 2026"
+ },
+ "fairmont-pacific-rim": {
+  "name": "Fairmont Pacific Rim",
+  "rate": "$550-650",
+  "basis": "Planet of Hotels - nightly rate ~$545, range $545-$661 - https://en.planetofhotels.com/canada/vancouver/fairmont-pacific-rim",
+  "source": "Muse, Nov 2026"
+ },
+ "gaylord-palms-resort-emerald-plaza": {
+  "name": "Gaylord Palms Resort (Emerald Plaza)",
+  "rate": "$400-550",
+  "basis": "Momondo - $498/night good average price - https://www.momondo.com/hotels/kissimmee/Gaylord-Palms-Resort-Convention-Center.mhd61763.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-jersey-city-on-the-hudson": {
+  "name": "Hyatt Regency Jersey City on the Hudson",
+  "rate": "$350-500",
+  "basis": "Momondo - expect to pay $519 avg/night - https://www.momondo.com/hotels/jersey-city/Hyatt-Regency-Jersey-City-On-The-Hudson.mhd33313.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "fairmont-royal-york": {
+  "name": "Fairmont Royal York",
+  "rate": "$350-550",
+  "basis": "Momondo - typically $253/night, current deals $187-$409, peak weekends/event periods higher - https://www.momondo.com/hotels/toronto/Fairmont-Royal-York.mhd33482.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "fairmont-san-francisco": {
+  "name": "Fairmont San Francisco",
+  "rate": "$550-700",
+  "basis": "KAYAK - most expensive month October $676/night - https://www.KAYAK.com.au/San-Francisco-Hotels-Fairmont-San-Francisco.32110.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "fairmont-waterfront": {
+  "name": "Fairmont Waterfront",
+  "rate": "$400-500",
+  "basis": "Momondo - expect to pay $478 avg/night - https://www.momondo.com.au/hotels/vancouver/Fairmont-Waterfront.mhd34380.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "pinnacle-hotel-harbourfront": {
+  "name": "Pinnacle Hotel Harbourfront",
+  "rate": "$300-400",
+  "basis": "HotelsCombined - expected nightly rate ~$357, deals up to $423 - https://www.HotelsCombined.com.au/Hotel/Pinnacle_Hotel_Vancouver_Harbourfront.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "shangri-la-toronto": {
+  "name": "Shangri-La Toronto",
+  "rate": "$500-650",
+  "basis": "Planet of Hotels - price range $460-$630/night - https://en.planetofhotels.com/canada/toronto/shangri-la-hotel-toronto",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-toronto": {
+  "name": "The Ritz-Carlton, Toronto",
+  "rate": "$900-1200",
+  "basis": "Vio.com - monthly average peaks September ~$1,216/night - https://www.vio.com/Hotel/44269915/en",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-bayshore": {
+  "name": "The Westin Bayshore",
+  "rate": "$350-500",
+  "basis": "Momondo - current deals $239-$472/night, standard room from $305 - https://www.momondo.com.au/hotels/vancouver/The-Westin-Bayshore-Vancouver.mhd16158.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "atlanta-marriott-marquis": {
+  "name": "Atlanta Marriott Marquis",
+  "rate": "$350-500",
+  "basis": "KAYAK - most expensive month February $495/night - https://www.nz.kayak.com/Atlanta-Hotels-Atlanta-Marriott-Marquis.18508.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "biltmore-hotel": {
+  "name": "Biltmore Hotel",
+  "rate": "$400-500",
+  "basis": "Google Hotels - typically $307-$476/night, $454 typical",
+  "source": "Muse, Nov 2026"
+ },
+ "terranea-resort": {
+  "name": "Terranea Resort",
+  "rate": "$750-950",
+  "basis": "Momondo - average price $851/night - https://www.momondo.com/hotels/rancho-palos-verdes/Terranea-Resort.mhd318492.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "eden-roc-miami-beach": {
+  "name": "Eden Roc Miami Beach",
+  "rate": "$600-850",
+  "basis": "Momondo - average rate currently ~$628/night, winter/peak higher - https://www.momondo.com/hotels/miami-beach/Eden-Roc-Miami-Beach.mhd1070822514.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "four-seasons-resort-orlando-at-walt-disney-world": {
+  "name": "Four Seasons Resort Orlando at Walt Disney World",
+  "rate": "$1400-1700",
+  "basis": "OrlandoScout (hotel booking engine) - lowest room $1,385-$1,700/night before resort fee/tax - https://orlandoscout.com/hotel/four-seasons-orlando/",
+  "source": "Muse, Nov 2026"
+ },
+ "mgm-national-harbor": {
+  "name": "MGM National Harbor",
+  "rate": "$550-750",
+  "basis": "HotelsCombined - rooms usually ~$695/night; Casino.org - regularly over $700 on weekends - https://www.HOTELSCOMBINED.COM.AU/Hotel/MGM_National_Harbor.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "mandarin-oriental-new-york": {
+  "name": "Mandarin Oriental New York",
+  "rate": "$900-1200",
+  "basis": "Momondo - nightly rate typically $915 - https://www.momondo.com/hotels/new-york-city/Mandarin-Oriental-New-York.mhd30729.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-pierre-a-taj-hotel": {
+  "name": "The Pierre, A Taj Hotel",
+  "rate": "$950-1200",
+  "basis": "KAYAK - most expensive month December $1,109/night, weekend avg $1,178 - https://www.kayak.com/New-York-Hotels-The-Pierre-A-Taj-Hotel-New-York.18497.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-plaza-hotel": {
+  "name": "The Plaza Hotel",
+  "rate": "$1100-1700",
+  "basis": "KAYAK - Plaza King ~$1,095/night, December most expensive month - https://www.ca.kayak.com/New-York-Hotels-The-Plaza-Hotel.135506.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "willard-intercontinental": {
+  "name": "Willard InterContinental",
+  "rate": "$500-700",
+  "basis": "Momondo - average recently $683/night, typically $424 - https://www.momondo.com/hotels/washington-dc/Willard-Intercontinental-Washington-An-Ihg-Hotel.mhd17611.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-del-coronado": {
+  "name": "Hotel del Coronado",
+  "rate": "$650-900",
+  "basis": "KAYAK - most expensive month July, Saturday peak ~$800-900 - https://www.kayak.co.uk/Coronado-Hotels-Hotel-del-Coronado-Curio-Collection-by-Hilton.33071.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-san-francisco": {
+  "name": "The Ritz-Carlton San Francisco",
+  "rate": "$650-850",
+  "basis": "Momondo - $759/night good average, typically $553 - https://www.momondo.com/hotels/san-francisco/The-Ritz-Carlton-San-Francisco.mhd61201.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-harbour-castle": {
+  "name": "The Westin Harbour Castle",
+  "rate": "$350-500",
+  "basis": "KAYAK (USD) - most expensive month June $469/night - https://www.kayak.com/Toronto-Hotels-The-Westin-Harbour-Castle-Toronto.23240.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-kierland-resort-and-spa": {
+  "name": "The Westin Kierland Resort & Spa",
+  "rate": "$600-850",
+  "basis": "KAYAK - most expensive month March $844/night, weekend avg $702 - http://www.kayak.com/Scottsdale-Hotels-The-Westin-Kierland-Resort-Spa.60738.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-st-francis": {
+  "name": "The Westin St. Francis",
+  "rate": "$400-550",
+  "basis": "KAYAK - recent bookings up to $523/night, high season September - https://www.kayak.com/hotels/The_Westin_St_Francis_San_Francisco_On_Union_Square%2CSan_Francisco-c13852-h31697-details/",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-chicago": {
+  "name": "Hilton Chicago",
+  "rate": "$450-700",
+  "basis": "KAYAK - most expensive month July $674/night - https://www.nz.kayak.com/Chicago-Hotels-Hilton-Chicago.21088.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-new-brunswick": {
+  "name": "Hyatt Regency New Brunswick",
+  "rate": "$250-400",
+  "basis": "Trivago - peak days up to $415/night, weekend ~$266; Momondo avg $267 - https://www.trivago.com/en-US/oar/hotel-hyatt-regency-new-brunswick?search=100-67343",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-san-francisco-airport": {
+  "name": "Hyatt Regency San Francisco Airport",
+  "rate": "$200-300",
+  "basis": "Momondo - $262/night good average, typically $161 - https://www.momondo.com/hotels/burlingame/Hyatt-Regency-San-Francisco-Airport.mhd34283.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "wyndham-grand-clearwater-beach": {
+  "name": "Wyndham Grand Clearwater Beach",
+  "rate": "$500-700",
+  "basis": "Spa Hotel Finder - peak-season all-in $687/night vs $502 off-season - https://spahotelfinder.com/florida/tampa/",
+  "source": "Muse, Nov 2026"
+ },
+ "conrad-new-york-downtown": {
+  "name": "Conrad New York Downtown",
+  "rate": "$650-850",
+  "basis": "KAYAK - most expensive month October ~US$840/night - https://www.kayak.ae/New-York-Hotels-Conrad-New-York-Downtown.645949.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "fairmont-copley-plaza": {
+  "name": "Fairmont Copley Plaza",
+  "rate": "$500-700",
+  "basis": "KAYAK - most expensive month October ~US$600/night - https://www.kayak.ie/Boston-Hotels-Fairmont-Copley-Plaza.33982.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "fairmont-washington-dc-georgetown": {
+  "name": "Fairmont Washington DC Georgetown",
+  "rate": "$450-600",
+  "basis": "KAYAK - high-season weeknight avg ~US$580 - https://www.kayak.co.uk/Washington-Hotels-Fairmont-Washington-D-C-Georgetown.31786.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "four-seasons-hotel-westlake-village": {
+  "name": "Four Seasons Hotel Westlake Village",
+  "rate": "$600-850",
+  "basis": "Trivago - weekend nights up to $821/night; Momondo recent avg $713 - https://www.trivago.com/en-US/oar/four-seasons-hotel-westlake-village?search=100-391466",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-san-diego-bayfront": {
+  "name": "Hilton San Diego Bayfront",
+  "rate": "$450-650",
+  "basis": "KAYAK - most expensive day Saturday ~US$640 - https://www.kayak.co.uk/San-Diego-Hotels-Hilton-San-Diego-Bayfront.172863.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-colonnade-coral-gables-autograph-collection": {
+  "name": "Hotel Colonnade Coral Gables, Autograph Collection",
+  "rate": "$400-550",
+  "basis": "Momondo - $494/night good average, typically $271 - https://www.momondo.com/hotels/coral-gables/Hotel-Colonnade-Coral-Gables-Autograph-Collection.mhd4915279.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "lotte-new-york-palace": {
+  "name": "Lotte New York Palace",
+  "rate": "$600-900",
+  "basis": "KAYAK - deals from $877/night, most expensive month December (premium Towers wing indexes higher than standard Palace rooms) - https://www.kayak.co.uk/New-York-Hotels-The-Towers-at-Lotte-New-York-Palace.17222.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "omni-la-costa-resort-and-spa": {
+  "name": "Omni La Costa Resort & Spa",
+  "rate": "$450-600",
+  "basis": "KAYAK - most expensive month September ~US$525/night - https://www.kayak.ie/Carlsbad-Hotels-Omni-La-Costa-Resort-Spa-Carlsbad.34913.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "palmer-house-a-hilton-hotel": {
+  "name": "Palmer House, a Hilton Hotel",
+  "rate": "$300-450",
+  "basis": "KAYAK - most expensive month July $410/night - https://www.kayak.com/Chicago-Hotels-Palmer-House-a-Hilton-Hotel.34711.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "river-rock-casino-resort": {
+  "name": "River Rock Casino Resort",
+  "rate": "$200-350",
+  "basis": "HotelsCombined - Saturday average ~$195-270/night USD - https://www.hotelscombined.ie/Hotel/River_Rock_Casino_Resort_The_Hotel.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "sheraton-boston": {
+  "name": "Sheraton Boston",
+  "rate": "$350-500",
+  "basis": "HotelsCombined - usually $368/night - https://www.hotelscombined.com/Hotel/Sheraton_Boston_Hotel.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "the-mayflower-hotel-autograph-collection": {
+  "name": "The Mayflower Hotel, Autograph Collection",
+  "rate": "$300-450",
+  "basis": "Momondo - average $277/night, deals from $170 - https://www.momondo.com/hotels/washington-dc/The-Mayflower-Hotel-Autograph-Collection.mhd16695.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-st-regis-new-york": {
+  "name": "The St. Regis New York",
+  "rate": "$1100-1500",
+  "basis": "HotelsCombined - deals from $1,133/night; verified from ~$1,443 - https://www.hotelscombined.com.au/Hotel/The_St_Regis_New_York.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-copley-place": {
+  "name": "The Westin Copley Place",
+  "rate": "$450-750",
+  "basis": "HotelsCombined - usually $457/night; Momondo deals $250-$743 - https://www.hotelscombined.com/Hotel/The_Westin_Copley_Place_Boston.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-pearl-river": {
+  "name": "Hilton Pearl River",
+  "rate": "$200-300",
+  "basis": "Google Hotels - typically $212-$254/night; Hotels.com $287 - Google Hotels listing for Hilton Pearl River",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-san-francisco-union-square": {
+  "name": "Hilton San Francisco Union Square",
+  "rate": "$250-400",
+  "basis": "HotelsCombined - average deals ~$255/night; Momondo deals $144-$298 - http://www.hotelscombined.com/Hotel/Hilton_San_Francisco_Union_Square.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "jw-marriott-marco-island-beach-resort": {
+  "name": "JW Marriott Marco Island Beach Resort",
+  "rate": "$850-1150",
+  "basis": "KAYAK - most expensive month March ~$1,130/night, deals from $455 - https://www.kayak.com/Marco-Island-Hotels-JW-Marriott-Marco-Island-Beach-Resort.9847.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "marriott-phoenix-resort-tempe-at-the-buttes": {
+  "name": "Marriott Phoenix Resort Tempe at the Buttes",
+  "rate": "$300-450",
+  "basis": "Momondo - average $341/night, typically $230 - https://www.momondo.com/hotels/tempe/Marriott-Phoenix-Resort-Tempe-at-The-Buttes.mhd32337.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "renaissance-esmeralda-indian-wells": {
+  "name": "Renaissance Esmeralda Indian Wells",
+  "rate": "$500-700",
+  "basis": "KAYAK - most expensive month March ~$690/night - https://www.ca.kayak.com/Indian-Wells-Hotels-Renaissance-Esmeralda-Resort-Spa-Indian-Wells.16289.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "ritz-carlton-amelia-island": {
+  "name": "Ritz-Carlton, Amelia Island",
+  "rate": "$800-1200",
+  "basis": "Momondo - deals $704-$1,190/night; HotelsCombined avg ~$1,018 - https://www.momondo.com/hotels/fernandina-beach/The-Ritz-Carlton-Amelia-Island.mhd61575.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "seascape-beach-resort": {
+  "name": "Seascape Beach Resort",
+  "rate": "$450-750",
+  "basis": "Trivago - weekend $415-$420 with spikes to $912; Momondo avg $408 - https://www.trivago.com/en-US/oar/seascape-beach-resort-aptos?search=100-359186",
+  "source": "Muse, Nov 2026"
+ },
+ "sheraton-mahwah": {
+  "name": "Sheraton Mahwah",
+  "rate": null,
+  "basis": "CLOSED/DEMOLISHED - WPST/Tenafly Echo: Sheraton Crossroads closed Dec 15, 2023, imploded May 10, 2025 - https://wpst.com/ixp/385/p/sheraton-crossroads-demolition/",
+  "source": "Muse, Nov 2026"
+ },
+ "the-boca-raton": {
+  "name": "The Boca Raton",
+  "rate": "$750-1000",
+  "basis": "HotelsCombined - guests paying $958/night on average, rooms from $449 - https://www.hotelscombined.com/Hotel/The_Boca_Raton.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "the-don-cesar": {
+  "name": "The Don CeSar",
+  "rate": "$600-800",
+  "basis": "KAYAK - most expensive month March ~$750/night - https://www.kayak.co.in/Saint-Pete-Beach-Hotels-The-Don-Cesar.37029.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-langham-huntington-pasadena": {
+  "name": "The Langham Huntington, Pasadena",
+  "rate": "$500-750",
+  "basis": "Momondo - average ~$647/night; Trivago peak $866-$981 - https://www.momondo.com/hotels/pasadena-california/The-Langham-Huntington-Pasadena.mhd61099.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-half-moon-bay": {
+  "name": "The Ritz-Carlton Half Moon Bay",
+  "rate": "$900-1300",
+  "basis": "Momondo - deals $830-$1,520/night, typically $890 - https://www.momondo.com/hotels/half-moon-bay/The-Ritz-Carlton-Half-Moon-Bay.mhd60945.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "turning-stone-resort-and-casino": {
+  "name": "Turning Stone Resort & Casino",
+  "rate": "$200-350",
+  "basis": "Trivago - price trend up to $339; Travelocity Tower $199/night - https://www.trivago.com/en-US/oar/hotel-the-brook-at-turning-stone-resort-casino-verona?search=100-942671",
+  "source": "Muse, Nov 2026"
+ },
+ "balboa-bay-resort": {
+  "name": "Balboa Bay Resort",
+  "rate": "$500-700",
+  "basis": "Momondo - expect $531/night average, deals from $307 - https://www.momondo.com/hotels/newport-beach/Balboa-Bay-Resort.mhd8418.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "boston-park-plaza": {
+  "name": "Boston Park Plaza",
+  "rate": "$300-500",
+  "basis": "Momondo (now Hilton Boston Park Plaza) - average $320/night - https://www.Momondo.com/hotels/boston/Hilton-Boston-Park-Plaza.mhd562505.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "fairmont-miramar-hotel-and-bungalows": {
+  "name": "Fairmont Miramar Hotel & Bungalows",
+  "rate": "$600-900",
+  "basis": "HotelsCombined - expected nightly rate ~$799; Momondo avg $574 - https://www.hotelscombined.com.au/Hotel/Fairmont_Miramar_Hotel_Bungalows.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "fort-lauderdale-marriott-harbor-beach-resort-and-spa": {
+  "name": "Fort Lauderdale Marriott Harbor Beach Resort & Spa",
+  "rate": "$500-700",
+  "basis": "Trivago - from $669/night - https://ar.trivago.com/en-145/oar/fort-lauderdale-marriott-harbor-beach-resort-spa?search=100-128772",
+  "source": "Muse, Nov 2026"
+ },
+ "grand-bay-hotel-san-francisco": {
+  "name": "Grand Bay Hotel San Francisco",
+  "rate": "$200-350",
+  "basis": "Planet of Hotels - range $228-$319/night; formerly Pullman San Francisco Bay/Sofitel, now Grand Bay Hotel (Marriott) - https://en.planetofhotels.com/usa/redwood-city/pullman-san-francisco-bay",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-short-hills": {
+  "name": "Hilton Short Hills",
+  "rate": "$250-350",
+  "basis": "KAYAK - most expensive month June $291/night - https://www.kayak.com/Short-Hills-Hotels-Hilton-Short-Hills.34765.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-casa-del-mar": {
+  "name": "Hotel Casa Del Mar",
+  "rate": "$700-900",
+  "basis": "Momondo - average $858/night - https://www.momondo.com/hotels/santa-monica/Casa-Del-Mar.mhd20005.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-clearwater-beach-resort-and-spa": {
+  "name": "Hyatt Regency Clearwater Beach Resort & Spa",
+  "rate": "$600-800",
+  "basis": "Spa Hotel Finder - peak Saturday all-in $796/night vs $342 off-season - https://spahotelfinder.com/florida/tampa/",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-orange-county": {
+  "name": "Hyatt Regency Orange County",
+  "rate": "$200-300",
+  "basis": "Trivago - forecasted $116-$263/night - https://www.trivago.com/en-US/oar/hotel-hyatt-regency-orange-county-garden-grove?search=100-121040",
+  "source": "Muse, Nov 2026"
+ },
+ "intercontinental-chicago-magnificent-mile": {
+  "name": "InterContinental Chicago Magnificent Mile",
+  "rate": "$350-500",
+  "basis": "Momondo - average currently ~$386/night - https://www.momondo.com/hotels/chicago/Intercontinental-Chicago-Magnificent-Mile-An-Ihg-Hotel.mhd15591.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "jw-marriott-chicago": {
+  "name": "JW Marriott Chicago",
+  "rate": "$400-500",
+  "basis": "KAYAK - most expensive month June $476/night - https://www.kayak.com/Chicago-Hotels-JW-Marriott-Chicago.337630.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "jw-marriott-indianapolis": {
+  "name": "JW Marriott Indianapolis",
+  "rate": "$300-450",
+  "basis": "TravelTourister - JW Marriott rooms $200-$380/night, luxury tier $280-$400 - https://www.traveltourister.com/articles/indianapolis-travel-guide/",
+  "source": "Muse, Nov 2026"
+ },
+ "kimpton-sawyer-hotel": {
+  "name": "Kimpton Sawyer Hotel",
+  "rate": "$450-600",
+  "basis": "Quick Travel Guides (Chase Travel) - typical $463, peak month (April) median $543 - https://quicktravelguides.com/the-edit-hotel-list/hotels/kimpton-sawyer-hotel-by-ihg/",
+  "source": "Muse, Nov 2026"
+ },
+ "lord-baltimore-hotel": {
+  "name": "Lord Baltimore Hotel",
+  "rate": "$200-300",
+  "basis": "HotelsCombined - average recently $269/night - https://www.HOTELSCOMBINED.COM.AU/Hotel/Lord_Baltimore_Hotel.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "renaissance-orlando-at-seaworld": {
+  "name": "Renaissance Orlando at SeaWorld",
+  "rate": "$350-550",
+  "basis": "Sunny.day (RouteStack) - dearest month June 2027 $549-$554/night - https://www.sunny.day/property/renaissance-orlando-at-seaworld-39691536/best-time-to-visit",
+  "source": "Muse, Nov 2026"
+ },
+ "sheraton-grand-chicago-riverwalk": {
+  "name": "Sheraton Grand Chicago Riverwalk",
+  "rate": "$350-500",
+  "basis": "Momondo - average currently ~$452/night - https://www.momondo.com/hotels/chicago/Sheraton-Grand-Chicago-Riverwalk.mhd33817.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-drake-hotel": {
+  "name": "The Drake Hotel",
+  "rate": "$350-550",
+  "basis": "TripAdvisor - price range $273-$833 for a standard room - https://www.tripadvisor.co.nz/Hotel_Review-g35805-d87645-Reviews-or10-The_Drake-Chicago_Illinois.html",
+  "source": "Muse, Nov 2026"
+ },
+ "the-opus-westchester-autograph-collection": {
+  "name": "The Opus Westchester, Autograph Collection",
+  "rate": "$500-650",
+  "basis": "KAYAK - most expensive month October $639/night - https://www.KAYAK.com/White-Plains-Hotels-The-Ritz-Carlton-New-York-Westchester.193462.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-marina-del-rey": {
+  "name": "The Ritz-Carlton, Marina del Rey",
+  "rate": "$600-800",
+  "basis": "Momondo - average $600/night, typically $436 - https://www.momondo.com/hotels/marina-del-rey/The-Ritz-Carlton-Marina-del-Rey.mhd61007.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-mission-hills-golf-resort-and-spa": {
+  "name": "The Westin Mission Hills Golf Resort & Spa",
+  "rate": "$300-450",
+  "basis": "Momondo - deals $209-$434/night; RENAMED now The Westin Rancho Mirage Golf Resort & Spa - https://www.momondo.com/hotels/rancho-mirage/The-Westin-Mission-Hills-Golf-Resort-Spa.mhd19871.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "arizona-grand-resort": {
+  "name": "Arizona Grand Resort",
+  "rate": "$350-500",
+  "basis": "Momondo - expect $397 avg/night, typically $252 - https://www.momondo.com/hotels/phoenix/Arizona-Grand-Resort-Spa.mhd32068.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "baltimore-marriott-waterfront": {
+  "name": "Baltimore Marriott Waterfront",
+  "rate": "$300-450",
+  "basis": "KAYAK - weekend avg $301/night, high season September - https://www.kayak.com/hotels/Baltimore_Marriott_Waterfront%2CBaltimore-c8127-h42141-details/",
+  "source": "Muse, Nov 2026"
+ },
+ "buffalo-marriott-lecom-harborcenter": {
+  "name": "Buffalo Marriott LECOM Harborcenter",
+  "rate": "$350-500",
+  "basis": "Momondo - deals $208-$511/night, typically $209 - https://www.Momondo.com/hotels/buffalo/Buffalo-Marriott-At-Lecom-Harborcenter.mhd2299959.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "east-wind-long-island": {
+  "name": "East Wind Long Island",
+  "rate": "$150-250",
+  "basis": "Trivago (Inn and Spa at East Wind) - from $93, 30-day trend up to $205 - https://www.trivago.com/en-US/oar/hotel-the-inn-and-spa-at-east-wind-wading-river?search=100-956947",
+  "source": "Muse, Nov 2026"
+ },
+ "eau-palm-beach-resort-and-spa": {
+  "name": "Eau Palm Beach Resort & Spa",
+  "rate": "$1000-1450",
+  "basis": "KAYAK - most expensive month February $1,449/night - https://www.KAYAK.com/Manalapan-Hotels-Eau-Palm-Beach-Resort-Spa.158225.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "four-seasons-hotel-washington-dc": {
+  "name": "Four Seasons Hotel Washington DC",
+  "rate": "$900-1450",
+  "basis": "HotelsCombined - average nightly ~US$935 - https://www.hotelscombined.com.au/Hotel/Four_Seasons_Washington_DC.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-anaheim": {
+  "name": "Hilton Anaheim",
+  "rate": "$200-300",
+  "basis": "KAYAK - most expensive month February ~US$245/night - https://www.kayak.iE/Anaheim-Hotels-Hilton-Anaheim.19607.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-orlando-bonnet-creek": {
+  "name": "Hilton Orlando Bonnet Creek",
+  "rate": "$350-550",
+  "basis": "Momondo (as Signia by Hilton Orlando Bonnet Creek) - rooms $181-$573/night; RENAMED Signia in 2021, rate is successor's - https://www.momondo.com/hotels/orlando/Signia-By-Hilton-Orlando-Bonnet-Creek.mhd7900335.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-virginia-beach-oceanfront": {
+  "name": "Hilton Virginia Beach Oceanfront",
+  "rate": "$400-550",
+  "basis": "KAYAK - most expensive month July $494/night - https://www.kayak.com/Virginia-Beach-Hotels-Hilton-Virginia-Beach-Oceanfront.129732.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-centric-fisherman-s-wharf": {
+  "name": "Hyatt Centric Fisherman's Wharf",
+  "rate": "$300-400",
+  "basis": "KAYAK - most expensive month June ~US$315/night - https://Www.kayak.com.au/San-Francisco-Hotels-Hyatt-Centric-Fishermans-Wharf.33655.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-buffalo-hotel-and-conference-center": {
+  "name": "Hyatt Regency Buffalo Hotel & Conference Center",
+  "rate": "$250-350",
+  "basis": "KAYAK - most expensive month June ~US$275/night, peak day ~$350 - https://www.NZ.KAYAK.com/Buffalo-Hotels-Hyatt-Regency-Buffalo-Hotel-And-Conference-Center.33633.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "jekyll-island-club-resort": {
+  "name": "Jekyll Island Club Resort",
+  "rate": "$450-550",
+  "basis": "KAYAK - most expensive month July $484/night, Friday $508 - https://www.KAYAK.com/Jekyll-Island-Hotels-Jekyll-Island-Club-Resort.17577.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "mandarin-oriental-washington-dc": {
+  "name": "Mandarin Oriental Washington DC",
+  "rate": "$500-850",
+  "basis": "Planet of Hotels (as The Potomac Hotel, Autograph Collection) - range $588-$840/night; Mandarin Oriental became Salamander DC in 2022, then The Potomac Hotel in Aug 2026 - rate is current successor's - https://en.planetofhotels.com/usa/washington/mandarin-oriental-washington-dc",
+  "source": "Muse, Nov 2026"
+ },
+ "millennium-biltmore-los-angeles": {
+  "name": "Millennium Biltmore Los Angeles",
+  "rate": "$200-300",
+  "basis": "KAYAK (as The Biltmore Los Angeles) - most expensive month February ~US$215/night - https://www.nz.kayak.com/Los-Angeles-Hotels-Millennium-Biltmore-Los-Angeles.32706.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "orlando-world-center-marriott": {
+  "name": "Orlando World Center Marriott",
+  "rate": "$350-500",
+  "basis": "KAYAK - most expensive month February ~US$475/night - https://www.nz.kayak.com/Orlando-Hotels-Orlando-World-Center-Marriott.9355.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "paradise-point-resort-and-spa": {
+  "name": "Paradise Point Resort & Spa",
+  "rate": "$450-600",
+  "basis": "KAYAK - most expensive month July ~US$530/night - https://www.nz.kayak.com/San-Diego-Hotels-Paradise-Point-Resort-Spa.32285.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "renaissance-baltimore-harborplace": {
+  "name": "Renaissance Baltimore Harborplace",
+  "rate": "$300-400",
+  "basis": "KAYAK - average weekend $351/night, high season July - https://www.kayak.com/hotels/Renaissance_Baltimore_Harborplace_Hotel%2CBaltimore-c8127-h16249-details/",
+  "source": "Muse, Nov 2026"
+ },
+ "santa-clara-marriott": {
+  "name": "Santa Clara Marriott",
+  "rate": "$300-400",
+  "basis": "KAYAK - most expensive month June ~US$365/night - https://www.kayak.co.uk/Santa-Clara-Hotels-Santa-Clara-Marriott.16076.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "sheraton-virginia-beach-oceanfront": {
+  "name": "Sheraton Virginia Beach Oceanfront",
+  "rate": "$300-400",
+  "basis": "KAYAK - most expensive month July ~US$315/night - https://www.KAYAK.com.au/Virginia-Beach-Hotels-Sheraton-Virginia-Beach-Oceanfront-Hotel.135945.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "signia-by-hilton-san-jose": {
+  "name": "Signia by Hilton San Jose",
+  "rate": "$350-550",
+  "basis": "KAYAK - average weeknight $564, recent bookings $423-$429 - https://www.KAYAK.com/San-Jose-Hotels-Signia-by-Hilton-San-Jose.8469452.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-palms-hotel-and-spa": {
+  "name": "The Palms Hotel & Spa",
+  "rate": "$550-700",
+  "basis": "KAYAK - most expensive month February $695/night - https://www.kayak.com/Miami-Beach-Hotels-The-Palms-Hotel-Spa.32624.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "w-washington-dc": {
+  "name": "W Washington DC",
+  "rate": "$350-550",
+  "basis": "Planet of Hotels (as Hotel Washington) - average $396/night; W Washington DC rebranded as Hotel Washington, rate is successor's - https://en.planetofhotels.com/usa/washington-city-district-of-columbia",
+  "source": "Muse, Nov 2026"
+ },
+ "wyndham-grand-orlando-resort-bonnet-creek": {
+  "name": "Wyndham Grand Orlando Resort Bonnet Creek",
+  "rate": "$250-400",
+  "basis": "KAYAK - most expensive month February $309/night, recent peak booking $391 - http://www.kayak.com/Celebration-Hotels-Wyndham-Grand-Orlando-Resort-Bonnet-Creek.3987058.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "allegria-hotel": {
+  "name": "Allegria Hotel",
+  "rate": "$450-650",
+  "basis": "HotelsCombined - average nightly rate $616, deals from $220 - https://Www.hotelscombined.com/Place/Long-Beach-4-Star-Hotels.4sr.31949.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "conrad-indianapolis": {
+  "name": "Conrad Indianapolis",
+  "rate": "$350-550",
+  "basis": "KAYAK - most expensive month (June) avg $539/night - https://www.KAYAK.com.au/Indianapolis-Hotels-Conrad-Indianapolis.129901.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "intercontinental-boston": {
+  "name": "InterContinental Boston",
+  "rate": "$550-700",
+  "basis": "KAYAK - most expensive month (October) avg ~$620/night - https://www.KAYAK.co.in/Boston-Hotels-InterContinental-Boston.155355.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "intercontinental-los-angeles-downtown": {
+  "name": "InterContinental Los Angeles Downtown",
+  "rate": "$550-700",
+  "basis": "QuickTravelGuides/Chase Travel - typical $527, peak month (September) median $708 - https://quicktravelguides.com/the-edit-hotel-list/hotels/intercontinental-los-angeles-downtown-by-ihg/",
+  "source": "Muse, Nov 2026"
+ },
+ "mandarin-oriental-boston": {
+  "name": "Mandarin Oriental Boston",
+  "rate": "$800-1050",
+  "basis": "HotelsCombined - expected nightly rate ~$947 - https://www.hotelscombined.com/Hotel/Mandarin_Oriental_Boston.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "marriott-newport-beach-hotel-and-spa": {
+  "name": "Marriott Newport Beach Hotel & Spa",
+  "rate": "$500-700",
+  "basis": "Momondo (as VEA Newport Beach) - average $548/night; RENAMED VEA Newport Beach, a Marriott Resort & Spa - https://www.momondo.com/hotels/newport-beach/Newport-Beach-Marriott-Hotel-and-Spa.mhd21573.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "old-mill-toronto-hotel-and-spa": {
+  "name": "Old Mill Toronto Hotel & Spa",
+  "rate": "$300-400",
+  "basis": "Travelzoo - public rate $445 CAD/night, regular $520 CAD (~$320-375 USD) - https://www.travelzoo.com/ca/local-deals/Toronto/Getaway/449226/Old-Mill-Toronto-Hotel/",
+  "source": "Muse, Nov 2026"
+ },
+ "omni-amelia-island-resort": {
+  "name": "Omni Amelia Island Resort",
+  "rate": "$450-650",
+  "basis": "Momondo - average recently $456/night, deals from $273 - https://www.momondo.com/hotels/fernandina-beach/Omni-Amelia-Island-Resort-Spa.mhd405450.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "seaport-hotel": {
+  "name": "Seaport Hotel",
+  "rate": "$300-500",
+  "basis": "HotelsCombined - typical nightly $300 - https://www.hotelscombined.com/Hotel/Seaport_Boston_Hotel.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "sheraton-grand-at-wild-horse-pass": {
+  "name": "Sheraton Grand at Wild Horse Pass",
+  "rate": "$400-550",
+  "basis": "Momondo - average recently $522/night, typical $335 - https://www.momondo.com/hotels/chandler/Sheraton-Grand-at-Wild-Horse-Pass.mhd100375.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-newbury-boston": {
+  "name": "The Newbury Boston",
+  "rate": "$600-900",
+  "basis": "Oyster - rates average $600-$900/night in peak months - https://www.oyster.com/articles/best-hotels-in-boston/",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-key-biscayne": {
+  "name": "The Ritz-Carlton Key Biscayne",
+  "rate": "$850-1100",
+  "basis": "Traded - cash rates from ~$873/night, higher peak/holiday; closed May 2025 for $100M renovation, reopened Dec 8, 2025 - https://traded.co/blog/gencom-s-ritz-carlton-key-biscayne-to-reopen-this-dec-after-100m-renovation/",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-tysons-corner": {
+  "name": "The Ritz-Carlton, Tysons Corner",
+  "rate": "$350-550",
+  "basis": "Trivago - from $246/night, peak dates well above - https://www.trivago.com/en-US/oar/hotel-the-ritz-carlton-tysons-corner-mclean?search=100-666521",
+  "source": "Muse, Nov 2026"
+ },
+ "the-waterfront-beach-resort-a-hilton-hotel": {
+  "name": "The Waterfront Beach Resort, a Hilton Hotel",
+  "rate": "$450-750",
+  "basis": "Planet of Hotels - price range $359-$780 - https://en.planetofhotels.com/usa/huntington-beach/waterfront-beach-resort-hilton-hotel",
+  "source": "Muse, Nov 2026"
+ },
+ "watkins-glen-harbor-hotel": {
+  "name": "Watkins Glen Harbor Hotel",
+  "rate": "$300-500",
+  "basis": "Momondo - average $257/night, standard room $359 on peak weekends - https://www.momondo.com/hotels/watkins-glen/Watkins-Glen-Harbor-Hotel.mhd193463.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "anaheim-marriott": {
+  "name": "Anaheim Marriott",
+  "rate": "$300-450",
+  "basis": "HotelsCombined - typical nightly $443 - https://www.hotelscombined.com/Hotel/Anaheim_Marriott.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "bahia-mar-fort-lauderdale-beach-doubletree": {
+  "name": "Bahia Mar Fort Lauderdale Beach, DoubleTree",
+  "rate": "$300-450",
+  "basis": "Momondo - average recently $301/night, typical $185 - https://www.momondo.com/hotels/fort-lauderdale/Bahia-Mar-Fort-Lauderdale-Beach---a-DoubleTree-by-Hilton-Hotel.mhd33578.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "congress-plaza-hotel": {
+  "name": "Congress Plaza Hotel",
+  "rate": "$200-350",
+  "basis": "Momondo - average recently $319/night, deals from $135 - https://www.momondo.com.au/hotels/chicago/Congress-Plaza-Hotel.mhd31998.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "doubletree-by-hilton-tarrytown": {
+  "name": "DoubleTree by Hilton Tarrytown",
+  "rate": "$200-350",
+  "basis": "Rakuten Travel (as Sleepy Hollow Hotel, formerly DoubleTree Tarrytown) - standard rooms $199-236/night; RENAMED Sleepy Hollow Hotel, Dolce by Wyndham - https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_united_states_of_america/sub_new_york/cty_westchester_county/34123457155113/",
+  "source": "Muse, Nov 2026"
+ },
+ "four-seasons-hotel-atlanta": {
+  "name": "Four Seasons Hotel Atlanta",
+  "rate": "$550-750",
+  "basis": "Trivago - from $462/night, recent trend $551-756 - https://www.trivago.com/en-US/oar/four-seasons-hotel-atlanta?search=100-102343",
+  "source": "Muse, Nov 2026"
+ },
+ "grand-hyatt-tampa-bay": {
+  "name": "Grand Hyatt Tampa Bay",
+  "rate": "$350-500",
+  "basis": "Momondo - expect $432 avg/night, deals from $199 - https://www.momondo.com/hotels/tampa/Grand-Hyatt-Tampa-Bay.mhd34078.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-chesapeake-bay-golf-resort-spa-and-marina": {
+  "name": "Hyatt Regency Chesapeake Bay Golf Resort, Spa and Marina",
+  "rate": "$250-350",
+  "basis": "Trivago - from $162/night, trend peaking ~$245-290 - https://www.trivago.com/en-US/oar/hyatt-regency-chesapeake-bay-golf-resort-spa-marina-cambridge?search=100-68668",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-sacramento": {
+  "name": "Hyatt Regency Sacramento",
+  "rate": "$250-350",
+  "basis": "Momondo - rooms $159-$316/night, typical $179 - https://www.momondo.com/hotels/sacramento/Hyatt-Regency-Sacramento.mhd32756.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "indianapolis-marriott-downtown": {
+  "name": "Indianapolis Marriott Downtown",
+  "rate": "$300-400",
+  "basis": "Momondo - average $348/night; Trivago trend $369 Fri - https://www.momondo.com/hotels/indianapolis/Indianapolis-Marriott-Downtown.mhd98626.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "intercontinental-buckhead-atlanta": {
+  "name": "InterContinental Buckhead Atlanta",
+  "rate": "$350-500",
+  "basis": "HotelsCombined - average deals ~$390/night; Momondo deals up to $470 - https://www.hotelscombined.com/Hotel/InterContinental_Buckhead_Atlanta.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "intercontinental-miami": {
+  "name": "InterContinental Miami",
+  "rate": "$450-650",
+  "basis": "Despegar - $592/night Sat Dec 12, 2026; Momondo recent avg $675 - https://www.us.despegar.com/hotels/h-298747/intercontinental-miami-by-ihg-miami",
+  "source": "Muse, Nov 2026"
+ },
+ "long-island-marriott": {
+  "name": "Long Island Marriott",
+  "rate": "$250-350",
+  "basis": "Momondo - $304/night good average; HotelsCombined avg $269 - https://www.momondo.com/hotels/uniondale/Long-Island-Marriott.mhd41647.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "margaritaville-hollywood-beach-resort": {
+  "name": "Margaritaville Hollywood Beach Resort",
+  "rate": "$400-550",
+  "basis": "Trivago - trend $429 Fri / $399 Sat; Momondo recent avg $482 - https://www.trivago.com/en-US/oar/margaritaville-hollywood-beach-resort?search=100-4319040",
+  "source": "Muse, Nov 2026"
+ },
+ "renaissance-boston-waterfront": {
+  "name": "Renaissance Boston Waterfront",
+  "rate": "$450-600",
+  "basis": "Momondo - average $600/night; now lists as Renaissance Boston Seaport District - https://www.momondo.com.au/hotels/boston/Renaissance-Boston-Waterfront-Hotel.mhd190170.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "royal-sonesta-boston": {
+  "name": "Royal Sonesta Boston",
+  "rate": "$300-450",
+  "basis": "HotelsCombined - average deals ~$305/night; Momondo deals $162-$500 - https://www.hotelscombined.com/Hotel/The_Royal_Sonesta_Boston.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "tampa-marriott-water-street": {
+  "name": "Tampa Marriott Water Street",
+  "rate": "$350-500",
+  "basis": "Momondo - recent average $472/night, deals from $213 - https://www.momondo.com/hotels/tampa/Tampa-Marriott-Water-Street.mhd14037.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-atlanta": {
+  "name": "The Ritz-Carlton, Atlanta",
+  "rate": "$400-550",
+  "basis": "Trivago - trend $404 Fri / $341 Sat; HotelsCombined avg $387 - https://www.trivago.com/en-US/oar/hotel-the-ritz-carlton-atlanta?search=100-8366",
+  "source": "Muse, Nov 2026"
+ },
+ "the-us-grant": {
+  "name": "The US Grant",
+  "rate": "$450-650",
+  "basis": "AFAR (Nov 2026) - rates from $520/night - https://www.afar.com/magazine/the-best-native-american-owned-hotels",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-fort-lauderdale-beach-resort": {
+  "name": "The Westin Fort Lauderdale Beach Resort",
+  "rate": "$350-500",
+  "basis": "Momondo - recent average $399/night, typical $247 - https://www.momondo.com/hotels/fort-lauderdale/The-Westin-Fort-Lauderdale-Beach-Resort.mhd32985.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-peachtree-plaza": {
+  "name": "The Westin Peachtree Plaza",
+  "rate": "$300-450",
+  "basis": "Momondo - average currently ~$449/night, typical $189 - https://www.momondo.com.au/hotels/atlanta/The-Westin-Peachtree-Plaza-Atlanta.mhd38481.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-tampa-waterside": {
+  "name": "The Westin Tampa Waterside",
+  "rate": "$350-500",
+  "basis": "Momondo - recent average $366/night; standard rooms $408-$469 - https://www.momondo.com/hotels/tampa/The-Westin-Tampa-Waterside.mhd35566.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-whitley-luxury-collection-buckhead": {
+  "name": "The Whitley, Luxury Collection, Buckhead",
+  "rate": "$300-500",
+  "basis": "Travelated - prices from $482/night; KAYAK high season June $268 weeknight avg - https://www.travelated.com/usa/georgia/atlanta/the-whitley-luxury-collection-hotel-atlanta-buckhead",
+  "source": "Muse, Nov 2026"
+ },
+ "w-fort-lauderdale": {
+  "name": "W Fort Lauderdale",
+  "rate": "$400-550",
+  "basis": "Momondo - average $446/night, typical $287 - https://www.momondo.com/hotels/fort-lauderdale/W-Fort-Lauderdale.mhd207798.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "b-resort-and-spa": {
+  "name": "B Resort & Spa",
+  "rate": "$200-350",
+  "basis": "RENAMED - now Renaissance Orlando Resort & Spa at Disney Springs; Planet of Hotels - current property avg $223/night - https://en.planetofhotels.com/usa/orlando/b-resort-and-spa-located-disney-springs-resort-area",
+  "source": "Muse, Nov 2026"
+ },
+ "baltimore-marriott-inner-harbor-at-camden-yards": {
+  "name": "Baltimore Marriott Inner Harbor at Camden Yards",
+  "rate": "$250-400",
+  "basis": "Momondo - expect $359 avg/night, typical $225 - https://www.momondo.com.au/hotels/baltimore/Baltimore-Marriott-Inner-Harbor-at-Camden-Yards.mhd15406.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "crystal-gateway-marriott": {
+  "name": "Crystal Gateway Marriott",
+  "rate": "$250-350",
+  "basis": "Momondo - average $248/night; Trivago trend up to $325 - https://www.momondo.com/hotels/arlington-virginia/Crystal-Gateway-Marriott.mhd43434.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "doubletree-chicago-magnificent-mile": {
+  "name": "DoubleTree Chicago Magnificent Mile",
+  "rate": "$250-400",
+  "basis": "Google Hotels - typically $151-$321/night, $264 typical; KAYAK most expensive month July - Google Hotels listing for DoubleTree Chicago Magnificent Mile",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-baltimore-inner-harbor": {
+  "name": "Hilton Baltimore Inner Harbor",
+  "rate": "$200-300",
+  "basis": "HotelsCombined - deals $114-$293/night, average $293 - https://www.hotelscombined.com/Hotel/Hilton_Baltimore_Inner_Harbor.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-maya-a-doubletree-by-hilton": {
+  "name": "Hotel Maya, a DoubleTree by Hilton",
+  "rate": "$300-350",
+  "basis": "Planet of Hotels - range $275-$342/night; now listed simply as The Maya - https://en.planetofhotels.com/usa/long-beach/hotel-maya-doubletree-hilton-hotel",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-boston": {
+  "name": "Hyatt Regency Boston",
+  "rate": "$350-500",
+  "basis": "HotelsCombined - average deals ~$325/night; Momondo weekends up to $549 - https://www.hotelscombined.com/Hotel/Hyatt_Regency_Boston.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-cambridge": {
+  "name": "Hyatt Regency Cambridge",
+  "rate": "$350-500",
+  "basis": "Planet of Hotels - range $246-$529/night - https://en.planetofhotels.com/usa/cambridge/hyatt-regency-cambridge-overlooking-boston",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-crystal-city": {
+  "name": "Hyatt Regency Crystal City",
+  "rate": "$200-300",
+  "basis": "Trivago - Arlington Hyatt forecast $85-$272/night - https://www.trivago.com/en-US/oar/hotel-hyatt-regency-crystal-city-at-reagan-national-airport-arlington?search=100-15722",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-indianapolis": {
+  "name": "Hyatt Regency Indianapolis",
+  "rate": "$350-500",
+  "basis": "KAYAK - most expensive month (April) peak avg well above typical, deals from $225 - https://www.kayak.com.au/Indianapolis-Hotels-Hyatt-Regency-Indianapolis.15653.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-mission-bay-spa-and-marina": {
+  "name": "Hyatt Regency Mission Bay Spa & Marina",
+  "rate": "$350-450",
+  "basis": "HotelsCombined - guests paying avg $388/night - https://www.hotelscombined.com.au/Hotel/HYATT_REGENCY_MISSION_BAY_SPA_AND_MARINA.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-newport-beach": {
+  "name": "Hyatt Regency Newport Beach",
+  "rate": "$350-450",
+  "basis": "Trivago - weekend trend $358-$401/night, forecast up to $426 - https://www.trivago.sg/en-SG/oar/hotel-hyatt-regency-newport-beach?search=100-67837",
+  "source": "Muse, Nov 2026"
+ },
+ "marriott-marina-del-rey": {
+  "name": "Marriott Marina del Rey",
+  "rate": "$350-500",
+  "basis": "Trivago - from $350/night, forecast range $163-$604 - https://www.trivago.sg/en-SG/oar/hotel-marina-del-rey-marriott?search=100-77127",
+  "source": "Muse, Nov 2026"
+ },
+ "millennium-knickerbocker-chicago": {
+  "name": "Millennium Knickerbocker Chicago",
+  "rate": "$250-400",
+  "basis": "Planet of Hotels - range $164-$666/night; currently styled Millennium Hotel Knickerbocker Chicago - https://en.planetofhotels.com/usa/chicago/millennium-knickerbocker-chicago",
+  "source": "Muse, Nov 2026"
+ },
+ "natirar-pendry": {
+  "name": "Natirar (Pendry)",
+  "rate": "$1700-2250",
+  "basis": "KAYAK (Pendry Natirar) - most expensive month (October) avg $1,698/night, Saturday avg $2,251 - https://www.kayak.com/Peapack-and-Gladstone-Hotels-Pendry-Natirar.1071801436.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "renaissance-newport-beach": {
+  "name": "Renaissance Newport Beach",
+  "rate": "$200-300",
+  "basis": "Budget Your Trip - weekend rooms from $199/night before tax (4500 MacArthur Blvd); separate property from VEA - https://www.budgetyourtrip.com/hotels/united-states-of-america/newport-beach-5376890-t_weekend",
+  "source": "Muse, Nov 2026"
+ },
+ "sheraton-park-hotel-at-the-anaheim-resort": {
+  "name": "Sheraton Park Hotel at the Anaheim Resort",
+  "rate": "$300-400",
+  "basis": "Momondo - deals $220-$409/night, typical $255 - https://www.momondo.com.au/hotels/anaheim/Sheraton-Park-Hotel-at-the-Anaheim-Resort.mhd32051.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "sheraton-universal": {
+  "name": "Sheraton Universal",
+  "rate": "$300-450",
+  "basis": "Momondo - average ~$331/night; Trivago forecast up to $491 - https://www.momondo.com/hotels/universal-city/Sheraton-Universal-Hotel.mhd11392.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "sofitel-los-angeles-at-beverly-hills": {
+  "name": "Sofitel Los Angeles at Beverly Hills",
+  "rate": "$400-600",
+  "basis": "Planet of Hotels - range $316-$629/night - https://en.planetofhotels.com/usa/los-angeles/hotel-sofitel-los-angeles-beverly-hills",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-pentagon-city": {
+  "name": "The Ritz-Carlton, Pentagon City",
+  "rate": "$350-500",
+  "basis": "Momondo - deals $353-$512/night, average $361 - https://www.momondo.com.au/hotels/arlington-virginia/The-Ritz-Carlton-Pentagon-City.mhd38406.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-washington-dc": {
+  "name": "The Ritz-Carlton, Washington DC",
+  "rate": "$550-800",
+  "basis": "Trivago - from $425/night, 30-day trend peaking $1,286 - https://www.Trivago.com/en-US/oar/hotel-the-ritz-carlton-washington-d-c?search=100-64957",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-indianapolis": {
+  "name": "The Westin Indianapolis",
+  "rate": "$400-600",
+  "basis": "HotelsCombined - average recently $506/night - https://www.hotelscombined.com/Hotel/The_Westin_Indianapolis.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "boston-marriott-cambridge": {
+  "name": "Boston Marriott Cambridge",
+  "rate": "$300-450",
+  "basis": "HotelsCombined/Momondo - deals up to ~$375 USD/night peak - https://www.hotelscombined.ca/Hotel/Boston_Marriott_Cambridge.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "chaminade-resort-and-spa": {
+  "name": "Chaminade Resort & Spa",
+  "rate": "$350-400",
+  "basis": "Trivago - 30-day trend peak $410/night, weekends $366-$381 - https://www.trivago.com/en-US/oar/chaminade-resort-spa-santa-cruz?search=100-63983",
+  "source": "Muse, Nov 2026"
+ },
+ "crowne-plaza-indianapolis-downtown-union-station": {
+  "name": "Crowne Plaza Indianapolis Downtown Union Station",
+  "rate": "$450-550",
+  "basis": "Trivago - peak weekend trend $467 Fri to $555 Sat - https://www.trivago.com/en-US/oar/hotel-crowne-plaza-indianapolis-dwtn-union-stn-by-ihg?search=100-78943",
+  "source": "Muse, Nov 2026"
+ },
+ "dolce-by-wyndham-parsippany": {
+  "name": "Dolce by Wyndham Parsippany",
+  "rate": "$150-200",
+  "basis": "Google Hotels - typically $115-$141/night, peak higher; property at 199 Smith Rd, Parsippany (formerly Sheraton Parsippany) - Google Hotels listing for Dolce by Wyndham Parsippany",
+  "source": "Muse, Nov 2026"
+ },
+ "doubletree-by-hilton-somerset-hotel-and-conference-center": {
+  "name": "DoubleTree by Hilton Somerset Hotel & Conference Center",
+  "rate": "$200-300",
+  "basis": "Momondo - average ~$263/night, standard room from $140 - https://www.momondo.com.au/hotels/somerset/Doubletree-by-Hilton-Somerset-Hotel-and-Conference-Center.mhd33238.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-cocoa-beach-oceanfront": {
+  "name": "Hilton Cocoa Beach Oceanfront",
+  "rate": "$300-400",
+  "basis": "KAYAK - most expensive month March ~$360/night, Friday ~$395 - https://www.KAYAK.co.in/Cocoa-Beach-Hotels-Hilton-Cocoa-Beach-Oceanfront.31579.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-long-island-huntington": {
+  "name": "Hilton Long Island/Huntington",
+  "rate": "$250-350",
+  "basis": "HotelsCombined - guests paying avg $270/night - https://www.hotelscombined.com/Hotel/Hilton_Long_IslandHuntington.htm",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-los-angeles-universal-city": {
+  "name": "Hilton Los Angeles/Universal City",
+  "rate": "$300-400",
+  "basis": "Momondo - $351/night good average, deals from $199 - https://www.momondo.com/hotels/universal-city/Hilton-Los-Angeles-Universal-City.mhd61327.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-phoenix-tapatio-cliffs-resort": {
+  "name": "Hilton Phoenix Tapatio Cliffs Resort",
+  "rate": "$350-500",
+  "basis": "KAYAK - most expensive month March ~$400-450 USD/night - https://www.kayak.com.au/Phoenix-Hotels-Pointe-Hilton-Tapatio-Cliffs-Resort.19794.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hilton-woodcliff-lake": {
+  "name": "Hilton Woodcliff Lake",
+  "rate": "$200-250",
+  "basis": "iBOOKED/HotelPlanner - from ~$185/night - https://hilton-woodcliff-lake-hotel.ibooked.ca/",
+  "source": "Muse, Nov 2026"
+ },
+ "hotel-westminster": {
+  "name": "Hotel Westminster",
+  "rate": null,
+  "basis": "CLOSED - Real Estate NJ: Kushner broke ground June 2025 on a 280-unit rental project at the ex-Westminster Hotel site, 550 W Mount Pleasant Ave, Livingston - https://re-nj.com/kushner-breaks-ground-on-280-unit-rental-project-at-ex-westminster-hotel-site-in-livingston/",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-coconut-point-resort-and-spa": {
+  "name": "Hyatt Regency Coconut Point Resort & Spa",
+  "rate": "$800-1000",
+  "basis": "KAYAK - most expensive month February ~$950/night - https://www.KAYAK.co.uk/Bonita-Springs-Hotels-Hyatt-Regency-Coconut-Point-Resort-Spa.35812.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-jacksonville-riverfront": {
+  "name": "Hyatt Regency Jacksonville Riverfront",
+  "rate": "$200-300",
+  "basis": "KAYAK - weekend avg ~$265/night peak (March) - https://www.kayak.co.uk/Jacksonville-Hotels-Hyatt-Regency-Jacksonville-Riverfront.120688.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-long-beach": {
+  "name": "Hyatt Regency Long Beach",
+  "rate": "$350-400",
+  "basis": "KAYAK - most expensive month June $386/night - https://www.kayak.com/Long-Beach-Hotels-Hyatt-Regency-Long-Beach.35767.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-long-island": {
+  "name": "Hyatt Regency Long Island",
+  "rate": "$300-400",
+  "basis": "Planet of Hotels - rates $213-$409/night - https://en.planetofhotels.com/usa/hauppauge/hyatt-regency-long-island",
+  "source": "Muse, Nov 2026"
+ },
+ "hyatt-regency-westlake": {
+  "name": "Hyatt Regency Westlake",
+  "rate": "$250-350",
+  "basis": "KAYAK - most expensive month May $305/night, Saturday $302 - https://www.kayak.com/Westlake-Village-Hotels-Hyatt-Regency-Westlake.37316.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "loews-chicago-o-hare": {
+  "name": "Loews Chicago O'Hare",
+  "rate": "$250-350",
+  "basis": "KAYAK - most expensive month October $301/night, recent weeknight avg $311 - https://www.kayak.com/Rosemont-Hotels-Loews-Chicago-O-Hare-Hotel.185388.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "marriott-sanibel-harbour-resort-and-spa": {
+  "name": "Marriott Sanibel Harbour Resort & Spa",
+  "rate": "$450-550",
+  "basis": "KAYAK - most expensive month February ~$485-515/night - https://www.KAYAK.co.uk/Fort-Myers-Hotels-Sanibel-Harbour-Marriott-Resort-Spa.32559.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "san-ramon-marriott": {
+  "name": "San Ramon Marriott",
+  "rate": "$200-300",
+  "basis": "Momondo - $223/night good average, typical $133 - https://www.momondo.com/hotels/san-ramon/San-Ramon-Marriott.mhd44628.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-ritz-carlton-sarasota": {
+  "name": "The Ritz-Carlton, Sarasota",
+  "rate": "$1000-1200",
+  "basis": "KAYAK - most expensive month March ~$1,150/night - https://www.ca.kayak.com/Sarasota-Hotels-The-Ritz-Carlton-Sarasota.62006.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-scottsdale-resort-at-mccormick-ranch": {
+  "name": "The Scottsdale Resort at McCormick Ranch",
+  "rate": "$450-550",
+  "basis": "KAYAK - most expensive month February ~$475/night, Friday ~$545; RENAMED The Scottsdale Resort and Spa, Curio Collection - https://www.KAYAK.co.uk/Scottsdale-Hotels-The-Scottsdale-Resort-at-McCormick-Ranch.33283.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-governor-morris": {
+  "name": "The Westin Governor Morris",
+  "rate": "$300-400",
+  "basis": "Google Hotels - typically $230-$293/night, high $377; KAYAK most expensive month March $304 - https://www.KAYAK.com/Morristown-Hotels-The-Westin-Governor-Morris-Morristown.64510.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "the-westin-south-coast-plaza": {
+  "name": "The Westin South Coast Plaza",
+  "rate": "$250-350",
+  "basis": "KAYAK - most expensive month March ~$305/night - https://www.kayak.Ie/Costa-Mesa-Hotels-The-Westin-South-Coast-Plaza-Costa-Mesa.38492.ksp",
+  "source": "Muse, Nov 2026"
+ },
+ "wythe-hotel": {
+  "name": "Wythe Hotel",
+  "rate": "$800-900",
+  "basis": "KAYAK - most expensive month October $883/night - https://www.kayak.com/Brooklyn-Hotels-Wythe-Hotel.442987.ksp",
+  "source": "Muse, Nov 2026"
+ }
+}
