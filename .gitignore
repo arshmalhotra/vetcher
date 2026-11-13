@@ -1,0 +1,15 @@
+# Votes (personal) and local-only files
+data/
+private/
+
+# Photos are rebuilt from photos/manifest.json (npm run photos -- --restore)
+photos/*
+!photos/manifest.json
+
+# Build and OS leftovers
+scripts/.similarity
+node_modules/
+*.log
+*.tmp
+*.part
+.DS_Store
