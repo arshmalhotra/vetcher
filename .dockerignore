@@ -1,0 +1,7 @@
+photos
+data
+muse
+scripts
+node_modules
+*.log
+private

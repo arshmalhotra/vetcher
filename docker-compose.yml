@@ -1,0 +1,13 @@
+services:
+  venue-tinder:
+    build: .
+    container_name: venue-tinder
+    restart: unless-stopped
+    ports:
+      - "4321:4321"
+    environment:
+      SAVE: "1"        # set to "0" for test mode (nothing saved)
+    volumes:
+      - ./photos:/app/photos:ro   # the downloaded photos (about 1.3 GB)
+      - ./data:/app/data          # votes.json lives here; back this folder up
+      - ./private:/app/private:ro # optional local-only overlays (see lib/venues.mjs)
