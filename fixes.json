@@ -1,0 +1,55 @@
+{
+  "_about": "Corrections applied on top of venues.json when it is loaded, so they survive regenerating that file. regions: move every venue in region `from` (optionally only those whose city ends with `cityEndsWith`) to region `to`. venues: field overrides keyed by exact venue name. remove: venues to drop entirely, matched by name and city.",
+  "regions": [
+    {
+      "from": "New Jersey",
+      "to": "NJ"
+    },
+    {
+      "from": "Benchmark",
+      "to": "Florida"
+    },
+    {
+      "from": "GA/FL",
+      "cityEndsWith": ", GA",
+      "to": "Georgia"
+    },
+    {
+      "from": "GA/FL",
+      "cityEndsWith": ", FL",
+      "to": "Florida"
+    },
+    {
+      "from": "Scottsdale",
+      "to": "Arizona"
+    }
+  ],
+  "venues": {
+    "Hyatt Regency Monterey": {
+      "city": "Monterey, CA"
+    },
+    "Oak Mountain Winery": {
+      "city": "Temecula, CA"
+    },
+    "Desert Botanical Garden (Phoenix)": {
+      "city": "Phoenix, AZ"
+    }
+  },
+  "remove": [
+    {
+      "name": "Fairmont Waterfront",
+      "city": "Toronto, ON",
+      "why": "No such hotel in Toronto (the Fairmont Waterfront is in Vancouver)"
+    },
+    {
+      "name": "Sheraton Mahwah",
+      "city": "Mahwah, NJ",
+      "why": "Closed Dec 2023, demolished May 2025"
+    },
+    {
+      "name": "Hotel Westminster",
+      "city": "Livingston, NJ",
+      "why": "Closed; site being redeveloped as apartments (2025)"
+    }
+  ]
+}
