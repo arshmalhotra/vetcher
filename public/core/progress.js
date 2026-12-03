@@ -1,5 +1,5 @@
 // Where each person is in the three stages, what's left for them, and what they're waiting on.
-import { regions, venues, state, history } from './store.js';
+import { regions, venues, state, history, settings } from './store.js';
 import { TEST_KEY } from './api.js';
 import { plural } from './format.js';
 import { render } from './ui.js';
@@ -57,7 +57,11 @@ export function randomFill(who) {
     if (item.kind === 'region') state.regions[who][item.key] = pick([0.6, 'yes'], [0.4, 'no']);
     else if (item.kind === 'cluster') state.clusters[who][item.key] = pick([0.5, 'yes'], [0.5, 'no']);
     else if (d.now.review) state.venues[who][item.key].reviewed = true;
-    else state.venues[who][item.key] = { events: pick([0.35, 0], [0.15, 1], [0.15, 2], [0.15, 3], [0.1, 4], [0.1, 5]), reviewed: false };
+    else {
+      // About a third rejected, the rest spread evenly over 1..max events.
+      const max = settings.events.max;
+      state.venues[who][item.key] = { events: pick([0.35, 0], ...Array.from({ length: max }, (_, i) => [0.65 / max, i + 1])), reviewed: false };
+    }
   }
   sessionStorage.setItem(TEST_KEY, JSON.stringify(state));
   history.length = 0;

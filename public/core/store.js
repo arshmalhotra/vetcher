@@ -17,6 +17,8 @@ export let me = null;
 export let saving = false;
 // Derived progress for the signed-in person, rebuilt on every render (see core/progress.js).
 export let D = null;
+// settings.json (+ settings.local.json), as sent by the server. See "Settings" in the README.
+export let settings = {};
 // Which screen is showing, and which stage and tab the Lists screen is on.
 export const nav = { view: 'swipe', listStage: 'regions', listTab: {} };
 // For undo: [{ stage, key, prev }]
@@ -31,3 +33,4 @@ export const setState = (next) => (state = next);
 export const setSignedIn = (who) => (me = who);
 export const setSaving = (on) => (saving = on);
 export const setDerived = (d) => (D = d);
+export const setSettings = (s) => (settings = s);

@@ -15,7 +15,7 @@
 import { h } from './core/dom.js';
 import { api, storage, TEST_KEY } from './core/api.js';
 import { render, setRenderer, go } from './core/ui.js';
-import { state, me, saving, D, nav, setData, setState, setSignedIn, setSaving, setDerived } from './core/store.js';
+import { state, me, saving, D, nav, setData, setState, setSignedIn, setSaving, setDerived, setSettings } from './core/store.js';
 import { undo } from './core/votes.js';
 import { derive } from './core/progress.js';
 import { modalOpen, modalKey } from './components/rating.js';
@@ -49,7 +49,7 @@ function renderApp() {
   );
 }
 
-// Keyboard: ← → to vote, space for the next photo, Enter or i for details, z to undo, 1-5 in the events prompt.
+// Keyboard: ← → to vote, space for the next photo, Enter or i for details, z to undo, numbers in the events prompt.
 document.addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea')) return;
   if (modalOpen()) return modalKey(e.key);
@@ -78,6 +78,7 @@ setInterval(async () => {
     const withStats = data.regions.map((r) => ({ ...r, stats: regionStats(r, data.venues) })).sort((x, y) => y.stats.count - x.stats.count);
     setData({ venues: data.venues, airports: data.airports, walks: data.walks, regions: withStats });
     setSaving(config.saving);
+    setSettings(config.settings);
     if (!saving) {
       const session = JSON.parse(sessionStorage.getItem(TEST_KEY) || 'null');
       if (session) setState(session);

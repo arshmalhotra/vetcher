@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { loadVenues, loadRegions, loadGeocodes, loadAirports, loadTravel, loadRates, ROOT, PHOTOS_DIR, MANIFEST_FILE, VENUES_FILE, REGIONS_FILE, FIXES_FILE, GEOCODES_FILE, TRAVEL_FILE, RATES_FILE, LOCAL_GEOCODES_FILE, LOCAL_TRAVEL_FILE } from './lib/venues.mjs';
+import { loadSettings } from './lib/settings.mjs';
 
 const PORT = +(process.env.PORT || 4321);
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -17,11 +18,14 @@ const VOTES_FILE = path.join(DATA_DIR, 'votes.json');
 // While it is off the server stores nothing and every browser tab keeps its own throwaway session.
 const SAVING = process.env.SAVE === '1';
 const VOTERS = ['a', 'b'];
+// Read once now so a broken settings file stops the server with a clear message, then again on every request
+// that needs it, so edits apply on the next page load without a restart.
+loadSettings();
 
 // What a vote may look like in each of the three stages.
 const VALID = {
   regions: (v) => v === 'yes' || v === 'no',
-  venues: (v) => v && Number.isInteger(v.events) && v.events >= 0 && v.events <= 5, // 0 = rejected
+  venues: (v) => v && Number.isInteger(v.events) && v.events >= 0 && v.events <= loadSettings().events.max, // 0 = rejected
   clusters: (v) => v === 'yes' || v === 'no',
 };
 const STAGES = Object.keys(VALID);
@@ -105,7 +109,7 @@ const server = http.createServer(async (req, res) => {
     const p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
 
     if (p === '/api/data' && req.method === 'GET') return sendJson(res, 200, getData());
-    if (p === '/api/config' && req.method === 'GET') return sendJson(res, 200, { saving: SAVING });
+    if (p === '/api/config' && req.method === 'GET') return sendJson(res, 200, { saving: SAVING, settings: loadSettings() });
     if (p === '/api/state' && req.method === 'GET') return sendJson(res, 200, state);
     if (p.startsWith('/api/') && req.method === 'POST' && !SAVING) return sendJson(res, 403, { error: 'Saving is turned off' });
 

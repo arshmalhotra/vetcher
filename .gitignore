@@ -1,6 +1,7 @@
 # Votes (personal) and local-only files
 data/
 private/
+settings.local.json
 
 # Photos are rebuilt from photos/manifest.json (npm run photos -- --restore)
 photos/*
