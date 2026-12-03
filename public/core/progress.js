@@ -25,9 +25,8 @@ const sharedOrder = (x, y) => (settings.venues.order === 'score' ? byScore(x, y)
 export function derive(who) {
   const o = otherOf(who);
   const d = { who };
-  const regionStage = settings.regions.stage;
-  d.regionsLeft = regionStage ? regions.filter((r) => !regionVote(who, r.key)) : [];
-  d.partnerRegionsLeft = regionStage ? regions.filter((r) => !regionVote(o, r.key)).length : 0;
+  d.regionsLeft = regions.filter((r) => !regionVote(who, r.key));
+  d.partnerRegionsLeft = regions.filter((r) => !regionVote(o, r.key)).length;
   const rank = { both: 0, mine: 1, theirs: 2 };
   d.active = venues
     .filter((v) => regionStatus(v.regionKey, who) in rank)
@@ -47,7 +46,8 @@ export function derive(who) {
 
   const step = (stage, items, done, total) => ({ stage, waiting: false, items, done, total });
   const wait = (stage, text) => ({ stage, waiting: true, text, items: [] });
-  if (d.regionsLeft.length) d.now = step('regions', d.regionsLeft.map((r) => ({ kind: 'region', key: r.key })), regions.length - d.regionsLeft.length, regions.length);
+  // regions.swipeEnabled: false shows the regions as a checklist (views/region-picker.js) instead of a deck.
+  if (d.regionsLeft.length) d.now = { ...step('regions', d.regionsLeft.map((r) => ({ kind: 'region', key: r.key })), regions.length - d.regionsLeft.length, regions.length), picker: !settings.regions.swipeEnabled };
   else if (d.partnerRegionsLeft) d.now = wait('regions', `${nameOf(o)} still has ${plural(d.partnerRegionsLeft, 'region')} to go. Venues open up once you have both finished regions.`);
   else if (d.venuesLeft.length) d.now = step('venues', d.venuesLeft.map((v) => ({ kind: 'venue', key: v.key })), d.active.length - d.venuesLeft.length, d.active.length);
   else if (d.partnerVenuesLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerVenuesLeft, 'venue')} to rate.${settings.venues.reviewMismatches ? ' After that you’ll each review any venues you rated differently.' : ''}`);

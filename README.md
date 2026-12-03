@@ -25,8 +25,8 @@ Each stage opens once **both** people have finished the one before. The numbers 
 one can be changed in the settings (in brackets, see [Settings](#settings)).
 
 1. **Regions** — like or pass. The card shows the region, photos, and how far it is from the nearest airport.
-   A region is eliminated only when both of you pass (`regions.eliminateWhen`). This stage can be skipped
-   (`regions.stage`), and the whole app limited to some regions (`regions.only`).
+   A region is eliminated only when both of you pass (`regions.eliminateWhen`). If you already know roughly where
+   you want to look, you can tick regions off a list instead of swiping through them (`regions.swipeEnabled`).
 2. **Venues** — only venues in surviving regions, ordered: regions you both liked, then yours, then your partner's
    (those last two are flagged on the card), shuffled separately for each of you within each group
    (`venues.order`). Pass = 0 events. Like asks how many events you could hold there (`events.max`, 5):
@@ -50,10 +50,10 @@ hidden until you have voted yourself.
 ## Settings
 
 `settings.json` holds the defaults. To change something for your copy, create `settings.local.json` (git-ignored)
-with just the values you want to differ, for example a short list without clusters:
+with just the values you want to differ, for example regions picked from a list and no clusters:
 
 ```json
-{ "clusters": { "enabled": false }, "regions": { "stage": false, "only": ["Sedona", "Tucson"] } }
+{ "clusters": { "enabled": false }, "regions": { "swipeEnabled": false } }
 ```
 
 The server checks every value when it starts and stops with a message if one is off. After that, edits apply on
@@ -69,8 +69,7 @@ around: for example, changing `clusters.maxEventsPerVenue` re-sorts venues you'v
 | `clusters.fallbackWalkKm` | `0.65` | For pairs with no walking route on file: the straight-line distance counted as walkable. |
 | `clusters.hubNeedsRooms` | `true` | Only a venue with rooms can anchor a cluster, so everyone has somewhere to stay. `false` lets any venue in the cluster pile be a hub. |
 | `guestCount` | `140` | Your guest count. Venue details say whether the largest space fits it, is too small, or has no capacity on file; region details count each. `null` hides capacity checks. |
-| `regions.stage` | `true` | `false` skips region voting: every region counts as liked by both, and the app starts at venues. |
-| `regions.only` | `[]` | Region names to limit the app to (as in `venues.json`, any capitalisation), e.g. `["Sedona", "Tucson"]`. Empty means all of them. |
+| `regions.swipeEnabled` | `true` | `false` turns the regions stage into a checklist: each of you ticks the regions you'd consider (tap **i** for a region's details) and taps Done. Ticked counts as a like, unticked as a pass, so everything after works the same. |
 | `regions.eliminateWhen` | `"both"` | `"both"`: a region is dropped only when you both pass. `"either"`: as soon as one of you passes. |
 | `venues.order` | `"shuffled"` | `"shuffled"`: each of you gets your own random order (the same every time you open it). `"score"`: best-scored venues first, the same for both. |
 | `venues.reviewMismatches` | `true` | `false` skips the review of venues you rated differently. They still show in Lists under Mismatched. |

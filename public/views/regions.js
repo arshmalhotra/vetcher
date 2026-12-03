@@ -1,4 +1,4 @@
-// Regions: the first stage (unless turned off in settings). Like or pass; a region is eliminated when you both
+// Regions: the first stage. Like or pass (or tick them off a list, with regions.swipeEnabled: false); a region is eliminated when you both
 // pass, or when either of you does with regions.eliminateWhen "either".
 import { h } from '../core/dom.js';
 import { regions, venues, regionBy, me, settings } from '../core/store.js';

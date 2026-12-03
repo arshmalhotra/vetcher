@@ -12,13 +12,14 @@ let detailEl = null;
 const detailStack = [];
 export const detailOpen = () => !!detailEl;
 
-export function openDetail(item) {
+// opts.readOnly hides the vote buttons (e.g. details opened from the region checklist, which votes on Done).
+export function openDetail(item, opts = {}) {
   if (!getItem(item)) return;
-  if (detailEl) detailStack.push(detailEl.item);
-  showDetail(item);
+  if (detailEl) detailStack.push([detailEl.item, detailEl.opts]);
+  showDetail(item, opts);
 }
 
-function showDetail(item) {
+function showDetail(item, opts = {}) {
   detailEl?.remove();
   const kind = kinds[item.kind];
   const obj = getItem(item);
@@ -43,9 +44,10 @@ function showDetail(item) {
       h('div', { class: 'content' }, h('h1', {}, title), h('div', { class: 'region' }, sub), kind.detail(obj))
     ),
     mine != null ? h('div', { class: 'partner-note' }, `You: ${label(mine)} · ${nameOf(other())}: ${label(theirs)}`) : null,
-    h('div', { class: 'actions' }, h('button', { class: 'act no' + (mine === 'no' || mine === 0 ? ' on' : ''), onclick: () => vote(false) }, '✕'), h('button', { class: 'act yes' + (mine === 'yes' || mine > 0 ? ' on' : ''), onclick: () => vote(true) }, item.kind === 'venue' && mine > 0 && settings.clusters.enabled ? String(mine) : '♥'))
+    opts.readOnly ? null : h('div', { class: 'actions' }, h('button', { class: 'act no' + (mine === 'no' || mine === 0 ? ' on' : ''), onclick: () => vote(false) }, '✕'), h('button', { class: 'act yes' + (mine === 'yes' || mine > 0 ? ' on' : ''), onclick: () => vote(true) }, item.kind === 'venue' && mine > 0 && settings.clusters.enabled ? String(mine) : '♥'))
   );
   detailEl.item = item;
+  detailEl.opts = opts;
   document.body.append(detailEl);
 }
 
@@ -54,7 +56,7 @@ export function closeDetail(all = false) {
   if (!detailEl) return;
   const back = all ? null : detailStack.pop();
   if (all) detailStack.length = 0;
-  if (back) return showDetail(back);
+  if (back) return showDetail(...back);
   detailEl.remove();
   detailEl = null;
   render();

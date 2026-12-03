@@ -11,8 +11,7 @@
   },
   "guestCount": 140,
   "regions": {
-    "stage": true,
-    "only": [],
+    "swipeEnabled": true,
     "eliminateWhen": "both"
   },
   "venues": {

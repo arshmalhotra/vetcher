@@ -10,6 +10,7 @@ import { photoCard } from '../components/card.js';
 import { deck, clearDeck, swipeTop } from '../components/swipe-deck.js';
 import { stepper } from '../components/stepper.js';
 import { openDetail } from '../components/detail-sheet.js';
+import { regionPicker } from './region-picker.js';
 
 const makeCard = (item) => ({ ...photoCard(cardSpec(item), kinds[item.kind].yesStamp), item });
 
@@ -29,7 +30,7 @@ export function swipeView() {
   const now = D.now;
   const steps = stepper(now.stage === 'done' ? STAGES.length : STAGES.indexOf(now.stage));
   if (now.stage === 'done') {
-    return h('div', { class: 'deck-view' }, steps, emptyDeck(h('b', {}, 'That’s everything'), D.clusters.length || !settings.clusters.enabled ? `You’ve both been through every ${[settings.regions.stage && 'region', 'venue', settings.clusters.enabled && 'cluster'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
+    return h('div', { class: 'deck-view' }, steps, emptyDeck(h('b', {}, 'That’s everything'), D.clusters.length || !settings.clusters.enabled ? `You’ve both been through every ${['region', 'venue', settings.clusters.enabled && 'cluster'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
   }
   if (now.waiting) {
     const partner = state.voters[other()];
@@ -45,6 +46,7 @@ export function swipeView() {
       )
     );
   }
+  if (now.picker) return regionPicker(steps, testFill(me, 'Test: fill in the rest at random'));
   const what = now.review ? 'mismatches reviewed' : `${now.stage} done`;
   return h(
     'div',

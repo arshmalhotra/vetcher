@@ -21,9 +21,7 @@ export const voteClass = (v) => (v == null ? '' : v === 'yes' || v > 0 ? 'yes' :
 
 // 'both' | 'mine' | 'theirs' (liked by one or both), 'out' (eliminated), 'pending' (someone hasn't voted).
 // A region is eliminated when you both pass, or with regions.eliminateWhen "either", when either of you does.
-// Without a regions stage every region counts as liked by both.
 export function regionStatus(key, who = me) {
-  if (!settings.regions.stage) return 'both';
   const m = regionVote(who, key), t = regionVote(otherOf(who), key);
   if (!m || !t) return 'pending';
   if (m === 'yes' && t === 'yes') return 'both';

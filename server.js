@@ -7,7 +7,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
-import { loadVenues, loadRegions, loadGeocodes, loadAirports, loadTravel, loadRates, ROOT, PHOTOS_DIR, MANIFEST_FILE, VENUES_FILE, REGIONS_FILE, FIXES_FILE, GEOCODES_FILE, TRAVEL_FILE, RATES_FILE, LOCAL_GEOCODES_FILE, LOCAL_TRAVEL_FILE, slugify } from './lib/venues.mjs';
+import { loadVenues, loadRegions, loadGeocodes, loadAirports, loadTravel, loadRates, ROOT, PHOTOS_DIR, MANIFEST_FILE, VENUES_FILE, REGIONS_FILE, FIXES_FILE, GEOCODES_FILE, TRAVEL_FILE, RATES_FILE, LOCAL_GEOCODES_FILE, LOCAL_TRAVEL_FILE } from './lib/venues.mjs';
 import { loadSettings, SETTINGS_FILE, LOCAL_SETTINGS_FILE } from './lib/settings.mjs';
 
 const PORT = +(process.env.PORT || 4321);
@@ -38,17 +38,6 @@ function saveState() {
   renameSync(tmp, VOTES_FILE);
 }
 
-// settings regions.only: keep just the venues in those regions (matched by name, ignoring case and punctuation).
-function onlyRegions(venues) {
-  const only = loadSettings().regions.only;
-  if (!only.length) return venues;
-  const known = new Set(venues.map((v) => v.regionKey));
-  const unknown = only.filter((name) => !known.has(slugify(name)));
-  if (unknown.length) throw new Error(`settings regions.only: no region called ${unknown.map((n) => `"${n}"`).join(', ')}. The regions are: ${[...new Set(venues.map((v) => v.region))].sort().join(', ')}`);
-  const keep = new Set(only.map(slugify));
-  return venues.filter((v) => keep.has(v.regionKey));
-}
-
 // The data files are re-read whenever one of them changes on disk, so edits show up on refresh.
 const cache = { stamp: '', data: null };
 const mtime = (f) => (existsSync(f) ? statSync(f).mtimeMs : 0);
@@ -62,7 +51,7 @@ function getData() {
     const rates = loadRates();
     // Travel times are only used while they still match the venue's current location.
     const at = (key) => (geo[key]?.lat != null ? `${geo[key].lat},${geo[key].lng}` : null);
-    const venues = onlyRegions(loadVenues()).map((v) => {
+    const venues = loadVenues().map((v) => {
       const d = travel.drives[v.key];
       const drive = d?.min != null && d.at === at(v.key) ? { airport: d.airport, min: d.min, km: d.km } : null;
       // A rate in venues.json wins; otherwise fall back to one researched separately (rates.json).

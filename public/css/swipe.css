@@ -27,3 +27,14 @@
 .test-fill { font-size: 12px; font-weight: 600; color: var(--maybe); text-decoration: underline; padding: 4px; }
 .empty p { font-size: 13px; }
 .act.yes.on { font-size: 24px; }
+
+/* Regions as a checklist (regions.swipeEnabled: false). Rows reuse the list rows from list.css. */
+.picker .picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 10px; font-size: 13px; color: var(--muted); flex: none; }
+.picker .list { padding: 0 2px; }
+.row.pick { cursor: pointer; }
+.row.pick .info { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-family: Georgia, serif; font-style: italic; font-weight: 800; color: var(--muted); }
+.row.pick .check { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; }
+.row.pick.on { border-color: var(--yes); }
+.row.pick.on .check { background: var(--yes); border-color: var(--yes); }
+.row.pick.on .check::after { content: '✓'; color: #fff; font-weight: 800; font-size: 14px; }
+.picker .actions .btn:disabled { opacity: 0.4; }
