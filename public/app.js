@@ -18,49 +18,20 @@ import { derive, randomFill } from './core/progress.js';
 import { photoCard } from './components/card.js';
 import { rate, modalOpen, modalKey } from './components/rating.js';
 import { deck, clearDeck, swipeTop, currentCard } from './components/swipe-deck.js';
+import { openDetail, closeDetail, detailOpen } from './components/detail-sheet.js';
+import { kinds, getItem, cardSpec, voteOn, voteLabel } from './core/kinds.js';
+import { regionStats } from './views/regions.js';
+import './views/venues.js';
+import './views/clusters.js';
 import {
   STAGES, STAGE_TITLE, venues, regions, airports, walks, venueBy, regionBy, state, me, saving, D, nav, history,
   setData, setState, setSignedIn, setSaving, setDerived,
 } from './core/store.js';
 
 const app = document.getElementById('app');
-let detailEl = null;
-
-// ---------- item lookups shared by cards, details and lists ----------
-const clusterByKey = (key) => D.clusters.find((c) => c.key === key);
-const getItem = ({ kind, key }) => (kind === 'region' ? regionBy[key] : kind === 'venue' ? venueBy[key] : clusterByKey(key));
-const lodgingPill = (v) => (v.hasLodging ? `Hotel · ${v.rooms} rooms` : v.hasLodging === false ? 'Event venue · no rooms' : 'Venue');
-const placeLine = (v) => [v.city, v.region].filter(Boolean).join(' · ');
-function regionFlag(v) {
-  const s = regionStatus(v.regionKey);
-  return s === 'mine' ? 'Only you liked this region' : s === 'theirs' ? `Only ${nameOf(other())} liked this region` : null;
-}
-function mismatchFlag(v) {
-  const m = eventsOf(me, v.key), t = eventsOf(other(), v.key);
-  if (m == null || t == null || category(m) === category(t)) return null;
-  const said = (e) => (e === 0 ? 'no' : plural(e, 'event'));
-  return `${nameOf(other())} said ${said(t)} · you said ${said(m)}`;
-}
 
 // ---------- photo card ----------
-function cardSpec({ kind, key }) {
-  if (kind === 'region') {
-    const r = regionBy[key];
-    return { photos: r.photos, pill: `Region · ${plural(r.stats.count, 'venue')}`, title: r.name, lines: [r.hasAirport ? '✈ Has airport' : r.transit ? '🚗 No airport in town' : null, r.transit].filter(Boolean) };
-  }
-  if (kind === 'venue') {
-    const v = venueBy[key];
-    return { photos: v.photos, pill: lodgingPill(v), title: v.name, lines: ['📍 ' + placeLine(v)], flags: [mismatchFlag(v), regionFlag(v)].filter(Boolean) };
-  }
-  const c = clusterByKey(key);
-  return {
-    photos: clusterPhotos(c), labelled: true, pill: `Cluster · ${plural(c.members.length + 1, 'venue')}`, title: c.hub.name,
-    lines: ['+ ' + c.members.map((m) => m.venue.name).join(' + '), '📍 ' + placeLine(c.hub)],
-    flags: [regionFlag(c.hub)].filter(Boolean),
-  };
-}
-const makeCard = (item) => ({ ...photoCard(cardSpec(item), item.kind === 'venue' ? 'CONSIDER' : 'YES'), item });
-
+const makeCard = (item) => ({ ...photoCard(cardSpec(item), kinds[item.kind].yesStamp), item });
 
 // ---------- swipe view ----------
 function stepper() {
@@ -104,62 +75,21 @@ function swipeView() {
 
 // ---------- lists ----------
 // Your partner's answer only shows on things you have already voted on yourself.
-const seen = { region: (k) => regionVote(me, k), venue: (k) => venueVote(me, k), cluster: (k) => clusterVote(me, k) };
 function listDefs() {
-  const o = other(), their = nameOf(o);
-  const ev = (who, v) => eventsOf(who, v.key);
-  const both = (v, cat) => category(ev(me, v)) === cat && category(ev(o, v)) === cat;
-  const clustered = new Set(D.clusters.flatMap((c) => [c.hub.key, ...c.members.map((m) => m.venue.key)]));
-  return {
-    regions: {
-      items: regions.map((r) => ({ kind: 'region', key: r.key })),
-      sort: (x, y) => regionBy[y.key].stats.score - regionBy[x.key].stats.score,
-      tabs: [
-        ['both', 'Both liked', 'You both want to look here. These venues come first.', (i) => regionStatus(i.key) === 'both'],
-        ['mine', 'Only me', `You liked these, ${their} passed. Their venues are still in the deck, flagged.`, (i) => regionStatus(i.key) === 'mine'],
-        ['theirs', `Only ${their}`, `${their} liked these, you passed. Their venues are still in the deck, flagged.`, (i) => regionStatus(i.key) === 'theirs'],
-        ['out', 'Eliminated', 'You both passed. Venues here are dropped.', (i) => regionStatus(i.key) === 'out'],
-        ['pending', 'Undecided', 'One of you hasn’t voted on these yet.', (i) => regionStatus(i.key) === 'pending' && regionVote(me, i.key)],
-      ],
-    },
-    venues: {
-      items: D.active.map((v) => ({ kind: 'venue', key: v.key })),
-      sort: (x, y) => venueBy[y.key].score - venueBy[x.key].score,
-      tabs: [
-        ['single', 'All-in-one', 'You both said 4–5 events: single-venue candidates.', (i) => both(venueBy[i.key], 'single')],
-        ['cluster', 'Cluster pile', 'You both said 1–3 events: these get combined into clusters.', (i) => both(venueBy[i.key], 'cluster')],
-        ['mismatch', 'Mismatched', 'You put these in different categories.', (i) => D.mismatches.includes(venueBy[i.key])],
-        ['mine', 'My picks', 'Everything you’d hold at least one event at.', (i) => ev(me, venueBy[i.key]) > 0],
-        ['theirs', `${their}’s picks`, `Everything ${their} would hold at least one event at (that you have rated too).`, (i) => ev(me, venueBy[i.key]) != null && ev(o, venueBy[i.key]) > 0],
-        ['orphans', 'No cluster nearby', 'In the 1–3 pile, but nothing else you’re considering is within walking distance (or it has no known location).', (i) => D.clusters.length > 0 && both(venueBy[i.key], 'cluster') && !clustered.has(i.key)],
-        ['no', 'Rejected', 'You said no. Tap to change your mind.', (i) => ev(me, venueBy[i.key]) === 0],
-      ],
-    },
-    clusters: {
-      items: D.clusters.map((c) => ({ kind: 'cluster', key: c.key })),
-      sort: () => 0,
-      tabs: [
-        ['both', 'Matches', 'You both said yes to these clusters.', (i) => clusterVote(me, i.key) === 'yes' && clusterVote(o, i.key) === 'yes'],
-        ['mine', 'My yeses', 'Every cluster you said yes to.', (i) => clusterVote(me, i.key) === 'yes'],
-        ['theirs', `${their}’s yeses`, `Clusters ${their} said yes to (that you have voted on too).`, (i) => clusterVote(me, i.key) && clusterVote(o, i.key) === 'yes'],
-        ['all', 'All', D.clusters.length ? 'Every cluster built from your venue picks.' : 'Clusters are built once you have both finished venues and reviewed any mismatches.', () => true],
-      ],
-    },
-  };
+  return Object.fromEntries(Object.values(kinds).map((k) => [k.stage, k.lists()]));
 }
 function voteTags(item) {
   const tag = (who) => {
-    const hidden = who !== me && !seen[item.kind](item.key);
-    const v = item.kind === 'region' ? regionVote(who, item.key) : item.kind === 'venue' ? eventsOf(who, item.key) : clusterVote(who, item.key);
-    const text = hidden ? 'hidden until you vote' : item.kind === 'venue' ? eventsLabel(v) : yesNoLabel(v);
+    const hidden = who !== me && voteOn(item, me) == null;
+    const v = voteOn(item, who);
+    const text = hidden ? 'hidden until you vote' : voteLabel(item, v);
     return h('span', { class: 'vote-tag ' + (hidden ? '' : voteClass(v)) }, `${nameOf(who)}: ${text}`);
   };
   return h('div', { class: 'votes' }, tag(me), tag(other()));
 }
 function listRow(item) {
   const spec = cardSpec(item);
-  const obj = getItem(item);
-  const sub = item.kind === 'region' ? `${plural(obj.stats.count, 'venue')} · avg ${fmt(obj.stats.score)}` : item.kind === 'venue' ? `${placeLine(obj)} · ${fmt(obj.score)}` : spec.lines[0];
+  const sub = kinds[item.kind].listLine(getItem(item), spec);
   return h('button', { class: 'row', onclick: () => openDetail(item) }, spec.photos[0] ? h('img', { src: spec.photos[0].url, alt: '', loading: 'lazy' }) : h('div', { class: 'thumb' }), h('div', { class: 'body' }, h('h3', {}, spec.title), h('div', { class: 'region' }, sub), voteTags(item)));
 }
 function listsView() {
@@ -176,162 +106,6 @@ function listsView() {
     h('div', { class: 'chips' }, def.tabs.map((t) => h('button', { class: 'chip' + (t[0] === tabId ? ' on' : ''), onclick: () => { nav.listTab[nav.listStage] = t[0]; render(); } }, t[1], h('span', {}, String(rowsFor(t).length))))),
     h('div', { class: 'list' }, h('div', { class: 'hint' }, tab[2]), rows.length ? rows.map(listRow) : h('div', { class: 'hint' }, 'Nothing here yet.'))
   );
-}
-
-// ---------- details ----------
-const section = (title, ...kids) => (kids.flat(3).some(Boolean) ? h('section', {}, h('h2', {}, title), kids) : null);
-const fact = (text, cls = '') => h('span', { class: 'fact ' + cls }, text);
-const kv = (pairs) => h('div', { class: 'kv' }, pairs.filter(([, v]) => has(v)).map(([k, v]) => h('div', {}, h('b', {}, k), String(v))));
-const scoreBars = (pairs) => h('div', { class: 'scores' }, pairs.filter(([, v]) => v != null).map(([label, v]) => h('div', { class: 'score' }, label, h('div', { class: 'track' }, h('i', { style: `width:${(v / 5) * 100}%` })), h('b', {}, fmt(v)))));
-const linkChip = (text, href) => h('a', { class: 'fact', href, target: '_blank', rel: 'noopener' }, text + ' ↗');
-
-// A Leaflet map with one dot per venue. `points` = [{ lat, lng, label, hub }]
-function dotMap(points) {
-  points = points.filter((p) => p.lat != null);
-  if (!points.length || !window.L) return null;
-  const el = h('div', { class: 'map' });
-  setTimeout(() => {
-    const map = L.map(el, { scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-    for (const p of points) {
-      L.circleMarker([p.lat, p.lng], { radius: p.hub ? 10 : 7, color: '#fff', weight: 2, fillColor: p.hub ? '#c2553f' : '#2f6f9e', fillOpacity: 1 }).addTo(map).bindTooltip(p.label, { permanent: points.length <= 6, direction: 'top', offset: [0, -8] });
-    }
-    map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng])).pad(0.25), { maxZoom: 16 });
-  }, 60);
-  return el;
-}
-// Google Maps driving directions from the airport, embedded.
-function directionsMap(v, airport) {
-  const dest = encodeURIComponent(v.lat != null ? `${v.name}, ${v.city || regionBy[v.regionKey].place}` : v.geocodeQuery || v.name);
-  const from = airport ? encodeURIComponent(`${airport.code} airport`) : null;
-  return [
-    h('iframe', { class: 'map', loading: 'lazy', referrerpolicy: 'no-referrer', title: 'Map', src: from ? `https://www.google.com/maps?saddr=${from}&daddr=${dest}&output=embed` : `https://www.google.com/maps?q=${dest}&output=embed` }),
-    h('div', { class: 'map-row' }, linkChip('Open in Google Maps', from ? `https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${dest}&travelmode=driving` : `https://www.google.com/maps/search/?api=1&query=${dest}`)),
-  ];
-}
-// Researched rate notes look like "KAYAK - most expensive month July $674/night - https://...": show the URL as a link.
-function rateNote(note) {
-  if (!note) return null;
-  const url = (note.match(/https?:\/\/\S+/) || [])[0];
-  const text = note.replace(/\s*-?\s*https?:\/\/\S+/, '').trim();
-  return h('p', { class: 'note' }, 'Researched separately: ', text, url ? [' · ', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'source')] : null);
-}
-function gettingThere(v) {
-  const region = regionBy[v.regionKey];
-  const a = nearestAirport(v);
-  const hardness = v.access >= 4.5 ? 'Very easy' : v.access >= 3.5 ? 'Easy' : v.access >= 2.5 ? 'Takes some effort' : 'Hard';
-  return section(
-    'Getting there',
-    h('div', { class: 'facts' }, fact(`${hardness} · access ${fmt(v.access)}/5`, v.access >= 3.5 ? 'good' : v.access < 2.5 ? 'bad' : 'warn'), a?.minutes ? fact(a.real ? `${a.minutes} min drive from ${a.code} (${a.miles} mi)` : `≈ ${a.minutes} min drive from ${a.code} (estimate)`) : null),
-    region.transit ? h('p', { class: 'note' }, `${region.name}: ${region.transit}`) : null,
-    directionsMap(v, a)
-  );
-}
-
-function regionDetail(r) {
-  const s = r.stats;
-  const list = venues.filter((v) => v.regionKey === r.key).sort((x, y) => y.score - x.score);
-  return [
-    h('div', { class: 'facts' }, fact(plural(s.count, 'venue')), fact(`★ ${fmt(s.score)} average`), r.hasAirport ? fact('✈ Has airport', 'good') : r.transit ? fact('No airport in town', 'warn') : null, s.rate ? fact(`🛏 ${s.rate}`) : null),
-    section('About this region', r.blurb ? h('p', { class: 'bio' }, r.blurb) : null),
-    section('Getting there', r.transit ? h('p', { class: 'bio' }, r.transit) : h('p', { class: 'note' }, 'No travel notes for this region yet (add it to regions.json).'), s.drive ? h('p', { class: 'note' }, `Routed drive from the nearest major airport to your ${s.drive.n} located venues here: typically ${s.drive.median} min (shortest ${s.drive.min}, longest ${s.drive.max}).`) : null),
-    section(
-      'What’s on your list here',
-      kv([
-        ['Venues', `${s.count} total · ${s.lodging} with rooms on site · ${s.count - s.lodging} event-only or unknown`],
-        ['Indian weddings', `${s.documented} documented at the venue · ${s.directories} more listed on Indian-wedding directories`],
-        ['Can fit everyone', s.fits ? `${s.fits} confirmed to fit all guests` : null],
-        ['Nightly rates', s.rate ? `${s.rate} (from the ${s.rated} venues with a researched rate)` : 'Not researched yet'],
-        ['Where', s.cities],
-      ])
-    ),
-    section('Average scores', scoreBars([['Overall', s.score], ['Indoor backup', s.indoor], ['Visuals', s.visuals], ['Activities', s.activities], ['Access', s.access]])),
-    section('Top venues', h('div', { class: 'table' }, list.slice(0, 6).map((v) => h('button', { class: 'trow', onclick: () => openDetail({ kind: 'venue', key: v.key }) }, h('span', {}, v.name), h('b', {}, fmt(v.score)))))),
-    section('Map', dotMap(list.map((v) => ({ lat: v.lat, lng: v.lng, label: v.name })))),
-  ];
-}
-function venueDetail(v) {
-  const links = (v.photoLinks || []).filter((u) => typeof u === 'string' && /^https?:/i.test(u));
-  const documented = /^documented/i.test(v.indianWeddings || '');
-  return [
-    h('div', { class: 'facts' }, fact(lodgingPill(v)), fact(`★ ${fmt(v.score)}`), has(v.estNightlyRate) ? fact(`🛏 ${v.estNightlyRate} / night`) : null, documented ? fact('Indian weddings hosted', 'good') : null, v.fitsAllGuests ? fact('Fits all guests', 'good') : null),
-    [mismatchFlag(v), regionFlag(v)].filter(Boolean).map((f) => h('div', { class: 'flag block' }, '⚑ ' + f)),
-    section('About', h('p', { class: 'bio' }, v.summary), has(v.type) ? h('p', { class: 'note' }, v.type) : null),
-    section('Estimated nightly rate', h('p', { class: 'bio' }, has(v.estNightlyRate) ? v.estNightlyRate : v.rateNote ? 'No standard nightly rate.' : v.hasLodging ? 'Not researched yet.' : 'No rooms on site; guests would stay nearby.'), rateNote(v.rateNote)),
-    gettingThere(v),
-    section('The fine print', kv([['Rooms', v.rooms], ['Largest space', v.maxCapacity ? `${v.maxCapacity} guests` : null], ['Capacity notes', v.capacityNote], ['Indian weddings', v.indianWeddings], ['Found via', v.source]])),
-    section('Scores', scoreBars([['Overall', v.score], ['Indoor backup', v.indoor], ['Visuals', v.visuals], ['Activities', v.activities], ['Access', v.access]])),
-    section('More photos and sources', links.length ? h('div', { class: 'links' }, links.map((u) => linkChip(new URL(u).hostname.replace(/^www\./i, '').toLowerCase(), u))) : null),
-  ];
-}
-function clusterDetail(c) {
-  const hub = c.hub, o = other();
-  const all = [{ venue: hub }, ...c.members];
-  const far = Math.max(...c.members.map((m) => m.walk.min));
-  const allReal = c.members.every((m) => m.walk.real);
-  const total = (who) => all.reduce((n, m) => n + (eventsOf(who, m.venue.key) || 0), 0);
-  return [
-    h('div', { class: 'facts' }, fact(plural(all.length, 'venue')), fact(`Stay at ${hub.name}`), has(hub.estNightlyRate) ? fact(`🛏 ${hub.estNightlyRate} / night`) : null, fact(`All within ${allReal ? '' : '~'}${far} min walk`, 'good')),
-    regionFlag(hub) ? h('div', { class: 'flag block' }, '⚑ ' + regionFlag(hub)) : null,
-    section('About', h('p', { class: 'bio' }, `Everyone stays at ${hub.name} (${hub.rooms} rooms) and walks to ${c.members.length === 1 ? c.members[0].venue.name : `${c.members.length} other venues`}, the farthest about ${far} minutes away. Between them you rated enough space for ${total(me)} events (you) and ${total(o)} (${nameOf(o)}).`), h('p', { class: 'bio' }, hub.summary)),
-    section(
-      'Venues and how many events you each picked',
-      h(
-        'div',
-        { class: 'table' },
-        h('div', { class: 'trow head' }, h('span', {}, 'Venue'), h('b', {}, 'You'), h('b', {}, nameOf(o))),
-        all.map((m) => h('button', { class: 'trow', onclick: () => openDetail({ kind: 'venue', key: m.venue.key }) }, h('span', {}, m.venue.name, h('small', {}, !m.walk ? `Hub · ${m.venue.rooms} rooms` : `${walkText(m.walk)}${m.venue.hasLodging ? ` · ${m.venue.rooms} rooms` : ''}`)), h('b', {}, String(eventsOf(me, m.venue.key))), h('b', {}, String(eventsOf(o, m.venue.key)))))
-      )
-    ),
-    section('Hub hotel nightly rate', h('p', { class: 'bio' }, has(hub.estNightlyRate) ? `${hub.estNightlyRate} at ${hub.name}` : `Not researched yet for ${hub.name}.`)),
-    section('Where everything is', dotMap(all.map((m) => ({ lat: m.venue.lat, lng: m.venue.lng, label: m.venue.name, hub: m.venue === hub }))), h('p', { class: 'note' }, allReal ? 'Red is the hub hotel. Walking times follow real walking routes (OpenStreetMap).' : 'Red is the hub hotel. Times marked ~ are estimated from straight-line distance.')),
-    gettingThere(hub),
-  ];
-}
-
-const detailStack = [];
-function openDetail(item) {
-  if (!getItem(item)) return;
-  if (detailEl) detailStack.push(detailEl.item);
-  showDetail(item);
-}
-function showDetail(item) {
-  detailEl?.remove();
-  const obj = getItem(item);
-  const spec = cardSpec(item);
-  const card = makeCard(item);
-  card.el.addEventListener('click', (e) => {
-    const r = card.el.getBoundingClientRect();
-    card.step(e.clientX < r.left + r.width / 2 ? -1 : 1);
-  });
-  const mine = item.kind === 'region' ? regionVote(me, item.key) : item.kind === 'venue' ? eventsOf(me, item.key) : clusterVote(me, item.key);
-  const theirs = item.kind === 'region' ? regionVote(other(), item.key) : item.kind === 'venue' ? eventsOf(other(), item.key) : clusterVote(other(), item.key);
-  const label = (v) => (item.kind === 'venue' ? eventsLabel(v) : yesNoLabel(v));
-  const vote = (yes) => rate(item, yes, (voted) => voted && closeDetail(true));
-  const body = item.kind === 'region' ? regionDetail(obj) : item.kind === 'venue' ? venueDetail(obj) : clusterDetail(obj);
-  detailEl = h(
-    'div',
-    { class: 'detail' },
-    h(
-      'div',
-      { class: 'scroll' },
-      h('div', { class: 'hero' }, card.el, h('button', { class: 'close', 'aria-label': 'Back', onclick: () => closeDetail() }, detailStack.length ? '←' : '↓')),
-      h('div', { class: 'content' }, h('h1', {}, item.kind === 'cluster' ? `${spec.title} ${spec.lines[0]}` : spec.title), h('div', { class: 'region' }, item.kind === 'region' ? 'Region' : '📍 ' + placeLine(item.kind === 'venue' ? obj : obj.hub)), body)
-    ),
-    mine != null ? h('div', { class: 'partner-note' }, `You: ${label(mine)} · ${nameOf(other())}: ${label(theirs)}`) : null,
-    h('div', { class: 'actions' }, h('button', { class: 'act no' + (mine === 'no' || mine === 0 ? ' on' : ''), onclick: () => vote(false) }, '✕'), h('button', { class: 'act yes' + (mine === 'yes' || mine > 0 ? ' on' : ''), onclick: () => vote(true) }, item.kind === 'venue' && mine > 0 ? String(mine) : '♥'))
-  );
-  detailEl.item = item;
-  document.body.append(detailEl);
-}
-function closeDetail(all = false) {
-  if (!detailEl) return;
-  const back = all ? null : detailStack.pop();
-  if (all) detailStack.length = 0;
-  if (back) return showDetail(back);
-  detailEl.remove();
-  detailEl = null;
-  render();
 }
 
 // ---------- sign in ----------
@@ -410,7 +184,7 @@ function renderApp() {
 document.addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea')) return;
   if (modalOpen()) return modalKey(e.key);
-  if (detailEl) {
+  if (detailOpen()) {
     if (e.key === 'Escape') closeDetail();
     return;
   }
@@ -422,26 +196,10 @@ document.addEventListener('keydown', (e) => {
 
 // Pick up the other person's progress while you're waiting on them or reading the lists.
 setInterval(async () => {
-  if (!saving || !me || detailEl || modalOpen() || document.hidden || !(nav.view === 'lists' || D?.now.waiting)) return;
+  if (!saving || !me || detailOpen() || modalOpen() || document.hidden || !(nav.view === 'lists' || D?.now.waiting)) return;
   const fresh = await api('/api/state').catch(() => null);
   if (fresh && JSON.stringify(fresh) !== JSON.stringify(state)) (setState(fresh), render());
 }, 15000);
-
-function regionStats(r, venues) {
-  const list = venues.filter((v) => v.regionKey === r.key);
-  const mean = (f) => avg(list.map((v) => v[f]).filter((x) => typeof x === 'number'));
-  const rates = list.flatMap((v) => (String(v.estNightlyRate || '').match(/\d[\d,]*/g) || []).map((n) => +n.replace(/,/g, '')));
-  const cities = Object.entries(list.reduce((m, v) => (v.city ? ((m[v.city] = (m[v.city] || 0) + 1), m) : m), {})).sort((x, y) => y[1] - x[1]);
-  const drives = list.map((v) => v.drive?.min).filter((x) => x != null).sort((x, y) => x - y);
-  return {
-    drive: drives.length ? { median: drives[Math.floor(drives.length / 2)], min: drives[0], max: drives.at(-1), n: drives.length } : null,
-    count: list.length, lodging: list.filter((v) => v.hasLodging).length, fits: list.filter((v) => v.fitsAllGuests).length,
-    documented: list.filter((v) => /^documented/i.test(v.indianWeddings || '')).length, directories: list.filter((v) => /^listed/i.test(v.indianWeddings || '')).length,
-    score: mean('score'), indoor: mean('indoor'), visuals: mean('visuals'), activities: mean('activities'), access: mean('access'),
-    rate: rates.length ? `$${Math.min(...rates)}–${Math.max(...rates)} a night` : null, rated: list.filter((v) => has(v.estNightlyRate)).length,
-    cities: cities.length ? cities.slice(0, 6).map(([c, n]) => `${c} (${n})`).join(', ') + (cities.length > 6 ? ` and ${cities.length - 6} more` : '') : null,
-  };
-}
 
 (async function init() {
   try {

@@ -1,0 +1,91 @@
+// Venues: the second stage. Pass = 0 events; "consider" asks how many events (1-3 = cluster pile,
+// 4-5 = single-venue candidate). A match means you both landed in the same category.
+import { h } from '../core/dom.js';
+import { venueBy, regionBy, me, D } from '../core/store.js';
+import { has, fmt, plural } from '../core/format.js';
+import { other, nameOf, eventsOf, eventsLabel, category, regionStatus } from '../core/votes.js';
+import { nearestAirport } from '../core/geo.js';
+import { defineKind } from '../core/kinds.js';
+import { section, fact, flag, kv, scoreBars, linkChip } from '../components/detail-parts.js';
+import { directionsMap } from '../components/map.js';
+
+// ---------- shared with the other views ----------
+export const lodgingPill = (v) => (v.hasLodging ? `Hotel · ${v.rooms} rooms` : v.hasLodging === false ? 'Event venue · no rooms' : 'Venue');
+export const placeLine = (v) => [v.city, v.region].filter(Boolean).join(' · ');
+export function regionFlag(v) {
+  const s = regionStatus(v.regionKey);
+  return s === 'mine' ? 'Only you liked this region' : s === 'theirs' ? `Only ${nameOf(other())} liked this region` : null;
+}
+export function mismatchFlag(v) {
+  const m = eventsOf(me, v.key), t = eventsOf(other(), v.key);
+  if (m == null || t == null || category(m) === category(t)) return null;
+  const said = (e) => (e === 0 ? 'no' : plural(e, 'event'));
+  return `${nameOf(other())} said ${said(t)} · you said ${said(m)}`;
+}
+export function gettingThere(v) {
+  const region = regionBy[v.regionKey];
+  const a = nearestAirport(v);
+  const hardness = v.access >= 4.5 ? 'Very easy' : v.access >= 3.5 ? 'Easy' : v.access >= 2.5 ? 'Takes some effort' : 'Hard';
+  return section(
+    'Getting there',
+    h('div', { class: 'facts' }, fact(`${hardness} · access ${fmt(v.access)}/5`, v.access >= 3.5 ? 'good' : v.access < 2.5 ? 'bad' : 'warn'), a?.minutes ? fact(a.real ? `${a.minutes} min drive from ${a.code} (${a.miles} mi)` : `≈ ${a.minutes} min drive from ${a.code} (estimate)`) : null),
+    region.transit ? h('p', { class: 'note' }, `${region.name}: ${region.transit}`) : null,
+    directionsMap(v, a)
+  );
+}
+
+// Researched rate notes look like "KAYAK - most expensive month July $674/night - https://...": show the URL as a link.
+function rateNote(note) {
+  if (!note) return null;
+  const url = (note.match(/https?:\/\/\S+/) || [])[0];
+  const text = note.replace(/\s*-?\s*https?:\/\/\S+/, '').trim();
+  return h('p', { class: 'note' }, 'Researched separately: ', text, url ? [' · ', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'source')] : null);
+}
+
+function venueDetail(v) {
+  const links = (v.photoLinks || []).filter((u) => typeof u === 'string' && /^https?:/i.test(u));
+  const documented = /^documented/i.test(v.indianWeddings || '');
+  return [
+    h('div', { class: 'facts' }, fact(lodgingPill(v)), fact(`★ ${fmt(v.score)}`), has(v.estNightlyRate) ? fact(`🛏 ${v.estNightlyRate} / night`) : null, documented ? fact('Indian weddings hosted', 'good') : null, v.fitsAllGuests ? fact('Fits all guests', 'good') : null),
+    [mismatchFlag(v), regionFlag(v)].filter(Boolean).map(flag),
+    section('About', h('p', { class: 'bio' }, v.summary), has(v.type) ? h('p', { class: 'note' }, v.type) : null),
+    section('Estimated nightly rate', h('p', { class: 'bio' }, has(v.estNightlyRate) ? v.estNightlyRate : v.rateNote ? 'No standard nightly rate.' : v.hasLodging ? 'Not researched yet.' : 'No rooms on site; guests would stay nearby.'), rateNote(v.rateNote)),
+    gettingThere(v),
+    section('The fine print', kv([['Rooms', v.rooms], ['Largest space', v.maxCapacity ? `${v.maxCapacity} guests` : null], ['Capacity notes', v.capacityNote], ['Indian weddings', v.indianWeddings], ['Found via', v.source]])),
+    section('Scores', scoreBars([['Overall', v.score], ['Indoor backup', v.indoor], ['Visuals', v.visuals], ['Activities', v.activities], ['Access', v.access]])),
+    section('More photos and sources', links.length ? h('div', { class: 'links' }, links.map((u) => linkChip(new URL(u).hostname.replace(/^www\./i, '').toLowerCase(), u))) : null),
+  ];
+}
+
+function venueLists() {
+  const o = other(), their = nameOf(o);
+  const ev = (who, v) => eventsOf(who, v.key);
+  const both = (v, cat) => category(ev(me, v)) === cat && category(ev(o, v)) === cat;
+  const clustered = new Set(D.clusters.flatMap((c) => [c.hub.key, ...c.members.map((m) => m.venue.key)]));
+  return {
+    items: D.active.map((v) => ({ kind: 'venue', key: v.key })),
+    sort: (x, y) => venueBy[y.key].score - venueBy[x.key].score,
+    tabs: [
+      ['single', 'All-in-one', 'You both said 4–5 events: single-venue candidates.', (i) => both(venueBy[i.key], 'single')],
+      ['cluster', 'Cluster pile', 'You both said 1–3 events: these get combined into clusters.', (i) => both(venueBy[i.key], 'cluster')],
+      ['mismatch', 'Mismatched', 'You put these in different categories.', (i) => D.mismatches.includes(venueBy[i.key])],
+      ['mine', 'My picks', 'Everything you’d hold at least one event at.', (i) => ev(me, venueBy[i.key]) > 0],
+      ['theirs', `${their}’s picks`, `Everything ${their} would hold at least one event at (that you have rated too).`, (i) => ev(me, venueBy[i.key]) != null && ev(o, venueBy[i.key]) > 0],
+      ['orphans', 'No cluster nearby', 'In the 1–3 pile, but nothing else you’re considering is within walking distance (or it has no known location).', (i) => D.clusters.length > 0 && both(venueBy[i.key], 'cluster') && !clustered.has(i.key)],
+      ['no', 'Rejected', 'You said no. Tap to change your mind.', (i) => ev(me, venueBy[i.key]) === 0],
+    ],
+  };
+}
+
+defineKind('venue', {
+  stage: 'venues',
+  get: (key) => venueBy[key],
+  vote: eventsOf,
+  label: eventsLabel,
+  card: (v) => ({ photos: v.photos, pill: lodgingPill(v), title: v.name, lines: ['📍 ' + placeLine(v)], flags: [mismatchFlag(v), regionFlag(v)].filter(Boolean) }),
+  yesStamp: 'CONSIDER',
+  heading: (v, spec) => ({ title: spec.title, sub: '📍 ' + placeLine(v) }),
+  detail: venueDetail,
+  listLine: (v) => `${placeLine(v)} · ${fmt(v.score)}`,
+  lists: venueLists,
+});
