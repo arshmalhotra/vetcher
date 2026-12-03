@@ -37,11 +37,14 @@ function clusterDetail(c) {
   ];
 }
 
+const hubOf = (item) => D.clusters.find((c) => c.key === item.key).hub;
+
 function clusterLists() {
   const o = other(), their = nameOf(o);
   return {
     items: D.clusters.map((c) => ({ kind: 'cluster', key: c.key })),
-    sort: () => 0,
+    sort: (x, y) => hubOf(x).region.localeCompare(hubOf(y).region) || hubOf(x).name.localeCompare(hubOf(y).name),
+    group: (i) => hubOf(i).region,
     tabs: [
       ['both', 'Matches', 'You both said yes to these clusters.', (i) => clusterVote(me, i.key) === 'yes' && clusterVote(o, i.key) === 'yes'],
       ['mine', 'My yeses', 'Every cluster you said yes to.', (i) => clusterVote(me, i.key) === 'yes'],

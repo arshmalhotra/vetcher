@@ -13,6 +13,6 @@ export function listsView() {
     'div',
     { class: 'lists' },
     stagePicker(nav.listStage, (s) => { nav.listStage = s; render(); }),
-    listView(kind.lists(), nav.listTab[nav.listStage], (id) => { nav.listTab[nav.listStage] = id; render(); })
+    listView(kind.lists(), nav.listTab[nav.listStage], (id) => { nav.listTab[nav.listStage] = id; render(); }, nav.listStage)
   );
 }

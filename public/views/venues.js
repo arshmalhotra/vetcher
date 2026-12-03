@@ -78,7 +78,9 @@ function venueLists() {
   const span = (a, b) => (a === b ? `${a}` : `${a}–${b}`);
   return {
     items: D.active.map((v) => ({ kind: 'venue', key: v.key })),
-    sort: (x, y) => venueBy[y.key].score - venueBy[x.key].score,
+    // By region (so you can piece together your own clusters), best score first within each.
+    sort: (x, y) => venueBy[x.key].region.localeCompare(venueBy[y.key].region) || venueBy[y.key].score - venueBy[x.key].score,
+    group: (i) => venueBy[i.key].region,
     tabs: [
       ['single', enabled ? 'All-in-one' : 'Both yes', enabled ? `You both said ${span(split + 1, max)} events: single-venue candidates.` : 'You both said yes.', (i) => both(venueBy[i.key], 'single')],
       enabled && ['cluster', 'Cluster pile', `You both said ${span(1, Math.min(split, max))} events: these get combined into clusters.`, (i) => both(venueBy[i.key], 'cluster')],

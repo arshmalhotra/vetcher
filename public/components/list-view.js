@@ -23,14 +23,26 @@ export function listRow(item) {
   return h('button', { class: 'row', onclick: () => openDetail(item) }, spec.photos[0] ? h('img', { src: spec.photos[0].url, alt: '', loading: 'lazy' }) : h('div', { class: 'thumb' }), h('div', { class: 'body' }, h('h3', {}, spec.title), h('div', { class: 'region' }, sub), voteTags(item)));
 }
 
-// def: { items, sort, tabs: [[id, label, hint, filter], ...] }. Shows the tab `tabId` (or the first one).
-export function listView(def, tabId, onTab) {
+// Where each list was scrolled to, so coming back from a details sheet (which redraws the screen) or another
+// tab lands you where you left off.
+const scrolled = {};
+
+// def: { items, sort, group?, tabs: [[id, label, hint, filter], ...] }. Shows the tab `tabId` (or the first one).
+// group(item), if given, returns a heading (e.g. the region); sort should keep each group's items together.
+export function listView(def, tabId, onTab, scrollKey) {
   if (!def.tabs.some((t) => t[0] === tabId)) tabId = def.tabs[0][0];
   const rowsFor = (t) => def.items.filter(t[3]);
   const tab = def.tabs.find((t) => t[0] === tabId);
   const rows = rowsFor(tab).sort(def.sort);
-  return [
-    h('div', { class: 'chips' }, def.tabs.map((t) => h('button', { class: 'chip' + (t[0] === tabId ? ' on' : ''), onclick: () => onTab(t[0]) }, t[1], h('span', {}, String(rowsFor(t).length))))),
-    h('div', { class: 'list' }, h('div', { class: 'hint' }, tab[2]), rows.length ? rows.map(listRow) : h('div', { class: 'hint' }, 'Nothing here yet.')),
-  ];
+  const body = [];
+  let heading = null;
+  for (const item of rows) {
+    const g = def.group?.(item);
+    if (g && g !== heading) body.push(h('div', { class: 'group' }, (heading = g)));
+    body.push(listRow(item));
+  }
+  const key = `${scrollKey}:${tabId}`;
+  const list = h('div', { class: 'list', onscroll: () => (scrolled[key] = list.scrollTop) }, h('div', { class: 'hint' }, tab[2]), rows.length ? body : h('div', { class: 'hint' }, 'Nothing here yet.'));
+  requestAnimationFrame(() => (list.scrollTop = scrolled[key] || 0));
+  return [h('div', { class: 'chips' }, def.tabs.map((t) => h('button', { class: 'chip' + (t[0] === tabId ? ' on' : ''), onclick: () => onTab(t[0]) }, t[1], h('span', {}, String(rowsFor(t).length))))), list];
 }
