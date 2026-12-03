@@ -1,6 +1,7 @@
 # Venue Tinder
 
-Two people narrow 500+ wedding venues down to a shortlist, voting separately in three stages.
+A Tinder-like way to find the right wedding venue for you and your partner. You each vote on your own, in up to
+three stages, and see where you agree.
 
 ## Run it
 
@@ -20,26 +21,61 @@ when the tab is closed. Sign out and back in as the other person to play both si
 
 ## The three stages
 
-Each stage opens once **both** people have finished the one before.
+Each stage opens once **both** people have finished the one before. The numbers below are the defaults; each
+one can be changed in the settings (in brackets, see [Settings](#settings)).
 
 1. **Regions** — like or pass. The card shows the region, photos, and how far it is from the nearest airport.
-   A region is eliminated only when both of you pass.
+   A region is eliminated only when both of you pass (`regions.eliminateWhen`). This stage can be skipped
+   (`regions.stage`), and the whole app limited to some regions (`regions.only`).
 2. **Venues** — only venues in surviving regions, ordered: regions you both liked, then yours, then your partner's
-   (those last two are flagged on the card). Pass = 0 events. Like asks how many events you could hold there:
-   **1–3** puts it in the cluster pile, **4–5** makes it a single-venue candidate.
+   (those last two are flagged on the card), shuffled separately for each of you within each group
+   (`venues.order`). Pass = 0 events. Like asks how many events you could hold there (`events.max`, 5):
+   **1–3** puts it in the cluster pile, **4–5** makes it a single-venue candidate (`clusters.maxEventsPerVenue`).
    A match means you both chose the same category. Venues where you chose different categories come back once,
-   flagged with your partner's answer, before clusters are built.
-3. **Clusters** — generated from your picks. Every venue with rooms that at least one of you put in the 1–3 pile
-   becomes a hub, joined by every other venue you'd both hold at least one event at within a 10 minute walk.
-   Walking times are real walking routes from `travel.json`; where a pair has no route on file it falls back to
-   650 m straight-line (`WALK_MIN` and `WALK_KM` in `public/core/geo.js`). A + B and B + A both appear, once per hub.
-   Yes or no.
+   flagged with your partner's answer, before clusters are built (`venues.reviewMismatches`); you both see them
+   in the same order, since that part is best done together.
+3. **Clusters** — generated from your picks (`clusters.enabled`). Every venue with rooms (`clusters.hubNeedsRooms`)
+   that at least one of you put in the cluster pile becomes a hub, joined by every other venue you'd both hold at
+   least one event at within a 10 minute walk (`clusters.walkMinutes`). Walking times are real walking routes
+   from `travel.json`; where a pair has no route on file it falls back to 650 m straight-line
+   (`clusters.fallbackWalkKm`). A + B and B + A both appear, once per hub. Yes or no, in the same order for both.
 
 Swipe right / left or use the buttons; tap the sides of a photo to flip through; tap the name or **i** for details.
-Keyboard: `←` `→`, space for the next photo, Enter for details, `1`–`5` in the events prompt, `z` to undo.
+Keyboard: `←` `→`, space for the next photo, Enter for details, number keys in the events prompt, `z` to undo.
 
-**Lists** shows the results for each stage (both liked, only one of you, mismatches, cluster matches, and so on).
-Tap anything to re-read it and change your vote. Your partner's answer is hidden until you have voted yourself.
+**Lists** shows the results for each stage (both liked, only one of you, mismatches, cluster matches, and so on),
+venues and clusters grouped by region. Tap anything to re-read it and change your vote. Your partner's answer is
+hidden until you have voted yourself.
+
+## Settings
+
+`settings.json` holds the defaults. To change something for your copy, create `settings.local.json` (git-ignored)
+with just the values you want to differ, for example a short list without clusters:
+
+```json
+{ "clusters": { "enabled": false }, "regions": { "stage": false, "only": ["Sedona", "Tucson"] } }
+```
+
+The server checks every value when it starts and stops with a message if one is off. After that, edits apply on
+the next page load (no restart needed). Changing settings partway through voting is allowed but can move things
+around: for example, changing `clusters.maxEventsPerVenue` re-sorts venues you've already rated into the other pile.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `events.max` | `5` | The most events you can pick for one venue (1–9). |
+| `clusters.enabled` | `true` | `false` drops the cluster pile and the clusters stage: a venue is then a plain yes (it hosts everything) or no, and venues are the last stage. |
+| `clusters.maxEventsPerVenue` | `3` | Ratings up to this go in the cluster pile, anything above makes the venue an all-in-one candidate. Set it to `events.max` or more and every venue goes in the cluster pile. |
+| `clusters.walkMinutes` | `10` | The longest walk between two venues in the same cluster, by real walking route. Raise it and run `npm run travel`, which routes pairs far enough apart to cover it. |
+| `clusters.fallbackWalkKm` | `0.65` | For pairs with no walking route on file: the straight-line distance counted as walkable. |
+| `clusters.hubNeedsRooms` | `true` | Only a venue with rooms can anchor a cluster, so everyone has somewhere to stay. `false` lets any venue in the cluster pile be a hub. |
+| `guests` | `140` | Your guest count. Venue details say whether the largest space fits it, is too small, or has no capacity on file; region details count each. `null` hides capacity checks. |
+| `regions.stage` | `true` | `false` skips region voting: every region counts as liked by both, and the app starts at venues. |
+| `regions.only` | `[]` | Region names to limit the app to (as in `venues.json`, any capitalisation), e.g. `["Sedona", "Tucson"]`. Empty means all of them. |
+| `regions.eliminateWhen` | `"both"` | `"both"`: a region is dropped only when you both pass. `"either"`: as soon as one of you passes. |
+| `venues.order` | `"shuffled"` | `"shuffled"`: each of you gets your own random order (the same every time you open it). `"score"`: best-scored venues first, the same for both. |
+| `venues.reviewMismatches` | `true` | `false` skips the review of venues you rated differently. They still show in Lists under Mismatched. |
+
+`PORT` and `SAVE` stay environment variables, since they depend on where the app runs rather than how it behaves.
 
 ## Files
 
@@ -51,6 +87,7 @@ Tap anything to re-read it and change your vote. Your partner's answer is hidden
 | `geocodes.json` | Coordinates for each venue, generated by `npm run geocode` (OpenStreetMap). Needed for clusters and maps. |
 | `manual-locations.json` | Coordinates you look up yourself for venues the geocoder got wrong or couldn't find. |
 | `travel.json` | Walking times between nearby venues and driving times from the airport, generated by `npm run travel`. |
+| `settings.json` | Settings (see [Settings](#settings)); `settings.local.json` overrides them for your copy. |
 | `rates.json` | Nightly rates researched separately, used only where `venues.json` has no `estNightlyRate`. |
 | `photos/` | Downloaded photos, 10 per venue and 8 per region. Only `manifest.json` (each photo's source URL) is checked in; `npm run photos -- --restore` downloads the rest. |
 | `muse/` | Hand-picked photo links (`photos.json`) and links reviewed and rejected (`rejected-photos.json`), both read by `npm run photos`. |
