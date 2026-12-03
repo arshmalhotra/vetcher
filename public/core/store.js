@@ -20,7 +20,7 @@ export let saving = false;
 export let D = null;
 // settings.json (+ settings.local.json), as sent by the server. See "Settings" in the README.
 export let settings = {};
-// Who the server says you are: { mode: 'names' | 'token', name, tags, voter }. With token login (inside the
+// Who the server says you are: { mode: 'names' | 'token', name, tags, voter, demo }. demo: the /demo/ page. With token login (inside the
 // wedding website) `voter` is your account, and there's no sign-in screen.
 export let who = { mode: 'names' };
 // Venues and clusters shared with the family portal (components/share.js), and what family said about them

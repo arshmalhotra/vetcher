@@ -13,11 +13,11 @@
 //   views/       the screens (sign in, swipe, lists) and the three kinds of item (regions, venues, clusters)
 
 import { h } from './core/dom.js';
-import { api, save, storage, TEST_KEY } from './core/api.js';
+import { api, save, storage, testKey } from './core/api.js';
 import { render, setRenderer, go } from './core/ui.js';
 import { state, me, saving, D, nav, who, setData, setState, setSignedIn, setSaving, setDerived, setSettings, setWho, setShared, setFeedback } from './core/store.js';
-import { undo } from './core/votes.js';
-import { derive } from './core/progress.js';
+import { undo, other } from './core/votes.js';
+import { derive, randomFill } from './core/progress.js';
 import { modalOpen, modalKey } from './components/rating.js';
 import { canShare } from './components/share.js';
 import { swipeTop, currentCard } from './components/swipe-deck.js';
@@ -32,7 +32,7 @@ import { listsView } from './views/lists.js';
 const app = document.getElementById('app');
 
 function renderApp() {
-  if (who.mode === 'token' && !who.voter) {
+  if (who.mode === 'token' && !who.voter && !who.demo) {
     app.replaceChildren(h('div', { class: 'setup' }, h('h1', {}, 'Almost there'), h('p', {}, `You're signed in as ${who.name}, but your guest ID isn't linked to one of the two voter accounts yet (settings auth.couple).`)));
     return;
   }
@@ -42,17 +42,19 @@ function renderApp() {
     return;
   }
   setDerived(derive(me));
+  // The demo plays your partner: as soon as you're waiting on them, their side of the stage fills itself in.
+  if (who.demo && D.now.waiting && derive(other()).now.items.length) return randomFill(other());
   app.replaceChildren(
     h(
       'header',
       { class: 'top' },
       // With token login, signing out happens on the wedding site, so your name is just a label.
-      who.mode === 'token'
+      who.mode === 'token' || who.demo
         ? h('span', { class: 'who' }, h('span', { class: 'avatar' }, state.voters[me][0].toUpperCase()), state.voters[me])
         : h('button', { class: 'who', title: 'Sign out', onclick: () => { if (confirm(`Sign out of ${state.voters[me]}’s account?`)) setMe(null); } }, h('span', { class: 'avatar' }, state.voters[me][0].toUpperCase()), state.voters[me]),
       h('nav', { class: 'tabs' }, h('button', { class: nav.view === 'swipe' ? 'on' : '', onclick: () => go('swipe') }, 'Swipe'), h('button', { class: nav.view === 'lists' ? 'on' : '', onclick: () => go('lists') }, 'Lists'))
     ),
-    saving ? null : h('div', { class: 'test-banner' }, 'Test mode · nothing is saved'),
+    who.demo ? h('div', { class: 'test-banner' }, 'Demo · you’re one partner, the app plays the other · nothing is saved') : saving ? null : h('div', { class: 'test-banner' }, 'Test mode · nothing is saved'),
     nav.view === 'swipe' ? swipeView() : listsView()
   );
 }
@@ -80,19 +82,25 @@ setInterval(async () => {
 
 (async function init() {
   try {
-    const [data, votes, config] = await Promise.all([api('/api/data'), api('/api/state'), api('/api/config')]);
-    setState(votes);
+    // The demo (/demo/) is the full app with nothing saved: it never reads the couple's votes, and keeps its own
+    // throwaway session in this tab.
+    const demo = document.querySelector('meta[name="vetcher-page"]')?.content === 'demo';
+    const [data, config] = await Promise.all([api('/api/data'), api('/api/config')]);
+    setWho({ ...config.who, demo });
+    if (!demo) setState(await api('/api/state'));
     setSettings(config.settings);
     // Biggest decisions first: regions with the most venues lead the deck.
     const withStats = data.regions.map((r) => ({ ...r, stats: regionStats(r, data.venues) })).sort((x, y) => y.stats.count - x.stats.count);
     setData({ venues: data.venues, airports: data.airports, walks: data.walks, regions: withStats });
-    setSaving(config.saving);
+    setSaving(config.saving && !demo);
     if (!saving) {
-      const session = JSON.parse(sessionStorage.getItem(TEST_KEY) || 'null');
+      const session = JSON.parse(sessionStorage.getItem(testKey()) || 'null');
       if (session) setState(session);
     }
-    setWho(config.who);
-    if (who.mode === 'token') {
+    if (demo) {
+      setSignedIn('a');
+      if (!state.voters.a) state.voters = { a: who.name || 'You', b: 'Your partner' };
+    } else if (who.mode === 'token') {
       // The wedding site already told the server who you are. Name your account after you the first time.
       setSignedIn(who.voter);
       if (who.voter && !state.voters[who.voter]) setState(await save('/api/voters', { [who.voter]: who.name }));

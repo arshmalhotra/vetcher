@@ -38,3 +38,6 @@
 .row.pick.on .check { background: var(--yes); border-color: var(--yes); }
 .row.pick.on .check::after { content: '✓'; color: #fff; font-weight: 800; font-size: 14px; }
 .picker .actions .btn:disabled { opacity: 0.4; }
+
+/* The demo's "fill in the rest" button (a proper button rather than the test-mode link). */
+.demo-fill { padding: 7px 14px; font-size: 13px; margin-top: 2px; }

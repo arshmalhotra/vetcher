@@ -1,7 +1,8 @@
 // Talking to the server, or to the tab-only test session when saving is off.
-import { state, saving } from './store.js';
+import { state, saving, who } from './store.js';
 
-export const TEST_KEY = 'vetcher.testSession';
+// Where a test-mode (or demo) session is kept for this tab.
+export const testKey = () => (who.demo ? 'vetcher.demo' : 'vetcher.testSession');
 // Where "who is signed in" is remembered: for good in real mode, for this tab only in test mode.
 export const storage = () => (saving ? localStorage : sessionStorage);
 
@@ -21,7 +22,7 @@ export async function save(path, body) {
     if (body.value === null) delete state[body.stage][body.voter][body.key];
     else state[body.stage][body.voter][body.key] = body.value;
   }
-  sessionStorage.setItem(TEST_KEY, JSON.stringify(state));
+  sessionStorage.setItem(testKey(), JSON.stringify(state));
   return state;
 }
 

@@ -164,8 +164,9 @@ const redirect = (res, to) => res.writeHead(302, { location: to }).end();
 const notFound = (res) => res.writeHead(404).end('Not found');
 
 // An HTML page with its <base href> pointed at basePath, so its relative URLs work wherever the app is served.
-function servePage(res, file, base) {
-  const html = readFileSync(path.join(PUBLIC_DIR, file), 'utf8').replace('<base href="/" />', `<base href="${base}/" />`);
+// `page` tells the app which page it is (the demo reuses index.html).
+function servePage(res, file, base, page = 'app') {
+  const html = readFileSync(path.join(PUBLIC_DIR, file), 'utf8').replace('<base href="/" />', `<base href="${base}/" />\n    <meta name="vetcher-page" content="${page}" />`);
   res.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' }).end(html);
 }
 
@@ -275,6 +276,8 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/')) return sendJson(res, 404, { error: 'Not found' });
     if (p.startsWith('/photos/')) return serveFile(res, PHOTOS_DIR, p.slice('/photos/'.length), 'public, max-age=3600');
     if (p === '/' || p === '/index.html') return servePage(res, 'index.html', base);
+    if (p === '/demo') return redirect(res, `${base}/demo/`);
+    if (p === '/demo/') return servePage(res, 'index.html', base, 'demo');
     if (p === '/family') return redirect(res, `${base}/family/`);
     if (p === '/family/') return servePage(res, 'family.html', base);
     return serveFile(res, PUBLIC_DIR, p.slice(1), 'no-cache');

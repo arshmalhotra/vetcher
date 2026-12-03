@@ -1,6 +1,6 @@
 // Where each person is in the three stages, what's left for them, and what they're waiting on.
 import { regions, venues, state, history, settings } from './store.js';
-import { TEST_KEY } from './api.js';
+import { testKey } from './api.js';
 import { plural } from './format.js';
 import { render } from './ui.js';
 import { otherOf, nameOf, regionVote, venueVote, eventsOf, clusterVote, category, regionStatus } from './votes.js';
@@ -72,7 +72,7 @@ export function randomFill(who) {
       state.venues[who][item.key] = { events: pick([0.35, 0], ...Array.from({ length: max }, (_, i) => [0.65 / max, i + 1])), reviewed: false };
     }
   }
-  sessionStorage.setItem(TEST_KEY, JSON.stringify(state));
+  sessionStorage.setItem(testKey(), JSON.stringify(state));
   history.length = 0;
   render();
 }

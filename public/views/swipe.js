@@ -1,6 +1,6 @@
 // The Swipe screen: the deck for whatever stage you're on, or a note saying what you're waiting for.
 import { h } from '../core/dom.js';
-import { STAGES, state, me, saving, D, history, settings, setState } from '../core/store.js';
+import { STAGES, state, me, saving, D, history, settings, who, setState } from '../core/store.js';
 import { refreshState } from '../core/api.js';
 import { render, go } from '../core/ui.js';
 import { other, nameOf, undo } from '../core/votes.js';
@@ -14,10 +14,11 @@ import { regionPicker } from './region-picker.js';
 
 const makeCard = (item) => ({ ...photoCard(cardSpec(item), kinds[item.kind].yesStamp), item });
 
-// Test mode only: a link that fills in random answers so the later stages can be tried quickly.
-function testFill(who, label) {
+// Test mode and the demo: fills in random answers so the later stages can be tried quickly.
+function testFill(voter, label) {
   if (saving) return null;
-  return h('button', { class: 'test-fill', onclick: () => randomFill(who) }, label);
+  if (who.demo) return h('button', { class: 'btn ghost demo-fill', onclick: () => randomFill(voter) }, 'Fill in the rest at random');
+  return h('button', { class: 'test-fill', onclick: () => randomFill(voter) }, label);
 }
 
 // A screen with no cards: everything's done, or you're waiting for the other person.
