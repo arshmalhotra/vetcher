@@ -11,6 +11,7 @@ import { section, fact, flag } from '../components/detail-parts.js';
 import { dotMap } from '../components/map.js';
 import { openDetail } from '../components/detail-sheet.js';
 import { placeLine, regionFlag, gettingThere } from './venues.js';
+import { canShare, isShared, shareButton } from '../components/share.js';
 
 function clusterDetail(c) {
   const hub = c.hub, o = other();
@@ -21,6 +22,7 @@ function clusterDetail(c) {
   return [
     h('div', { class: 'facts' }, fact(plural(all.length, 'venue')), hub.hasLodging ? fact(`Stay at ${hub.name}`) : null, has(hub.estNightlyRate) ? fact(`🛏 ${hub.estNightlyRate} / night`) : null, fact(`All within ${allReal ? '' : '~'}${far} min walk`, 'good')),
     regionFlag(hub) ? flag(regionFlag(hub)) : null,
+    shareButton('cluster', c),
     section('About', h('p', { class: 'bio' }, `${hub.hasLodging ? `Everyone stays at ${hub.name} (${hub.rooms} rooms)` : `Centred on ${hub.name} (no rooms on site)`} and walks to ${c.members.length === 1 ? c.members[0].venue.name : `${c.members.length} other venues`}, the farthest about ${far} minutes away. Between them you rated enough space for ${total(me)} events (you) and ${total(o)} (${nameOf(o)}).`), h('p', { class: 'bio' }, hub.summary)),
     section(
       'Venues and how many events you each picked',
@@ -49,8 +51,9 @@ function clusterLists() {
       ['both', 'Matches', 'You both said yes to these clusters.', (i) => clusterVote(me, i.key) === 'yes' && clusterVote(o, i.key) === 'yes'],
       ['mine', 'My yeses', 'Every cluster you said yes to.', (i) => clusterVote(me, i.key) === 'yes'],
       ['theirs', `${their}’s yeses`, `Clusters ${their} said yes to (that you have voted on too).`, (i) => clusterVote(me, i.key) && clusterVote(o, i.key) === 'yes'],
+      canShare() && ['shared', 'Shared with family', 'Your family can rate these on the family page, as a whole.', (i) => isShared(i)],
       ['all', 'All', D.clusters.length ? 'Every cluster built from your venue picks.' : 'Clusters are built once you have both finished venues and reviewed any mismatches.', () => true],
-    ],
+    ].filter(Boolean),
   };
 }
 

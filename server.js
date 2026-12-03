@@ -98,12 +98,23 @@ const STAGES = Object.keys(VALID);
 const emptyVotes = () => ({ a: {}, b: {} });
 let state = { voters: { a: '', b: '' }, regions: emptyVotes(), venues: emptyVotes(), clusters: emptyVotes() };
 if (SAVING && existsSync(VOTES_FILE)) state = { ...state, ...JSON.parse(readFileSync(VOTES_FILE, 'utf8')) };
-function saveState() {
+function writeJson(file, value) {
   mkdirSync(DATA_DIR, { recursive: true });
-  const tmp = VOTES_FILE + '.tmp';
-  writeFileSync(tmp, JSON.stringify(state, null, 1));
-  renameSync(tmp, VOTES_FILE);
+  writeFileSync(file + '.tmp', JSON.stringify(value, null, 1));
+  renameSync(file + '.tmp', file);
 }
+const saveState = () => writeJson(VOTES_FILE, state);
+
+// What the couple shared with family, and what family thought of it. Kept apart from the votes:
+//   shared:  [{ kind: 'venue', key }, { kind: 'cluster', key, hub, members: [venue keys] }]
+//   ratings: { [guest UUID]: { name, items: { 'venue:<key>': { scores: { [category]: 1-5 }, notes, updated } } } }
+// Clusters are stored with their venues, since family can't see the votes they're worked out from.
+// In test mode this lives in memory only (until the server restarts).
+const FAMILY_FILE = path.join(DATA_DIR, 'family.json');
+let family = { shared: [], ratings: {} };
+if (SAVING && existsSync(FAMILY_FILE)) family = { ...family, ...JSON.parse(readFileSync(FAMILY_FILE, 'utf8')) };
+const saveFamily = () => SAVING && writeJson(FAMILY_FILE, family);
+const itemId = (i) => `${i.kind}:${i.key}`;
 
 // The data files are re-read whenever one of them changes on disk, so edits show up on refresh.
 const cache = { stamp: '', data: null };
@@ -201,7 +212,21 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { saving: SAVING, settings: shared, who: { mode: me.mode, name: me.name, tags: me.tags, voter: me.voter } });
     }
     if (p === '/api/state' && req.method === 'GET') return sendJson(res, 200, state);
-    if (p.startsWith('/api/') && req.method === 'POST' && !SAVING) return sendJson(res, 403, { error: 'Saving is turned off' });
+    // In test mode votes live in the browser tab, so the server refuses them; family data is kept in memory instead.
+    if ((p === '/api/vote' || p === '/api/voters') && req.method === 'POST' && !SAVING) return sendJson(res, 403, { error: 'Saving is turned off' });
+
+    // Share with family (the couple only). POST { items: [...], on: true | false } adds or removes items.
+    if (p === '/api/shared' && req.method === 'GET') return sendJson(res, 200, family.shared);
+    if (p === '/api/shared' && req.method === 'POST') {
+      const { items, on } = await readBody(req);
+      const ok = (i) => i && (i.kind === 'venue' || (i.kind === 'cluster' && typeof i.hub === 'string' && Array.isArray(i.members))) && typeof i.key === 'string';
+      if (!Array.isArray(items) || !items.every(ok)) return sendJson(res, 400, { error: 'Bad items' });
+      const ids = new Set(items.map(itemId));
+      family.shared = family.shared.filter((i) => !ids.has(itemId(i)));
+      if (on) family.shared.push(...items.map(({ kind, key, hub, members }) => (kind === 'cluster' ? { kind, key, hub, members } : { kind, key })));
+      saveFamily();
+      return sendJson(res, 200, family.shared);
+    }
 
     if (p === '/api/voters' && req.method === 'POST') {
       const body = await readBody(req);

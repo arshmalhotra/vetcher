@@ -9,6 +9,8 @@ import { nearestAirport } from '../core/geo.js';
 import { defineKind } from '../core/kinds.js';
 import { section, fact, flag, kv, scoreBars, linkChip } from '../components/detail-parts.js';
 import { directionsMap } from '../components/map.js';
+import { canShare, isShared, setSharing, shareButton } from '../components/share.js';
+import { render } from '../core/ui.js';
 
 // ---------- shared with the other views ----------
 // Whether a venue's largest space holds the guest count in settings: 'fits', 'small', 'unknown' (no capacity
@@ -60,6 +62,7 @@ function venueDetail(v) {
   return [
     h('div', { class: 'facts' }, fact(lodgingPill(v)), fact(`★ ${fmt(v.score)}`), has(v.estNightlyRate) ? fact(`🛏 ${v.estNightlyRate} / night`) : null, documented ? fact('Indian weddings hosted', 'good') : null, capacityFact(v)),
     [mismatchFlag(v), regionFlag(v)].filter(Boolean).map(flag),
+    shareButton('venue', v),
     section('About', h('p', { class: 'bio' }, v.summary), has(v.type) ? h('p', { class: 'note' }, v.type) : null),
     section('Estimated nightly rate', h('p', { class: 'bio' }, has(v.estNightlyRate) ? v.estNightlyRate : v.rateNote ? 'No standard nightly rate.' : v.hasLodging ? 'Not researched yet.' : 'No rooms on site; guests would stay nearby.'), rateNote(v.rateNote)),
     gettingThere(v),
@@ -89,7 +92,14 @@ function venueLists() {
       ['theirs', `${their}’s picks`, `Everything ${their} would hold at least one event at (that you have rated too).`, (i) => ev(me, venueBy[i.key]) != null && ev(o, venueBy[i.key]) > 0],
       enabled && ['orphans', 'No cluster nearby', 'In the cluster pile, but nothing else you’re considering is within walking distance (or it has no known location).', (i) => D.clusters.length > 0 && both(venueBy[i.key], 'cluster') && !clustered.has(i.key)],
       ['no', 'Rejected', 'You said no. Tap to change your mind.', (i) => ev(me, venueBy[i.key]) === 0],
+      canShare() && ['shared', 'Shared with family', 'Your family can rate these on the family page.', (i) => isShared(i)],
     ].filter(Boolean),
+    // All-in-one venues can all be shared at once; everything else is shared one by one from its details.
+    action: (tabId, rows) => {
+      if (tabId !== 'single' || !canShare() || !rows.length) return null;
+      const todo = rows.filter((i) => !isShared(i));
+      return h('button', { class: 'share-btn' + (todo.length ? '' : ' on'), disabled: !todo.length, onclick: async () => { await setSharing(todo.map((i) => ({ kind: 'venue', key: i.key })), true); render(); } }, todo.length ? `Share all ${todo.length} with family` : '✓ All shared with family');
+    },
   };
 }
 

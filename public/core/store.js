@@ -23,6 +23,8 @@ export let settings = {};
 // Who the server says you are: { mode: 'names' | 'token', name, tags, voter }. With token login (inside the
 // wedding website) `voter` is your account, and there's no sign-in screen.
 export let who = { mode: 'names' };
+// Venues and clusters shared with the family portal (components/share.js).
+export let shared = [];
 // Which screen is showing, and which stage and tab the Lists screen is on.
 export const nav = { view: 'swipe', listStage: 'regions', listTab: {} };
 // For undo: [{ stage, key, prev }]
@@ -38,6 +40,7 @@ export const setSignedIn = (who) => (me = who);
 export const setSaving = (on) => (saving = on);
 export const setDerived = (d) => (D = d);
 export const setWho = (w) => (who = w);
+export const setShared = (s) => (shared = s);
 export function setSettings(s) {
   settings = s;
   STAGES = ['regions', 'venues', ...(s.clusters.enabled ? ['clusters'] : [])];

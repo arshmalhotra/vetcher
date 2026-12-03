@@ -5,6 +5,7 @@ import { me } from '../core/store.js';
 import { other, nameOf, voteClass } from '../core/votes.js';
 import { kinds, getItem, cardSpec, voteOn, voteLabel } from '../core/kinds.js';
 import { openDetail } from './detail-sheet.js';
+import { canShare, isShared } from './share.js';
 
 // Your partner's answer only shows on things you have already voted on yourself.
 function voteTags(item) {
@@ -14,7 +15,7 @@ function voteTags(item) {
     const text = hidden ? 'hidden until you vote' : voteLabel(item, v);
     return h('span', { class: 'vote-tag ' + (hidden ? '' : voteClass(v)) }, `${nameOf(who)}: ${text}`);
   };
-  return h('div', { class: 'votes' }, tag(me), tag(other()));
+  return h('div', { class: 'votes' }, tag(me), tag(other()), canShare() && isShared(item) ? h('span', { class: 'vote-tag shared' }, 'Shared') : null);
 }
 
 export function listRow(item) {
@@ -27,7 +28,8 @@ export function listRow(item) {
 // tab lands you where you left off.
 const scrolled = {};
 
-// def: { items, sort, group?, tabs: [[id, label, hint, filter], ...] }. Shows the tab `tabId` (or the first one).
+// def: { items, sort, group?, action?, tabs: [[id, label, hint, filter], ...] }. action(tabId, rows) may return a
+// button shown under the tab's hint. Shows the tab `tabId` (or the first one).
 // group(item), if given, returns a heading (e.g. the region); sort should keep each group's items together.
 export function listView(def, tabId, onTab, scrollKey) {
   if (!def.tabs.some((t) => t[0] === tabId)) tabId = def.tabs[0][0];
@@ -42,7 +44,7 @@ export function listView(def, tabId, onTab, scrollKey) {
     body.push(listRow(item));
   }
   const key = `${scrollKey}:${tabId}`;
-  const list = h('div', { class: 'list', onscroll: () => (scrolled[key] = list.scrollTop) }, h('div', { class: 'hint' }, tab[2]), rows.length ? body : h('div', { class: 'hint' }, 'Nothing here yet.'));
+  const list = h('div', { class: 'list', onscroll: () => (scrolled[key] = list.scrollTop) }, h('div', { class: 'hint' }, tab[2]), def.action?.(tabId, rows), rows.length ? body : h('div', { class: 'hint' }, 'Nothing here yet.'));
   requestAnimationFrame(() => (list.scrollTop = scrolled[key] || 0));
   return [h('div', { class: 'chips' }, def.tabs.map((t) => h('button', { class: 'chip' + (t[0] === tabId ? ' on' : ''), onclick: () => onTab(t[0]) }, t[1], h('span', {}, String(rowsFor(t).length))))), list];
 }

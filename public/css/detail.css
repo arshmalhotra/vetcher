@@ -47,3 +47,9 @@ a.fact { color: var(--ink); text-decoration: none; }
 .trow small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 div.map { z-index: 0; }
 .leaflet-container { font: inherit; }
+/* Share with family (token login, the couple only). */
+.share-row { margin-top: 14px; }
+.share-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-size: 13px; font-weight: 700; background: transparent; }
+.share-btn.on { background: var(--yes); border-color: var(--yes); color: #fff; }
+.list .share-btn { margin: 0 2px 12px; }
+.vote-tag.shared { color: var(--accent); border-color: var(--accent); }
