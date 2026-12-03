@@ -7,65 +7,25 @@
 //                Venues where the two of you landed in different categories come back once for review.
 //   3. Clusters  built from the venues: a hub hotel plus considered venues within walking distance. Yes / no.
 
+import { h } from './core/dom.js';
+import { has, avg, fmt, plural } from './core/format.js';
+import { api, save, refreshState, storage, TEST_KEY } from './core/api.js';
+import { render, setRenderer, go } from './core/ui.js';
+import {
+  STAGES, STAGE_TITLE, venues, regions, airports, walks, venueBy, regionBy, state, me, saving, D, nav, history,
+  setData, setState, setSignedIn, setSaving, setDerived,
+} from './core/store.js';
+
 const app = document.getElementById('app');
 const WALK_MIN = 10; // longest walk, in minutes of real walking route, for two venues to share a cluster
 const WALK_KM = 0.65; // fallback when no walking route is on file: straight-line distance treated as walkable
 const MINOR_AIRPORTS = ['STS', 'SAF', 'MRY', 'CHO', 'FLG', 'SWF', 'HPN', 'ISP', 'TVC', 'YTZ', 'ELM'];
-const STAGES = ['regions', 'venues', 'clusters'];
-
-let venues = [], regions = [], airports = {}, walks = {};
-let venueBy = {}, regionBy = {};
-let state = { voters: { a: '', b: '' }, regions: { a: {}, b: {} }, venues: { a: {}, b: {} }, clusters: { a: {}, b: {} } };
-// Who is signed in on this device: 'a' | 'b' | null.
-let me = null;
-// When the server runs without saving (the default), everything lives in this browser tab only:
-// accounts and votes go to sessionStorage and disappear when the tab is closed.
-let saving = false;
-const TEST_KEY = 'venueTinder.testSession.v2';
-const store = () => (saving ? localStorage : sessionStorage);
-let view = 'swipe'; // 'swipe' | 'lists'
-let listStage = 'regions';
-let listTab = {};
 let detailEl = null, modalEl = null, topCard = null;
-let D = null; // derived progress for the signed-in person, rebuilt on every render
-const history = []; // for undo: [{ stage, key, prev }]
 
 // ---------- helpers ----------
-function h(tag, attrs = {}, ...kids) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v == null || v === false) continue;
-    if (k === 'class') el.className = v;
-    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else el.setAttribute(k, v === true ? '' : v);
-  }
-  for (const kid of kids.flat(3)) if (kid != null && kid !== false) el.append(kid);
-  return el;
-}
-const api = async (path, body) => {
-  const res = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
-  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
-  return res.json();
-};
-// Sends a change to the server, or applies it to the tab-only test session when saving is off.
-async function save(path, body) {
-  if (saving) return api(path, body);
-  if (path === '/api/voters') for (const id of ['a', 'b']) if (body[id]?.trim() && !state.voters[id]) state.voters[id] = body[id].trim().slice(0, 40);
-  if (path === '/api/vote') {
-    if (body.value === null) delete state[body.stage][body.voter][body.key];
-    else state[body.stage][body.voter][body.key] = body.value;
-  }
-  sessionStorage.setItem(TEST_KEY, JSON.stringify(state));
-  return state;
-}
-const refreshState = async () => (saving ? api('/api/state').catch(() => state) : state);
 const otherOf = (who) => (who === 'a' ? 'b' : 'a');
 const other = () => otherOf(me);
 const nameOf = (who) => state.voters[who] || 'Your partner';
-const has = (x) => x != null && String(x).trim() !== '';
-const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-const fmt = (x) => (x == null ? '–' : (Math.round(x * 10) / 10).toString());
-const plural = (n, word, suffix = 's') => `${n} ${word}${n === 1 ? '' : suffix}`;
 function km(a, b) {
   const rad = Math.PI / 180, dLat = (b[0] - a[0]) * rad, dLng = (b[1] - a[1]) * rad;
   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLng / 2) ** 2;
@@ -171,7 +131,7 @@ async function castVote(stage, key, value, record = true) {
   if (value === null) delete state[stage][me][key];
   else state[stage][me][key] = value;
   try {
-    state = await save('/api/vote', { voter: me, stage, key, value });
+    setState(await save('/api/vote', { voter: me, stage, key, value }));
   } catch (err) {
     alert('Could not save that: ' + err.message);
   }
@@ -365,7 +325,6 @@ function attachDrag(card) {
 }
 
 // ---------- swipe view ----------
-const STAGE_TITLE = { regions: 'Regions', venues: 'Venues', clusters: 'Clusters' };
 function stepper() {
   const current = D.now.stage === 'done' ? 3 : STAGES.indexOf(D.now.stage);
   return h('div', { class: 'stepper' }, STAGES.map((s, i) => h('span', { class: i < current ? 'done' : i === current ? 'on' : '' }, `${i + 1} ${STAGE_TITLE[s]}`)));
@@ -383,7 +342,7 @@ function swipeView() {
     return h('div', { class: 'deck-view' }, stepper(), deck);
   }
   if (now.waiting) {
-    deck.append(h('div', { class: 'empty' }, h('b', {}, state.voters[other()] ? `Waiting for ${nameOf(other())}` : 'Waiting for your partner to sign in'), state.voters[other()] ? now.text : 'The second account hasn’t been created yet. The next stage opens once you have both finished this one.', saving ? h('button', { class: 'btn ghost', onclick: async () => { state = await refreshState(); render(); } }, 'Check again') : h('p', {}, 'Test mode: tap your name to sign out and sign in as the other person, or:'), state.voters[other()] ? testFill(other(), `Test: fill in ${nameOf(other())}’s side at random`) : null));
+    deck.append(h('div', { class: 'empty' }, h('b', {}, state.voters[other()] ? `Waiting for ${nameOf(other())}` : 'Waiting for your partner to sign in'), state.voters[other()] ? now.text : 'The second account hasn’t been created yet. The next stage opens once you have both finished this one.', saving ? h('button', { class: 'btn ghost', onclick: async () => { setState(await refreshState()); render(); } }, 'Check again') : h('p', {}, 'Test mode: tap your name to sign out and sign in as the other person, or:'), state.voters[other()] ? testFill(other(), `Test: fill in ${nameOf(other())}’s side at random`) : null));
     return h('div', { class: 'deck-view' }, stepper(), deck);
   }
   if (now.items[1]) {
@@ -491,16 +450,16 @@ function listRow(item) {
 }
 function listsView() {
   const defs = listDefs();
-  const def = defs[listStage];
-  const tabId = def.tabs.some((t) => t[0] === listTab[listStage]) ? listTab[listStage] : def.tabs[0][0];
+  const def = defs[nav.listStage];
+  const tabId = def.tabs.some((t) => t[0] === nav.listTab[nav.listStage]) ? nav.listTab[nav.listStage] : def.tabs[0][0];
   const rowsFor = (t) => def.items.filter(t[3]);
   const tab = def.tabs.find((t) => t[0] === tabId);
   const rows = rowsFor(tab).sort(def.sort);
   return h(
     'div',
     { class: 'lists' },
-    h('div', { class: 'stepper pick' }, STAGES.map((s) => h('button', { class: s === listStage ? 'on' : '', onclick: () => { listStage = s; render(); } }, STAGE_TITLE[s]))),
-    h('div', { class: 'chips' }, def.tabs.map((t) => h('button', { class: 'chip' + (t[0] === tabId ? ' on' : ''), onclick: () => { listTab[listStage] = t[0]; render(); } }, t[1], h('span', {}, String(rowsFor(t).length))))),
+    h('div', { class: 'stepper pick' }, STAGES.map((s) => h('button', { class: s === nav.listStage ? 'on' : '', onclick: () => { nav.listStage = s; render(); } }, STAGE_TITLE[s]))),
+    h('div', { class: 'chips' }, def.tabs.map((t) => h('button', { class: 'chip' + (t[0] === tabId ? ' on' : ''), onclick: () => { nav.listTab[nav.listStage] = t[0]; render(); } }, t[1], h('span', {}, String(rowsFor(t).length))))),
     h('div', { class: 'list' }, h('div', { class: 'hint' }, tab[2]), rows.length ? rows.map(listRow) : h('div', { class: 'hint' }, 'Nothing here yet.'))
   );
 }
@@ -678,7 +637,7 @@ function signInView() {
         e.preventDefault();
         const name = input.value.trim();
         if (!name) return;
-        state = await refreshState();
+        setState(await refreshState());
         const existing = ['a', 'b'].find((id) => state.voters[id] && sameName(state.voters[id], name));
         if (existing) return setMe(existing);
         const free = ['a', 'b'].find((id) => !state.voters[id]);
@@ -690,7 +649,7 @@ function signInView() {
           return;
         }
         try {
-          state = await save('/api/voters', { [free]: name });
+          setState(await save('/api/voters', { [free]: name }));
           setMe(free);
         } catch (err) {
           msg.textContent = err.message;
@@ -706,37 +665,31 @@ function signInView() {
   );
 }
 function setMe(id) {
-  me = id;
-  if (id) store().setItem('venueTinder.me', id);
-  else store().removeItem('venueTinder.me');
+  setSignedIn(id);
+  if (id) storage().setItem('venueTinder.me', id);
+  else storage().removeItem('venueTinder.me');
   history.length = 0;
-  view = 'swipe';
+  nav.view = 'swipe';
   render();
 }
 
 // ---------- shell ----------
-async function go(next) {
-  view = next;
-  state = await refreshState();
-  if (next === 'lists' && D && D.now.stage !== 'done') listStage = D.now.stage;
-  render();
-}
-function render() {
+function renderApp() {
   if (!me || !state.voters[me]) {
     app.replaceChildren(signInView());
     app.querySelector('input')?.focus();
     return;
   }
-  D = derive(me);
+  setDerived(derive(me));
   app.replaceChildren(
     h(
       'header',
       { class: 'top' },
       h('button', { class: 'who', title: 'Sign out', onclick: () => { if (confirm(`Sign out of ${state.voters[me]}’s account?`)) setMe(null); } }, h('span', { class: 'avatar' }, state.voters[me][0].toUpperCase()), state.voters[me]),
-      h('nav', { class: 'tabs' }, h('button', { class: view === 'swipe' ? 'on' : '', onclick: () => go('swipe') }, 'Swipe'), h('button', { class: view === 'lists' ? 'on' : '', onclick: () => go('lists') }, 'Lists'))
+      h('nav', { class: 'tabs' }, h('button', { class: nav.view === 'swipe' ? 'on' : '', onclick: () => go('swipe') }, 'Swipe'), h('button', { class: nav.view === 'lists' ? 'on' : '', onclick: () => go('lists') }, 'Lists'))
     ),
     saving ? null : h('div', { class: 'test-banner' }, 'Test mode · nothing is saved'),
-    view === 'swipe' ? swipeView() : listsView()
+    nav.view === 'swipe' ? swipeView() : listsView()
   );
 }
 
@@ -751,19 +704,19 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeDetail();
     return;
   }
-  if (view !== 'swipe' || !topCard) return;
+  if (nav.view !== 'swipe' || !topCard) return;
   const keys = { ArrowRight: () => swipeTop(true), ArrowLeft: () => swipeTop(false), ' ': () => topCard.step(1), Enter: () => openDetail(topCard.item), i: () => openDetail(topCard.item), z: undo, Backspace: undo };
   if (keys[e.key]) (e.preventDefault(), keys[e.key]());
 });
 
 // Pick up the other person's progress while you're waiting on them or reading the lists.
 setInterval(async () => {
-  if (!saving || !me || detailEl || modalEl || document.hidden || !(view === 'lists' || D?.now.waiting)) return;
+  if (!saving || !me || detailEl || modalEl || document.hidden || !(nav.view === 'lists' || D?.now.waiting)) return;
   const fresh = await api('/api/state').catch(() => null);
-  if (fresh && JSON.stringify(fresh) !== JSON.stringify(state)) (state = fresh), render();
+  if (fresh && JSON.stringify(fresh) !== JSON.stringify(state)) (setState(fresh), render());
 }, 15000);
 
-function regionStats(r) {
+function regionStats(r, venues) {
   const list = venues.filter((v) => v.regionKey === r.key);
   const mean = (f) => avg(list.map((v) => v[f]).filter((x) => typeof x === 'number'));
   const rates = list.flatMap((v) => (String(v.estNightlyRate || '').match(/\d[\d,]*/g) || []).map((n) => +n.replace(/,/g, '')));
@@ -781,20 +734,19 @@ function regionStats(r) {
 
 (async function init() {
   try {
-    let data, config;
-    [data, state, config] = await Promise.all([api('/api/data'), api('/api/state'), api('/api/config')]);
-    ({ venues, airports, walks } = data);
-    venueBy = Object.fromEntries(venues.map((v) => [v.key, v]));
+    const [data, votes, config] = await Promise.all([api('/api/data'), api('/api/state'), api('/api/config')]);
+    setState(votes);
     // Biggest decisions first: regions with the most venues lead the deck.
-    regions = data.regions.map((r) => ({ ...r, stats: regionStats(r) })).sort((x, y) => y.stats.count - x.stats.count);
-    regionBy = Object.fromEntries(regions.map((r) => [r.key, r]));
-    saving = config.saving;
+    const withStats = data.regions.map((r) => ({ ...r, stats: regionStats(r, data.venues) })).sort((x, y) => y.stats.count - x.stats.count);
+    setData({ venues: data.venues, airports: data.airports, walks: data.walks, regions: withStats });
+    setSaving(config.saving);
     if (!saving) {
       const session = JSON.parse(sessionStorage.getItem(TEST_KEY) || 'null');
-      if (session) state = session;
+      if (session) setState(session);
     }
     const fromLink = new URLSearchParams(location.search).get('me');
-    me = ['a', 'b'].includes(fromLink) ? fromLink : store().getItem('venueTinder.me');
+    setSignedIn(['a', 'b'].includes(fromLink) ? fromLink : storage().getItem('venueTinder.me'));
+    setRenderer(renderApp);
     render();
   } catch (err) {
     app.replaceChildren(h('div', { class: 'setup' }, h('h1', {}, 'Can’t load'), h('p', {}, err.message)));

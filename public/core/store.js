@@ -1,0 +1,33 @@
+// Shared app state. Other modules read these bindings directly (ES module imports stay live) and change them
+// only through the setters below, because an imported binding can't be reassigned outside its own module.
+
+export const STAGES = ['regions', 'venues', 'clusters'];
+export const STAGE_TITLE = { regions: 'Regions', venues: 'Venues', clusters: 'Clusters' };
+
+// Data from the server, loaded once at start-up.
+export let venues = [], regions = [], airports = {}, walks = {};
+export let venueBy = {}, regionBy = {};
+
+// Both people's votes: { voters: { a, b }, regions: { a: {}, b: {} }, venues: { a: {}, b: {} }, clusters: { a: {}, b: {} } }
+export let state = { voters: { a: '', b: '' }, regions: { a: {}, b: {} }, venues: { a: {}, b: {} }, clusters: { a: {}, b: {} } };
+// Who is signed in on this device: 'a' | 'b' | null.
+export let me = null;
+// When the server runs without saving (the default), everything lives in this browser tab only:
+// accounts and votes go to sessionStorage and disappear when the tab is closed.
+export let saving = false;
+// Derived progress for the signed-in person, rebuilt on every render (see core/progress.js).
+export let D = null;
+// Which screen is showing, and which stage and tab the Lists screen is on.
+export const nav = { view: 'swipe', listStage: 'regions', listTab: {} };
+// For undo: [{ stage, key, prev }]
+export const history = [];
+
+export function setData(data) {
+  ({ venues, airports, walks, regions } = data);
+  venueBy = Object.fromEntries(venues.map((v) => [v.key, v]));
+  regionBy = Object.fromEntries(regions.map((r) => [r.key, r]));
+}
+export const setState = (next) => (state = next);
+export const setSignedIn = (who) => (me = who);
+export const setSaving = (on) => (saving = on);
+export const setDerived = (d) => (D = d);
