@@ -14,12 +14,12 @@ import { directionsMap } from '../components/map.js';
 // Whether a venue's largest space holds the guest count in settings: 'fits', 'small', 'unknown' (no capacity
 // on file) or null when no guest count is set.
 export function capacityFit(v) {
-  if (!settings.guests) return null;
+  if (!settings.guestCount) return null;
   if (!v.maxCapacity) return 'unknown';
-  return v.maxCapacity >= settings.guests ? 'fits' : 'small';
+  return v.maxCapacity >= settings.guestCount ? 'fits' : 'small';
 }
 const capacityFact = (v) => {
-  const fit = capacityFit(v), n = settings.guests;
+  const fit = capacityFit(v), n = settings.guestCount;
   return fit === 'fits' ? fact(`Fits ${n} guests`, 'good') : fit === 'small' ? fact(`Too small for ${n} guests`, 'bad') : fit === 'unknown' ? fact('Capacity unknown') : null;
 };
 export const lodgingPill = (v) => (v.hasLodging ? `Hotel · ${v.rooms} rooms` : v.hasLodging === false ? 'Event venue · no rooms' : 'Venue');

@@ -40,7 +40,7 @@ function regionDetail(r) {
       kv([
         ['Venues', `${s.count} total · ${s.lodging} with rooms on site · ${s.count - s.lodging} event-only or unknown`],
         ['Indian weddings', `${s.documented} documented at the venue · ${s.directories} more listed on Indian-wedding directories`],
-        ['Fits your guests', settings.guests ? [`${s.fit.fits} fit ${settings.guests} guests`, s.fit.small && `${s.fit.small} too small`, s.fit.unknown && `${s.fit.unknown} capacity unknown`].filter(Boolean).join(' · ') : null],
+        ['Fits your guests', settings.guestCount ? [`${s.fit.fits} fit ${settings.guestCount} guests`, s.fit.small && `${s.fit.small} too small`, s.fit.unknown && `${s.fit.unknown} capacity unknown`].filter(Boolean).join(' · ') : null],
         ['Nightly rates', s.rate ? `${s.rate} (from the ${s.rated} venues with a researched rate)` : 'Not researched yet'],
         ['Where', s.cities],
       ])

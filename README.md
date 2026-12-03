@@ -68,7 +68,7 @@ around: for example, changing `clusters.maxEventsPerVenue` re-sorts venues you'v
 | `clusters.walkMinutes` | `10` | The longest walk between two venues in the same cluster, by real walking route. Raise it and run `npm run travel`, which routes pairs far enough apart to cover it. |
 | `clusters.fallbackWalkKm` | `0.65` | For pairs with no walking route on file: the straight-line distance counted as walkable. |
 | `clusters.hubNeedsRooms` | `true` | Only a venue with rooms can anchor a cluster, so everyone has somewhere to stay. `false` lets any venue in the cluster pile be a hub. |
-| `guests` | `140` | Your guest count. Venue details say whether the largest space fits it, is too small, or has no capacity on file; region details count each. `null` hides capacity checks. |
+| `guestCount` | `140` | Your guest count. Venue details say whether the largest space fits it, is too small, or has no capacity on file; region details count each. `null` hides capacity checks. |
 | `regions.stage` | `true` | `false` skips region voting: every region counts as liked by both, and the app starts at venues. |
 | `regions.only` | `[]` | Region names to limit the app to (as in `venues.json`, any capitalisation), e.g. `["Sedona", "Tucson"]`. Empty means all of them. |
 | `regions.eliminateWhen` | `"both"` | `"both"`: a region is dropped only when you both pass. `"either"`: as soon as one of you passes. |
