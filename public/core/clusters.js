@@ -1,16 +1,17 @@
 // Building clusters: a hub hotel plus the other considered venues within walking distance.
-import { regionBy } from './store.js';
+import { regionBy, settings } from './store.js';
 import { eventsOf, category } from './votes.js';
 import { walkBetween } from './geo.js';
 
-// Clusters: every considered venue that has rooms and is in someone's 1-3 pile acts as a hub, joined by every
-// other considered venue within walking distance. A + B and B + A are deliberately both produced.
+// Clusters: every venue you're both considering that is in someone's cluster pile (and has rooms, unless
+// clusters.hubNeedsRooms is off) acts as a hub, joined by every other considered venue within walking distance
+// (clusters.walkMinutes). A + B and B + A are deliberately both produced.
 export function computeClusters(active) {
   const considered = active.filter((v) => eventsOf('a', v.key) > 0 && eventsOf('b', v.key) > 0 && v.lat != null);
   const clusters = [];
   for (const hub of considered) {
     const inClusterPile = ['a', 'b'].some((w) => category(eventsOf(w, hub.key)) === 'cluster');
-    if (!hub.hasLodging || !inClusterPile) continue;
+    if ((settings.clusters.hubNeedsRooms && !hub.hasLodging) || !inClusterPile) continue;
     const members = considered
       .filter((v) => v !== hub)
       .map((v) => ({ venue: v, walk: walkBetween(hub, v) }))

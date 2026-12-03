@@ -1,5 +1,12 @@
 {
   "events": {
     "max": 5
+  },
+  "clusters": {
+    "enabled": true,
+    "maxEventsPerVenue": 3,
+    "walkMinutes": 10,
+    "fallbackWalkKm": 0.65,
+    "hubNeedsRooms": true
   }
 }

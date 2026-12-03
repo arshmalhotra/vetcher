@@ -1,8 +1,6 @@
 // Distances, walking times between venues, and the drive from the nearest airport.
-import { walks, airports, regionBy } from './store.js';
+import { walks, airports, regionBy, settings } from './store.js';
 
-export const WALK_MIN = 10; // longest walk, in minutes of real walking route, for two venues to share a cluster
-export const WALK_KM = 0.65; // fallback when no walking route is on file: straight-line distance treated as walkable
 
 export function km(a, b) {
   const rad = Math.PI / 180, dLat = (b[0] - a[0]) * rad, dLng = (b[1] - a[1]) * rad;
@@ -14,8 +12,9 @@ export function km(a, b) {
 export function walkBetween(a, b) {
   const routed = walks[[a.key, b.key].sort().join('|')];
   const d = km([a.lat, a.lng], [b.lat, b.lng]);
-  if (routed != null) return { min: routed, real: true, ok: routed <= WALK_MIN };
-  return { min: Math.max(1, Math.round((d * 1.3) / 0.08)), real: false, ok: d <= WALK_KM };
+  const { walkMinutes, fallbackWalkKm } = settings.clusters;
+  if (routed != null) return { min: routed, real: true, ok: routed <= walkMinutes };
+  return { min: Math.max(1, Math.round((d * 1.3) / 0.08)), real: false, ok: d <= fallbackWalkKm };
 }
 export const walkText = (w) => `${w.real ? '' : '~'}${w.min} min walk`;
 

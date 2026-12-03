@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Real travel times from OpenStreetMap routing (routing.openstreetmap.de), written to travel.json:
-//   walks   walking time between every pair of venues less than 1 km apart (used to build clusters)
+//   walks   walking time between every pair of venues close enough to walk between (used to build clusters)
 //   drives  driving time to each venue from the nearest major airport of its region
 // Run after scripts/geocode.mjs. Only missing or moved venues are looked up again.
 
 import { writeFileSync, renameSync } from 'node:fs';
 import { loadVenues, loadRegions, loadGeocodes, loadAirports, loadTravel, km, TRAVEL_FILE } from '../lib/venues.mjs';
+import { loadSettings } from '../lib/settings.mjs';
 
 const geo = loadGeocodes();
 const airports = loadAirports();
@@ -13,6 +14,10 @@ const venues = loadVenues().map((v) => ({ ...v, at: geo[v.key]?.lat != null ? [g
 const regions = Object.fromEntries(loadRegions().map((r) => [r.key, r]));
 const out = loadTravel();
 const sig = (v) => v.at.join(',');
+// Pairs worth routing: anything that could be within clusters.walkMinutes on foot (walking is under 100 m a
+// minute, and routes are never shorter than the straight line), and at least 1 km.
+const { walkMinutes, fallbackWalkKm } = loadSettings().clusters;
+const NEAR_KM = Math.max(1, walkMinutes * 0.1, fallbackWalkKm);
 const pairKey = (a, b) => [a.key, b.key].sort().join('|');
 
 // Two free servers (foot and car), each with its own queue. The foot server is tightly rate-limited,
@@ -53,7 +58,7 @@ async function walks() {
   // One request per venue, covering all of its neighbours that are not known yet.
   let n = 0;
   for (const v of venues) {
-    const near = venues.filter((o) => o !== v && km(v.at, o.at) <= 1.0 && !out.walks[pairKey(v, o)]);
+    const near = venues.filter((o) => o !== v && km(v.at, o.at) <= NEAR_KM && !out.walks[pairKey(v, o)]);
     if (!near.length) continue;
     const t = await osrm('foot', 'table', [v.at, ...near.map((o) => o.at)], 'sources=0&annotations=duration,distance');
     near.forEach((o, i) => {

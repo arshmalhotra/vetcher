@@ -2,8 +2,8 @@
 //
 // Three stages, each person voting separately:
 //   1. Regions   like / pass. A region is only eliminated when both people pass on it.
-//   2. Venues    reject (0 events) or say how many events you could hold there:
-//                1-3 = part of a walkable cluster, 4-5 = single venue for everything.
+//   2. Venues    reject (0 events) or say how many events you could hold there: a few = part of a walkable
+//                cluster, more = single venue for everything (thresholds in settings.json).
 //                Venues where the two of you landed in different categories come back once for review.
 //   3. Clusters  built from the venues: a hub hotel plus considered venues within walking distance. Yes / no.
 //

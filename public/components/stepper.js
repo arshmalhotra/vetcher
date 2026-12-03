@@ -3,7 +3,7 @@
 import { h } from '../core/dom.js';
 import { STAGES, STAGE_TITLE } from '../core/store.js';
 
-// current: 0-2 for a stage, 3 when everything is done.
+// current: the index of the stage you're on, or STAGES.length when everything is done.
 export const stepper = (current) =>
   h('div', { class: 'stepper' }, STAGES.map((s, i) => h('span', { class: i < current ? 'done' : i === current ? 'on' : '' }, `${i + 1} ${STAGE_TITLE[s]}`)));
 

@@ -1,4 +1,4 @@
-// Clusters: the third stage. A hub hotel plus the venues you're both considering within walking distance
+// Clusters: the third stage (unless turned off in settings). A hub hotel plus the venues you're both considering within walking distance
 // (built in core/clusters.js). Yes or no; the same group can come up once per hub.
 import { h } from '../core/dom.js';
 import { me, D } from '../core/store.js';
@@ -19,16 +19,16 @@ function clusterDetail(c) {
   const allReal = c.members.every((m) => m.walk.real);
   const total = (who) => all.reduce((n, m) => n + (eventsOf(who, m.venue.key) || 0), 0);
   return [
-    h('div', { class: 'facts' }, fact(plural(all.length, 'venue')), fact(`Stay at ${hub.name}`), has(hub.estNightlyRate) ? fact(`🛏 ${hub.estNightlyRate} / night`) : null, fact(`All within ${allReal ? '' : '~'}${far} min walk`, 'good')),
+    h('div', { class: 'facts' }, fact(plural(all.length, 'venue')), hub.hasLodging ? fact(`Stay at ${hub.name}`) : null, has(hub.estNightlyRate) ? fact(`🛏 ${hub.estNightlyRate} / night`) : null, fact(`All within ${allReal ? '' : '~'}${far} min walk`, 'good')),
     regionFlag(hub) ? flag(regionFlag(hub)) : null,
-    section('About', h('p', { class: 'bio' }, `Everyone stays at ${hub.name} (${hub.rooms} rooms) and walks to ${c.members.length === 1 ? c.members[0].venue.name : `${c.members.length} other venues`}, the farthest about ${far} minutes away. Between them you rated enough space for ${total(me)} events (you) and ${total(o)} (${nameOf(o)}).`), h('p', { class: 'bio' }, hub.summary)),
+    section('About', h('p', { class: 'bio' }, `${hub.hasLodging ? `Everyone stays at ${hub.name} (${hub.rooms} rooms)` : `Centred on ${hub.name} (no rooms on site)`} and walks to ${c.members.length === 1 ? c.members[0].venue.name : `${c.members.length} other venues`}, the farthest about ${far} minutes away. Between them you rated enough space for ${total(me)} events (you) and ${total(o)} (${nameOf(o)}).`), h('p', { class: 'bio' }, hub.summary)),
     section(
       'Venues and how many events you each picked',
       h(
         'div',
         { class: 'table' },
         h('div', { class: 'trow head' }, h('span', {}, 'Venue'), h('b', {}, 'You'), h('b', {}, nameOf(o))),
-        all.map((m) => h('button', { class: 'trow', onclick: () => openDetail({ kind: 'venue', key: m.venue.key }) }, h('span', {}, m.venue.name, h('small', {}, !m.walk ? `Hub · ${m.venue.rooms} rooms` : `${walkText(m.walk)}${m.venue.hasLodging ? ` · ${m.venue.rooms} rooms` : ''}`)), h('b', {}, String(eventsOf(me, m.venue.key))), h('b', {}, String(eventsOf(o, m.venue.key)))))
+        all.map((m) => h('button', { class: 'trow', onclick: () => openDetail({ kind: 'venue', key: m.venue.key }) }, h('span', {}, m.venue.name, h('small', {}, !m.walk ? (m.venue.hasLodging ? `Hub · ${m.venue.rooms} rooms` : 'Hub') : `${walkText(m.walk)}${m.venue.hasLodging ? ` · ${m.venue.rooms} rooms` : ''}`)), h('b', {}, String(eventsOf(me, m.venue.key))), h('b', {}, String(eventsOf(o, m.venue.key)))))
       )
     ),
     section('Hub hotel nightly rate', h('p', { class: 'bio' }, has(hub.estNightlyRate) ? `${hub.estNightlyRate} at ${hub.name}` : `Not researched yet for ${hub.name}.`)),

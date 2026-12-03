@@ -1,7 +1,7 @@
 // The details sheet that slides up over everything: the photo card as a hero, the item's details below,
 // and vote buttons at the bottom. Opening details from inside details stacks them; back pops the stack.
 import { h } from '../core/dom.js';
-import { me } from '../core/store.js';
+import { me, settings } from '../core/store.js';
 import { render } from '../core/ui.js';
 import { other, nameOf } from '../core/votes.js';
 import { kinds, getItem, cardSpec, voteOn, voteLabel } from '../core/kinds.js';
@@ -43,7 +43,7 @@ function showDetail(item) {
       h('div', { class: 'content' }, h('h1', {}, title), h('div', { class: 'region' }, sub), kind.detail(obj))
     ),
     mine != null ? h('div', { class: 'partner-note' }, `You: ${label(mine)} · ${nameOf(other())}: ${label(theirs)}`) : null,
-    h('div', { class: 'actions' }, h('button', { class: 'act no' + (mine === 'no' || mine === 0 ? ' on' : ''), onclick: () => vote(false) }, '✕'), h('button', { class: 'act yes' + (mine === 'yes' || mine > 0 ? ' on' : ''), onclick: () => vote(true) }, item.kind === 'venue' && mine > 0 ? String(mine) : '♥'))
+    h('div', { class: 'actions' }, h('button', { class: 'act no' + (mine === 'no' || mine === 0 ? ' on' : ''), onclick: () => vote(false) }, '✕'), h('button', { class: 'act yes' + (mine === 'yes' || mine > 0 ? ' on' : ''), onclick: () => vote(true) }, item.kind === 'venue' && mine > 0 && settings.clusters.enabled ? String(mine) : '♥'))
   );
   detailEl.item = item;
   document.body.append(detailEl);

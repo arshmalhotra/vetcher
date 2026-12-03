@@ -1,5 +1,5 @@
 // Reading and casting votes. Each person's votes are kept separately; "me" is whoever is signed in here.
-import { state, me, history, setState } from './store.js';
+import { state, me, history, settings, setState } from './store.js';
 import { save } from './api.js';
 import { plural } from './format.js';
 import { render } from './ui.js';
@@ -12,8 +12,10 @@ export const regionVote = (who, key) => state.regions[who]?.[key] ?? null; // 'y
 export const venueVote = (who, key) => state.venues[who]?.[key] ?? null; // { events, reviewed }
 export const eventsOf = (who, key) => venueVote(who, key)?.events ?? null;
 export const clusterVote = (who, key) => state.clusters[who]?.[key] ?? null; // 'yes' | 'no'
-export const category = (events) => (events == null ? null : events === 0 ? 'no' : events <= 3 ? 'cluster' : 'single');
-export const eventsLabel = (events) => (events == null ? 'not rated' : events === 0 ? 'Rejected' : plural(events, 'event'));
+// A venue rating: 0 = rejected, up to clusters.maxEventsPerVenue = the cluster pile, more = all-in-one.
+// With clusters off a venue is a plain yes (stored as events.max) or no.
+export const category = (events) => (events == null ? null : events === 0 ? 'no' : settings.clusters.enabled && events <= settings.clusters.maxEventsPerVenue ? 'cluster' : 'single');
+export const eventsLabel = (events) => (events == null ? 'not rated' : !settings.clusters.enabled ? (events ? 'Yes' : 'No') : events === 0 ? 'Rejected' : plural(events, 'event'));
 export const yesNoLabel = (v) => (v === 'yes' ? 'Yes' : v === 'no' ? 'No' : 'not voted');
 export const voteClass = (v) => (v == null ? '' : v === 'yes' || v > 0 ? 'yes' : 'no');
 

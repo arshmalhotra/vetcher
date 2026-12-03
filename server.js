@@ -20,7 +20,12 @@ const SAVING = process.env.SAVE === '1';
 const VOTERS = ['a', 'b'];
 // Read once now so a broken settings file stops the server with a clear message, then again on every request
 // that needs it, so edits apply on the next page load without a restart.
-loadSettings();
+try {
+  loadSettings();
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
 
 // What a vote may look like in each of the three stages.
 const VALID = {

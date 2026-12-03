@@ -1,7 +1,8 @@
 // Shared app state. Other modules read these bindings directly (ES module imports stay live) and change them
 // only through the setters below, because an imported binding can't be reassigned outside its own module.
 
-export const STAGES = ['regions', 'venues', 'clusters'];
+// The stages in play, from settings (clusters can be turned off).
+export let STAGES = ['regions', 'venues', 'clusters'];
 export const STAGE_TITLE = { regions: 'Regions', venues: 'Venues', clusters: 'Clusters' };
 
 // Data from the server, loaded once at start-up.
@@ -33,4 +34,7 @@ export const setState = (next) => (state = next);
 export const setSignedIn = (who) => (me = who);
 export const setSaving = (on) => (saving = on);
 export const setDerived = (d) => (D = d);
-export const setSettings = (s) => (settings = s);
+export function setSettings(s) {
+  settings = s;
+  STAGES = ['regions', 'venues', ...(s.clusters.enabled ? ['clusters'] : [])];
+}

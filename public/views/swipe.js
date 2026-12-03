@@ -1,6 +1,6 @@
 // The Swipe screen: the deck for whatever stage you're on, or a note saying what you're waiting for.
 import { h } from '../core/dom.js';
-import { STAGES, state, me, saving, D, history, setState } from '../core/store.js';
+import { STAGES, state, me, saving, D, history, settings, setState } from '../core/store.js';
 import { refreshState } from '../core/api.js';
 import { render, go } from '../core/ui.js';
 import { other, nameOf, undo } from '../core/votes.js';
@@ -27,9 +27,9 @@ function emptyDeck(...content) {
 
 export function swipeView() {
   const now = D.now;
-  const steps = stepper(now.stage === 'done' ? 3 : STAGES.indexOf(now.stage));
+  const steps = stepper(now.stage === 'done' ? STAGES.length : STAGES.indexOf(now.stage));
   if (now.stage === 'done') {
-    return h('div', { class: 'deck-view' }, steps, emptyDeck(h('b', {}, 'That’s everything'), D.clusters.length ? 'You’ve both been through every region, venue and cluster.' : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
+    return h('div', { class: 'deck-view' }, steps, emptyDeck(h('b', {}, 'That’s everything'), !settings.clusters.enabled ? 'You’ve both been through every region and venue.' : D.clusters.length ? 'You’ve both been through every region, venue and cluster.' : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
   }
   if (now.waiting) {
     const partner = state.voters[other()];

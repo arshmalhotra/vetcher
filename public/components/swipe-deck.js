@@ -1,6 +1,7 @@
 // The swipeable stack of cards. Drag the top card past the edge (or use the buttons / arrow keys) to vote;
 // tap its left or right half to flip photos, or its bottom to open the details.
 import { h } from '../core/dom.js';
+import { settings } from '../core/store.js';
 import { render } from '../core/ui.js';
 import { rate, modalOpen } from './rating.js';
 
@@ -40,7 +41,7 @@ export function swipeTop(yes) {
   if (!topCard || topCard.leaving || modalOpen()) return;
   const card = topCard;
   // "Consider" on a venue opens the events prompt first; the card only flies once a number is picked.
-  const needsModal = card.item.kind === 'venue' && yes;
+  const needsModal = card.item.kind === 'venue' && yes && settings.clusters.enabled;
   if (!needsModal) flyOut(card, yes);
   rate(card.item, yes, (voted) => {
     if (!voted) return resetCard(card);

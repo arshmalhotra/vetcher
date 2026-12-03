@@ -33,7 +33,7 @@ export function derive(who) {
   d.reviewLeft = d.mismatches.filter((v) => !venueVote(who, v.key).reviewed);
   d.partnerReviewLeft = d.mismatches.filter((v) => !venueVote(o, v.key).reviewed).length;
   const venuesSettled = !d.regionsLeft.length && !d.partnerRegionsLeft && !d.venuesLeft.length && !d.partnerVenuesLeft && !d.reviewLeft.length && !d.partnerReviewLeft;
-  d.clusters = venuesSettled ? computeClusters(d.active) : [];
+  d.clusters = venuesSettled && settings.clusters.enabled ? computeClusters(d.active) : [];
   d.clustersLeft = d.clusters.filter((c) => !clusterVote(who, c.key));
 
   const step = (stage, items, done, total) => ({ stage, waiting: false, items, done, total });
@@ -43,7 +43,7 @@ export function derive(who) {
   else if (d.venuesLeft.length) d.now = step('venues', d.venuesLeft.map((v) => ({ kind: 'venue', key: v.key })), d.active.length - d.venuesLeft.length, d.active.length);
   else if (d.partnerVenuesLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerVenuesLeft, 'venue')} to rate. After that you'll each review any venues you rated differently.`);
   else if (d.reviewLeft.length) d.now = { ...step('venues', d.reviewLeft.map((v) => ({ kind: 'venue', key: v.key })), d.mismatches.length - d.reviewLeft.length, d.mismatches.length), review: true };
-  else if (d.partnerReviewLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerReviewLeft, 'mismatch', 'es')} to review. Clusters are built once that's done.`);
+  else if (d.partnerReviewLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerReviewLeft, 'mismatch', 'es')} to review.${settings.clusters.enabled ? ' Clusters are built once that’s done.' : ''}`);
   else if (d.clustersLeft.length) d.now = step('clusters', d.clustersLeft.map((c) => ({ kind: 'cluster', key: c.key })), d.clusters.length - d.clustersLeft.length, d.clusters.length);
   else d.now = { stage: 'done', waiting: false, items: [] };
   return d;

@@ -1,7 +1,8 @@
-// Venues: the second stage. Pass = 0 events; "consider" asks how many events (1-3 = cluster pile,
-// 4-5 = single-venue candidate). A match means you both landed in the same category.
+// Venues: the second stage. Pass = 0 events; "consider" asks how many events (up to clusters.maxEventsPerVenue
+// = cluster pile, more = single-venue candidate). A match means you both landed in the same category.
+// With clusters off it's a plain yes / no.
 import { h } from '../core/dom.js';
-import { venueBy, regionBy, me, D } from '../core/store.js';
+import { venueBy, regionBy, me, D, settings } from '../core/store.js';
 import { has, fmt, plural } from '../core/format.js';
 import { other, nameOf, eventsOf, eventsLabel, category, regionStatus } from '../core/votes.js';
 import { nearestAirport } from '../core/geo.js';
@@ -19,7 +20,7 @@ export function regionFlag(v) {
 export function mismatchFlag(v) {
   const m = eventsOf(me, v.key), t = eventsOf(other(), v.key);
   if (m == null || t == null || category(m) === category(t)) return null;
-  const said = (e) => (e === 0 ? 'no' : plural(e, 'event'));
+  const said = (e) => (e === 0 ? 'no' : settings.clusters.enabled ? plural(e, 'event') : 'yes');
   return `${nameOf(other())} said ${said(t)} · you said ${said(m)}`;
 }
 export function gettingThere(v) {
@@ -62,18 +63,20 @@ function venueLists() {
   const ev = (who, v) => eventsOf(who, v.key);
   const both = (v, cat) => category(ev(me, v)) === cat && category(ev(o, v)) === cat;
   const clustered = new Set(D.clusters.flatMap((c) => [c.hub.key, ...c.members.map((m) => m.venue.key)]));
+  const { enabled, maxEventsPerVenue: split } = settings.clusters, max = settings.events.max;
+  const span = (a, b) => (a === b ? `${a}` : `${a}–${b}`);
   return {
     items: D.active.map((v) => ({ kind: 'venue', key: v.key })),
     sort: (x, y) => venueBy[y.key].score - venueBy[x.key].score,
     tabs: [
-      ['single', 'All-in-one', 'You both said 4–5 events: single-venue candidates.', (i) => both(venueBy[i.key], 'single')],
-      ['cluster', 'Cluster pile', 'You both said 1–3 events: these get combined into clusters.', (i) => both(venueBy[i.key], 'cluster')],
+      ['single', enabled ? 'All-in-one' : 'Both yes', enabled ? `You both said ${span(split + 1, max)} events: single-venue candidates.` : 'You both said yes.', (i) => both(venueBy[i.key], 'single')],
+      enabled && ['cluster', 'Cluster pile', `You both said ${span(1, Math.min(split, max))} events: these get combined into clusters.`, (i) => both(venueBy[i.key], 'cluster')],
       ['mismatch', 'Mismatched', 'You put these in different categories.', (i) => D.mismatches.includes(venueBy[i.key])],
       ['mine', 'My picks', 'Everything you’d hold at least one event at.', (i) => ev(me, venueBy[i.key]) > 0],
       ['theirs', `${their}’s picks`, `Everything ${their} would hold at least one event at (that you have rated too).`, (i) => ev(me, venueBy[i.key]) != null && ev(o, venueBy[i.key]) > 0],
-      ['orphans', 'No cluster nearby', 'In the 1–3 pile, but nothing else you’re considering is within walking distance (or it has no known location).', (i) => D.clusters.length > 0 && both(venueBy[i.key], 'cluster') && !clustered.has(i.key)],
+      enabled && ['orphans', 'No cluster nearby', 'In the cluster pile, but nothing else you’re considering is within walking distance (or it has no known location).', (i) => D.clusters.length > 0 && both(venueBy[i.key], 'cluster') && !clustered.has(i.key)],
       ['no', 'Rejected', 'You said no. Tap to change your mind.', (i) => ev(me, venueBy[i.key]) === 0],
-    ],
+    ].filter(Boolean),
   };
 }
 
@@ -83,7 +86,9 @@ defineKind('venue', {
   vote: eventsOf,
   label: eventsLabel,
   card: (v) => ({ photos: v.photos, pill: lodgingPill(v), title: v.name, lines: ['📍 ' + placeLine(v)], flags: [mismatchFlag(v), regionFlag(v)].filter(Boolean) }),
-  yesStamp: 'CONSIDER',
+  get yesStamp() {
+    return settings.clusters.enabled ? 'CONSIDER' : 'YES';
+  },
   heading: (v, spec) => ({ title: spec.title, sub: '📍 ' + placeLine(v) }),
   detail: venueDetail,
   listLine: (v) => `${placeLine(v)} · ${fmt(v.score)}`,
