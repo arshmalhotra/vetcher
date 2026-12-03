@@ -73,6 +73,11 @@ around: for example, changing `clusters.maxEventsPerVenue` re-sorts venues you'v
 | `regions.eliminateWhen` | `"both"` | `"both"`: a region is dropped only when you both pass. `"either"`: as soon as one of you passes. |
 | `venues.order` | `"shuffled"` | `"shuffled"`: each of you gets your own random order (the same every time you open it). `"score"`: best-scored venues first, the same for both. |
 | `venues.reviewMismatches` | `true` | `false` skips the review of venues you rated differently. They still show in Lists under Mismatched. |
+| `family.ratingAspects` | Visuals, Location, Event spaces | What family members rate shared venues on, 1–5 each: a list of `{ "category", "description" }`, where the description says what a 1 and a 5 mean. See [Family portal](#family-portal-and-demo). |
+| `basePath` | `""` | Where the app is served: `""` for the root, or a path like `"/vetcher"` when it runs inside another site. |
+| `auth.mode` | `"names"` | `"names"`: two accounts, sign in by typing your name. `"token"`: the wedding website's signed login cookie decides who you are (see [Family portal](#family-portal-and-demo)). |
+| `auth.loginUrl` | `"/login"` | With token login: where to send people who aren't signed in (a `return` link is added). |
+| `auth.couple.a`, `auth.couple.b` | `null` | With token login: the two guest UUIDs that own voter accounts `a` and `b`. |
 
 `PORT` and `SAVE` stay environment variables, since they depend on where the app runs rather than how it behaves.
 
@@ -92,6 +97,8 @@ around: for example, changing `clusters.maxEventsPerVenue` re-sorts venues you'v
 | `muse/` | Hand-picked photo links (`photos.json`) and links reviewed and rejected (`rejected-photos.json`), both read by `npm run photos`. |
 | `private/` | Git-ignored. Local-only files: coordinates and travel times you keep to yourself (`geocodes.local.json`, `travel.local.json`, read by the server only) and extra search engines for the photo script (`search-engines.mjs`). |
 | `data/votes.json` | Accounts and both people's votes. Only written in real mode. Delete it to start over. |
+| `data/family.json` | What you shared with family and their ratings (token login only). Only written in real mode. |
+| `docs/login-handoff.md` | How the wedding website tells Vetcher who is signed in. |
 | `server.js`, `lib/` | The server and the data loading it shares with the scripts. |
 | `public/` | The web app (see below). |
 | `scripts/` | Geocoding, travel times and the photo pipeline. |
@@ -114,14 +121,46 @@ imports.
 
 | Path | What's in it |
 | --- | --- |
-| `app.js` | The shell: loads the data, draws the header and the current screen, keyboard shortcuts. |
+| `app.js` | The shell: loads the data, draws the header and the current screen, keyboard shortcuts. Also runs `/demo/`. |
+| `family.js`, `family.html` | The family portal (`/family/`): the shared list, one item's page and the rating form. |
 | `core/` | No DOM beyond the `h()` helper. `store.js` holds the shared state (read the live exports, change it with the setters), `votes.js` reads and casts votes, `progress.js` works out each person's stage and what's left, `clusters.js` and `geo.js` build clusters and walking/driving times, `kinds.js` is the registry the three views fill in, `api.js` talks to the server, `ui.js` is the render loop. |
-| `components/` | Reusable pieces: `card.js` (photo card), `swipe-deck.js` (drag to vote), `rating.js` (the events prompt), `detail-sheet.js` and `detail-parts.js` (the details sheet), `list-view.js` (tabbed lists), `stepper.js`, `map.js`. |
-| `views/` | `regions.js`, `venues.js` and `clusters.js` each register one kind of item: its card, details, list line and list tabs. `sign-in.js`, `swipe.js` and `lists.js` are the screens. |
+| `components/` | Reusable pieces: `card.js` (photo card), `swipe-deck.js` (drag to vote), `rating.js` (the events prompt), `detail-sheet.js` and `detail-parts.js` (the details sheet), `list-view.js` (tabbed lists), `stepper.js`, `map.js`, `share.js` (share with family) and `feedback.js` (what the family thinks). |
+| `views/` | `regions.js`, `venues.js` and `clusters.js` each register one kind of item: its card, details, list line and list tabs. `sign-in.js`, `swipe.js`, `lists.js` and `region-picker.js` (regions as a checklist) are the screens. |
 | `css/` | One stylesheet per screen or component, loaded in order from `index.html`. |
 
 To add something new to vote on, write a view that calls `defineKind()` (see the comment at the top of
 `core/kinds.js`) and give it a stage in `core/progress.js`.
+
+## Family portal and demo
+
+Inside the wedding website, Vetcher also lets both families weigh in on your shortlist. This needs token login
+(`auth.mode: "token"`): the wedding site signs people in and Vetcher reads who they are from its cookie, as
+described in [docs/login-handoff.md](docs/login-handoff.md). Access is by tags on each guest:
+
+| Page | Tag | What it is |
+| --- | --- | --- |
+| `/` (or `basePath/`) | `vetcher-admin` | The full app for the two of you, plus sharing and the family's ratings. |
+| `family/` | `vetcher-family` | The family portal. |
+| `demo/` | either | The full app with every venue, nothing saved. |
+
+- **Sharing:** venue and cluster details get a **Share with family** button, the All-in-one tab gets **Share all**, and
+  Lists gets a **Shared with family** tab. A shared cluster is rated as a whole.
+- **The family portal** lists what you shared, grouped by region. Each family member rates each item 1–5 on
+  `family.ratingAspects` and can add notes, and can come back and change them. They only ever see their own.
+- **What the family thinks:** shared items' details show the average per aspect and each person's scores and notes;
+  list rows show how many rated and the average.
+- **The demo:** you play one partner and the app plays the other, filling in their side of each stage as soon as you
+  finish yours. A button fills in the rest of a stage at random. Nothing is saved, and it never sees your votes.
+
+Running it with token login:
+
+```sh
+SESSION_SECRET=... SAVE=1 npm start     # the secret shared with the wedding site
+```
+
+To try it without the wedding site, set `auth.mode` to `"token"` in `settings.local.json` and start with
+`DEV_LOGIN=1 npm start`. Unsigned requests then go to a stand-in login page at `dev-login`, where you can be either
+of the couple, a family member or a generic guest. Never turn `DEV_LOGIN` on when the site is deployed.
 
 ## After changing venues.json
 
