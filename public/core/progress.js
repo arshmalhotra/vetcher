@@ -1,0 +1,65 @@
+// Where each person is in the three stages, what's left for them, and what they're waiting on.
+import { regions, venues, state, history } from './store.js';
+import { TEST_KEY } from './api.js';
+import { plural } from './format.js';
+import { render } from './ui.js';
+import { otherOf, nameOf, regionVote, venueVote, eventsOf, clusterVote, category, regionStatus } from './votes.js';
+import { computeClusters } from './clusters.js';
+
+// A stable pseudo-random number per venue, used to shuffle the venue deck. Change SHUFFLE_SEED to reshuffle.
+const SHUFFLE_SEED = 'venue-tinder-1';
+export function shuffleRank(key) {
+  let h = 2166136261;
+  for (const ch of SHUFFLE_SEED + key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+
+// Where `who` is in the process and what is left for them to do.
+export function derive(who) {
+  const o = otherOf(who);
+  const d = { who };
+  d.regionsLeft = regions.filter((r) => !regionVote(who, r.key));
+  d.partnerRegionsLeft = regions.filter((r) => !regionVote(o, r.key)).length;
+  const rank = { both: 0, mine: 1, theirs: 2 };
+  d.active = venues
+    .filter((v) => regionStatus(v.regionKey, who) in rank)
+    // Regions you both liked first, then yours, then your partner's; shuffled within each group. The shuffle is
+    // fixed per venue (not re-rolled on every refresh), so the deck doesn't jump around between sessions.
+    .sort((x, y) => rank[regionStatus(x.regionKey, who)] - rank[regionStatus(y.regionKey, who)] || shuffleRank(x.key) - shuffleRank(y.key));
+  d.venuesLeft = d.active.filter((v) => !venueVote(who, v.key));
+  d.partnerVenuesLeft = d.active.filter((v) => !venueVote(o, v.key)).length;
+  const mismatched = (v) => eventsOf(who, v.key) != null && eventsOf(o, v.key) != null && category(eventsOf(who, v.key)) !== category(eventsOf(o, v.key));
+  d.mismatches = d.active.filter(mismatched);
+  d.reviewLeft = d.mismatches.filter((v) => !venueVote(who, v.key).reviewed);
+  d.partnerReviewLeft = d.mismatches.filter((v) => !venueVote(o, v.key).reviewed).length;
+  const venuesSettled = !d.regionsLeft.length && !d.partnerRegionsLeft && !d.venuesLeft.length && !d.partnerVenuesLeft && !d.reviewLeft.length && !d.partnerReviewLeft;
+  d.clusters = venuesSettled ? computeClusters(d.active) : [];
+  d.clustersLeft = d.clusters.filter((c) => !clusterVote(who, c.key));
+
+  const step = (stage, items, done, total) => ({ stage, waiting: false, items, done, total });
+  const wait = (stage, text) => ({ stage, waiting: true, text, items: [] });
+  if (d.regionsLeft.length) d.now = step('regions', d.regionsLeft.map((r) => ({ kind: 'region', key: r.key })), regions.length - d.regionsLeft.length, regions.length);
+  else if (d.partnerRegionsLeft) d.now = wait('regions', `${nameOf(o)} still has ${plural(d.partnerRegionsLeft, 'region')} to go. Venues open up once you have both finished regions.`);
+  else if (d.venuesLeft.length) d.now = step('venues', d.venuesLeft.map((v) => ({ kind: 'venue', key: v.key })), d.active.length - d.venuesLeft.length, d.active.length);
+  else if (d.partnerVenuesLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerVenuesLeft, 'venue')} to rate. After that you'll each review any venues you rated differently.`);
+  else if (d.reviewLeft.length) d.now = { ...step('venues', d.reviewLeft.map((v) => ({ kind: 'venue', key: v.key })), d.mismatches.length - d.reviewLeft.length, d.mismatches.length), review: true };
+  else if (d.partnerReviewLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerReviewLeft, 'mismatch', 'es')} to review. Clusters are built once that's done.`);
+  else if (d.clustersLeft.length) d.now = step('clusters', d.clustersLeft.map((c) => ({ kind: 'cluster', key: c.key })), d.clusters.length - d.clustersLeft.length, d.clusters.length);
+  else d.now = { stage: 'done', waiting: false, items: [] };
+  return d;
+}
+
+// Test mode only: random answers for whatever stage `who` is on, so the later stages can be tried quickly.
+export function randomFill(who) {
+  const d = derive(who);
+  const pick = (...weighted) => { let r = Math.random(); for (const [p, v] of weighted) if ((r -= p) < 0) return v; return weighted.at(-1)[1]; };
+  for (const item of d.now.items) {
+    if (item.kind === 'region') state.regions[who][item.key] = pick([0.6, 'yes'], [0.4, 'no']);
+    else if (item.kind === 'cluster') state.clusters[who][item.key] = pick([0.5, 'yes'], [0.5, 'no']);
+    else if (d.now.review) state.venues[who][item.key].reviewed = true;
+    else state.venues[who][item.key] = { events: pick([0.35, 0], [0.15, 1], [0.15, 2], [0.15, 3], [0.1, 4], [0.1, 5]), reviewed: false };
+  }
+  sessionStorage.setItem(TEST_KEY, JSON.stringify(state));
+  history.length = 0;
+  render();
+}

@@ -11,159 +11,21 @@ import { h } from './core/dom.js';
 import { has, avg, fmt, plural } from './core/format.js';
 import { api, save, refreshState, storage, TEST_KEY } from './core/api.js';
 import { render, setRenderer, go } from './core/ui.js';
+import { otherOf, other, nameOf, regionVote, venueVote, eventsOf, clusterVote, category, eventsLabel, yesNoLabel, voteClass, regionStatus, castVote, undo } from './core/votes.js';
+import { km, walkText, nearestAirport } from './core/geo.js';
+import { clusterPhotos } from './core/clusters.js';
+import { derive, randomFill } from './core/progress.js';
 import {
   STAGES, STAGE_TITLE, venues, regions, airports, walks, venueBy, regionBy, state, me, saving, D, nav, history,
   setData, setState, setSignedIn, setSaving, setDerived,
 } from './core/store.js';
 
 const app = document.getElementById('app');
-const WALK_MIN = 10; // longest walk, in minutes of real walking route, for two venues to share a cluster
-const WALK_KM = 0.65; // fallback when no walking route is on file: straight-line distance treated as walkable
-const MINOR_AIRPORTS = ['STS', 'SAF', 'MRY', 'CHO', 'FLG', 'SWF', 'HPN', 'ISP', 'TVC', 'YTZ', 'ELM'];
 let detailEl = null, modalEl = null, topCard = null;
-
-// ---------- helpers ----------
-const otherOf = (who) => (who === 'a' ? 'b' : 'a');
-const other = () => otherOf(me);
-const nameOf = (who) => state.voters[who] || 'Your partner';
-function km(a, b) {
-  const rad = Math.PI / 180, dLat = (b[0] - a[0]) * rad, dLng = (b[1] - a[1]) * rad;
-  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLng / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(x));
-}
-// Walking time between two venues: the routed time from travel.json when there is one, otherwise an
-// estimate from straight-line distance (1.3x for real streets, 80 m per minute).
-function walkBetween(a, b) {
-  const routed = walks[[a.key, b.key].sort().join('|')];
-  const d = km([a.lat, a.lng], [b.lat, b.lng]);
-  if (routed != null) return { min: routed, real: true, ok: routed <= WALK_MIN };
-  return { min: Math.max(1, Math.round((d * 1.3) / 0.08)), real: false, ok: d <= WALK_KM };
-}
-const walkText = (w) => `${w.real ? '' : '~'}${w.min} min walk`;
-
-// ---------- votes ----------
-const regionVote = (who, key) => state.regions[who]?.[key] ?? null; // 'yes' | 'no'
-const venueVote = (who, key) => state.venues[who]?.[key] ?? null; // { events, reviewed }
-const eventsOf = (who, key) => venueVote(who, key)?.events ?? null;
-const clusterVote = (who, key) => state.clusters[who]?.[key] ?? null; // 'yes' | 'no'
-const category = (events) => (events == null ? null : events === 0 ? 'no' : events <= 3 ? 'cluster' : 'single');
-const eventsLabel = (events) => (events == null ? 'not rated' : events === 0 ? 'Rejected' : plural(events, 'event'));
-const yesNoLabel = (v) => (v === 'yes' ? 'Yes' : v === 'no' ? 'No' : 'not voted');
-const voteClass = (v) => (v == null ? '' : v === 'yes' || v > 0 ? 'yes' : 'no');
-
-// 'both' | 'mine' | 'theirs' (liked by one or both), 'out' (both passed), 'pending' (someone hasn't voted)
-function regionStatus(key, who = me) {
-  const m = regionVote(who, key), t = regionVote(otherOf(who), key);
-  if (!m || !t) return 'pending';
-  if (m === 'yes' && t === 'yes') return 'both';
-  return m === 'yes' ? 'mine' : t === 'yes' ? 'theirs' : 'out';
-}
-
-// Clusters: every considered venue that has rooms and is in someone's 1-3 pile acts as a hub, joined by every
-// other considered venue within walking distance. A + B and B + A are deliberately both produced.
-function computeClusters(active) {
-  const considered = active.filter((v) => eventsOf('a', v.key) > 0 && eventsOf('b', v.key) > 0 && v.lat != null);
-  const clusters = [];
-  for (const hub of considered) {
-    const inClusterPile = ['a', 'b'].some((w) => category(eventsOf(w, hub.key)) === 'cluster');
-    if (!hub.hasLodging || !inClusterPile) continue;
-    const members = considered
-      .filter((v) => v !== hub)
-      .map((v) => ({ venue: v, walk: walkBetween(hub, v) }))
-      .filter((m) => m.walk.ok)
-      .sort((x, y) => x.walk.min - y.walk.min);
-    if (!members.length) continue;
-    clusters.push({ key: [hub.key, ...members.map((m) => m.venue.key).sort()].join('+'), hub, members, region: regionBy[hub.regionKey] });
-  }
-  return clusters;
-}
-
-// A stable pseudo-random number per venue, used to shuffle the venue deck. Change SHUFFLE_SEED to reshuffle.
-const SHUFFLE_SEED = 'venue-tinder-1';
-function shuffleRank(key) {
-  let h = 2166136261;
-  for (const ch of SHUFFLE_SEED + key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  return h >>> 0;
-}
-
-// Where `who` is in the process and what is left for them to do.
-function derive(who) {
-  const o = otherOf(who);
-  const d = { who };
-  d.regionsLeft = regions.filter((r) => !regionVote(who, r.key));
-  d.partnerRegionsLeft = regions.filter((r) => !regionVote(o, r.key)).length;
-  const rank = { both: 0, mine: 1, theirs: 2 };
-  d.active = venues
-    .filter((v) => regionStatus(v.regionKey, who) in rank)
-    // Regions you both liked first, then yours, then your partner's; shuffled within each group. The shuffle is
-    // fixed per venue (not re-rolled on every refresh), so the deck doesn't jump around between sessions.
-    .sort((x, y) => rank[regionStatus(x.regionKey, who)] - rank[regionStatus(y.regionKey, who)] || shuffleRank(x.key) - shuffleRank(y.key));
-  d.venuesLeft = d.active.filter((v) => !venueVote(who, v.key));
-  d.partnerVenuesLeft = d.active.filter((v) => !venueVote(o, v.key)).length;
-  const mismatched = (v) => eventsOf(who, v.key) != null && eventsOf(o, v.key) != null && category(eventsOf(who, v.key)) !== category(eventsOf(o, v.key));
-  d.mismatches = d.active.filter(mismatched);
-  d.reviewLeft = d.mismatches.filter((v) => !venueVote(who, v.key).reviewed);
-  d.partnerReviewLeft = d.mismatches.filter((v) => !venueVote(o, v.key).reviewed).length;
-  const venuesSettled = !d.regionsLeft.length && !d.partnerRegionsLeft && !d.venuesLeft.length && !d.partnerVenuesLeft && !d.reviewLeft.length && !d.partnerReviewLeft;
-  d.clusters = venuesSettled ? computeClusters(d.active) : [];
-  d.clustersLeft = d.clusters.filter((c) => !clusterVote(who, c.key));
-
-  const step = (stage, items, done, total) => ({ stage, waiting: false, items, done, total });
-  const wait = (stage, text) => ({ stage, waiting: true, text, items: [] });
-  if (d.regionsLeft.length) d.now = step('regions', d.regionsLeft.map((r) => ({ kind: 'region', key: r.key })), regions.length - d.regionsLeft.length, regions.length);
-  else if (d.partnerRegionsLeft) d.now = wait('regions', `${nameOf(o)} still has ${plural(d.partnerRegionsLeft, 'region')} to go. Venues open up once you have both finished regions.`);
-  else if (d.venuesLeft.length) d.now = step('venues', d.venuesLeft.map((v) => ({ kind: 'venue', key: v.key })), d.active.length - d.venuesLeft.length, d.active.length);
-  else if (d.partnerVenuesLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerVenuesLeft, 'venue')} to rate. After that you'll each review any venues you rated differently.`);
-  else if (d.reviewLeft.length) d.now = { ...step('venues', d.reviewLeft.map((v) => ({ kind: 'venue', key: v.key })), d.mismatches.length - d.reviewLeft.length, d.mismatches.length), review: true };
-  else if (d.partnerReviewLeft) d.now = wait('venues', `${nameOf(o)} still has ${plural(d.partnerReviewLeft, 'mismatch', 'es')} to review. Clusters are built once that's done.`);
-  else if (d.clustersLeft.length) d.now = step('clusters', d.clustersLeft.map((c) => ({ kind: 'cluster', key: c.key })), d.clusters.length - d.clustersLeft.length, d.clusters.length);
-  else d.now = { stage: 'done', waiting: false, items: [] };
-  return d;
-}
-
-async function castVote(stage, key, value, record = true) {
-  const prev = state[stage][me][key] ?? null;
-  if (stage === 'venues' && value) {
-    // Re-rating a venue your partner has already rated means you've seen their answer: that counts as the review.
-    value = { events: value.events, reviewed: value.reviewed ?? (prev != null && eventsOf(other(), key) != null) };
-  }
-  if (record) history.push({ stage, key, prev });
-  if (value === null) delete state[stage][me][key];
-  else state[stage][me][key] = value;
-  try {
-    setState(await save('/api/vote', { voter: me, stage, key, value }));
-  } catch (err) {
-    alert('Could not save that: ' + err.message);
-  }
-}
-async function undo() {
-  const last = history.pop();
-  if (!last) return;
-  await castVote(last.stage, last.key, last.prev, false);
-  render();
-}
 
 // ---------- item lookups shared by cards, details and lists ----------
 const clusterByKey = (key) => D.clusters.find((c) => c.key === key);
 const getItem = ({ kind, key }) => (kind === 'region' ? regionBy[key] : kind === 'venue' ? venueBy[key] : clusterByKey(key));
-function nearestAirport(v) {
-  const region = regionBy[v.regionKey];
-  let codes = (region.airports || []).filter((c) => airports[c]);
-  if (codes.some((c) => !MINOR_AIRPORTS.includes(c))) codes = codes.filter((c) => !MINOR_AIRPORTS.includes(c));
-  if (!codes.length) return null;
-  if (v.drive) return { code: v.drive.airport, name: airports[v.drive.airport]?.[0], minutes: v.drive.min, miles: Math.round(v.drive.km * 0.621), real: true };
-  if (v.lat == null) return { code: codes[0], name: airports[codes[0]][0] };
-  const best = codes.map((code) => ({ code, name: airports[code][0], km: km([v.lat, v.lng], [airports[code][1], airports[code][2]]) })).sort((x, y) => x.km - y.km)[0];
-  const road = best.km * 1.35, speed = road < 25 ? 40 : road < 90 ? 65 : 85;
-  return { ...best, miles: Math.round(best.km * 0.621), minutes: Math.max(10, Math.round(((road / speed) * 60) / 5) * 5) };
-}
-function clusterPhotos(c) {
-  // Hub first, then round-robin through the other venues, labelled so you know whose space you're looking at.
-  const sets = [c.hub, ...c.members.map((m) => m.venue)].map((v) => v.photos.map((p) => ({ ...p, label: v.name })));
-  const out = [];
-  for (let i = 0; out.length < 10 && sets.some((s) => s[i]); i++) for (const s of sets) if (s[i] && out.length < 10) out.push(s[i]);
-  return out;
-}
 const lodgingPill = (v) => (v.hasLodging ? `Hotel · ${v.rooms} rooms` : v.hasLodging === false ? 'Event venue · no rooms' : 'Venue');
 const placeLine = (v) => [v.city, v.region].filter(Boolean).join(' · ');
 function regionFlag(v) {
@@ -371,21 +233,6 @@ function swipeView() {
       h('div', { class: 'spacer' })
     )
   );
-}
-
-// Test mode only: random answers for whatever stage `who` is on, so the later stages can be tried quickly.
-function randomFill(who) {
-  const d = derive(who);
-  const pick = (...weighted) => { let r = Math.random(); for (const [p, v] of weighted) if ((r -= p) < 0) return v; return weighted.at(-1)[1]; };
-  for (const item of d.now.items) {
-    if (item.kind === 'region') state.regions[who][item.key] = pick([0.6, 'yes'], [0.4, 'no']);
-    else if (item.kind === 'cluster') state.clusters[who][item.key] = pick([0.5, 'yes'], [0.5, 'no']);
-    else if (d.now.review) state.venues[who][item.key].reviewed = true;
-    else state.venues[who][item.key] = { events: pick([0.35, 0], [0.15, 1], [0.15, 2], [0.15, 3], [0.1, 4], [0.1, 5]), reviewed: false };
-  }
-  sessionStorage.setItem(TEST_KEY, JSON.stringify(state));
-  history.length = 0;
-  render();
 }
 
 // ---------- lists ----------
