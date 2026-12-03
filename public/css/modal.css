@@ -1,0 +1,12 @@
+/* The "how many events?" prompt. */
+
+.modal-wrap { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.55); display: grid; place-items: end center; }
+.modal { width: min(520px, 100%); background: var(--bg); border-radius: 22px 22px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 14px; text-align: center; animation: rise 0.2s ease; }
+.modal h3 { font-size: 19px; }
+.modal p { color: var(--muted); font-size: 14px; margin-top: -8px; }
+.num-group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 8px; }
+.num-group small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.nums { display: flex; gap: 10px; justify-content: center; }
+.num { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--yes); color: var(--yes); font-size: 22px; font-weight: 750; }
+.num.on, .num:active { background: var(--yes); color: #fff; }
+@media (min-width: 560px) { .modal-wrap { place-items: center; } .modal { border-radius: 22px; } }

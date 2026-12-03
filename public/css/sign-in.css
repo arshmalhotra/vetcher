@@ -1,0 +1,9 @@
+/* Sign-in screen. */
+
+.setup { flex: 1; display: grid; place-content: center; gap: 16px; padding: 28px; text-align: center; }
+.setup h1 { font-size: 30px; }
+.setup p { color: var(--muted); line-height: 1.45; }
+.setup input {
+  width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-size: 16px;
+}

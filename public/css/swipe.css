@@ -1,0 +1,29 @@
+/* Swipe screen: deck, stage stepper, progress and vote buttons. */
+
+.deck-view { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 12px; }
+.deck { flex: 1; min-height: 0; position: relative; }
+.progress { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 0; }
+.actions { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); }
+.act {
+  width: 62px; height: 62px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 26px; font-weight: 700; box-shadow: 0 4px 12px rgba(60, 40, 20, 0.1);
+  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.act:active { transform: scale(0.9); }
+.act.no { color: var(--no); }
+.act.yes { color: var(--yes); }
+.act.undo { color: var(--muted); width: 40px; height: 40px; font-size: 17px; }
+.act.undo:disabled { opacity: 0.35; }
+.act.on.no { background: var(--no); color: #fff; }
+.act.on.yes { background: var(--yes); color: #fff; }
+.spacer { width: 40px; }
+.stepper { display: flex; gap: 6px; padding: 0 4px 8px; flex: none; }
+.stepper > * { flex: 1; text-align: center; font-size: 12px; font-weight: 700; padding: 6px 4px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line); background: transparent; }
+.stepper .on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stepper .done { color: var(--yes); border-color: var(--yes); }
+.stepper.pick { padding: 0 16px 10px; }
+.stepper.pick .on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.review-note { font-size: 13px; line-height: 1.35; color: var(--maybe); padding: 0 4px 8px; text-align: center; flex: none; }
+.test-fill { font-size: 12px; font-weight: 600; color: var(--maybe); text-decoration: underline; padding: 4px; }
+.empty p { font-size: 13px; }
+.act.yes.on { font-size: 24px; }
