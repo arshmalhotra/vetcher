@@ -20,6 +20,9 @@ export let saving = false;
 export let D = null;
 // settings.json (+ settings.local.json), as sent by the server. See "Settings" in the README.
 export let settings = {};
+// Who the server says you are: { mode: 'names' | 'token', name, tags, voter }. With token login (inside the
+// wedding website) `voter` is your account, and there's no sign-in screen.
+export let who = { mode: 'names' };
 // Which screen is showing, and which stage and tab the Lists screen is on.
 export const nav = { view: 'swipe', listStage: 'regions', listTab: {} };
 // For undo: [{ stage, key, prev }]
@@ -34,6 +37,7 @@ export const setState = (next) => (state = next);
 export const setSignedIn = (who) => (me = who);
 export const setSaving = (on) => (saving = on);
 export const setDerived = (d) => (D = d);
+export const setWho = (w) => (who = w);
 export function setSettings(s) {
   settings = s;
   STAGES = ['regions', 'venues', ...(s.clusters.enabled ? ['clusters'] : [])];

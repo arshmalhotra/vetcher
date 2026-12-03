@@ -13,9 +13,9 @@
 //   views/       the screens (sign in, swipe, lists) and the three kinds of item (regions, venues, clusters)
 
 import { h } from './core/dom.js';
-import { api, storage, TEST_KEY } from './core/api.js';
+import { api, save, storage, TEST_KEY } from './core/api.js';
 import { render, setRenderer, go } from './core/ui.js';
-import { state, me, saving, D, nav, setData, setState, setSignedIn, setSaving, setDerived, setSettings } from './core/store.js';
+import { state, me, saving, D, nav, who, setData, setState, setSignedIn, setSaving, setDerived, setSettings, setWho } from './core/store.js';
 import { undo } from './core/votes.js';
 import { derive } from './core/progress.js';
 import { modalOpen, modalKey } from './components/rating.js';
@@ -31,6 +31,10 @@ import { listsView } from './views/lists.js';
 const app = document.getElementById('app');
 
 function renderApp() {
+  if (who.mode === 'token' && !who.voter) {
+    app.replaceChildren(h('div', { class: 'setup' }, h('h1', {}, 'Almost there'), h('p', {}, `You're signed in as ${who.name}, but your guest ID isn't linked to one of the two voter accounts yet (settings auth.couple).`)));
+    return;
+  }
   if (!me || !state.voters[me]) {
     app.replaceChildren(signInView());
     app.querySelector('input')?.focus();
@@ -41,7 +45,10 @@ function renderApp() {
     h(
       'header',
       { class: 'top' },
-      h('button', { class: 'who', title: 'Sign out', onclick: () => { if (confirm(`Sign out of ${state.voters[me]}’s account?`)) setMe(null); } }, h('span', { class: 'avatar' }, state.voters[me][0].toUpperCase()), state.voters[me]),
+      // With token login, signing out happens on the wedding site, so your name is just a label.
+      who.mode === 'token'
+        ? h('span', { class: 'who' }, h('span', { class: 'avatar' }, state.voters[me][0].toUpperCase()), state.voters[me])
+        : h('button', { class: 'who', title: 'Sign out', onclick: () => { if (confirm(`Sign out of ${state.voters[me]}’s account?`)) setMe(null); } }, h('span', { class: 'avatar' }, state.voters[me][0].toUpperCase()), state.voters[me]),
       h('nav', { class: 'tabs' }, h('button', { class: nav.view === 'swipe' ? 'on' : '', onclick: () => go('swipe') }, 'Swipe'), h('button', { class: nav.view === 'lists' ? 'on' : '', onclick: () => go('lists') }, 'Lists'))
     ),
     saving ? null : h('div', { class: 'test-banner' }, 'Test mode · nothing is saved'),
@@ -83,9 +90,16 @@ setInterval(async () => {
       const session = JSON.parse(sessionStorage.getItem(TEST_KEY) || 'null');
       if (session) setState(session);
     }
-    const fromLink = new URLSearchParams(location.search).get('me');
-    // (venueTinder.me is where this was remembered before the app was renamed.)
-    setSignedIn(['a', 'b'].includes(fromLink) ? fromLink : storage().getItem('vetcher.me') ?? storage().getItem('venueTinder.me'));
+    setWho(config.who);
+    if (who.mode === 'token') {
+      // The wedding site already told the server who you are. Name your account after you the first time.
+      setSignedIn(who.voter);
+      if (who.voter && !state.voters[who.voter]) setState(await save('/api/voters', { [who.voter]: who.name }));
+    } else {
+      const fromLink = new URLSearchParams(location.search).get('me');
+      // (venueTinder.me is where this was remembered before the app was renamed.)
+      setSignedIn(['a', 'b'].includes(fromLink) ? fromLink : storage().getItem('vetcher.me') ?? storage().getItem('venueTinder.me'));
+    }
     setRenderer(renderApp);
     render();
   } catch (err) {

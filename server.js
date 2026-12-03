@@ -9,6 +9,8 @@ import path from 'node:path';
 import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { loadVenues, loadRegions, loadGeocodes, loadAirports, loadTravel, loadRates, ROOT, PHOTOS_DIR, MANIFEST_FILE, VENUES_FILE, REGIONS_FILE, FIXES_FILE, GEOCODES_FILE, TRAVEL_FILE, RATES_FILE, LOCAL_GEOCODES_FILE, LOCAL_TRAVEL_FILE } from './lib/venues.mjs';
 import { loadSettings, SETTINGS_FILE, LOCAL_SETTINGS_FILE } from './lib/settings.mjs';
+import { verifyToken, signToken, readCookie, sessionCookie } from './lib/auth.mjs';
+import { randomBytes } from 'node:crypto';
 
 const PORT = +(process.env.PORT || 4321);
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -18,6 +20,71 @@ const VOTES_FILE = path.join(DATA_DIR, 'votes.json');
 // While it is off the server stores nothing and every browser tab keeps its own throwaway session.
 const SAVING = process.env.SAVE === '1';
 const VOTERS = ['a', 'b'];
+
+// ---------- who is signing in ----------
+// settings auth.mode "names": the original two-account sign-in (type your name), everything open.
+// auth.mode "token": the wedding site's signed `session` cookie decides who you are and what you can open
+// (docs/login-handoff.md). DEV_LOGIN=1 adds a stand-in login page for testing; never enable it when deployed.
+const DEV_LOGIN = process.env.DEV_LOGIN === '1';
+const SECRET = process.env.SESSION_SECRET || (DEV_LOGIN ? randomBytes(32).toString('hex') : '');
+const DEV_GUESTS = {
+  a: { sub: '00000000-0000-4000-8000-00000000000a', name: 'Couple A', tags: ['vetcher-admin'] },
+  b: { sub: '00000000-0000-4000-8000-00000000000b', name: 'Couple B', tags: ['vetcher-admin'] },
+  mom: { sub: '00000000-0000-4000-8000-0000000000f1', name: 'Test Mom', tags: ['vetcher-family'] },
+  dad: { sub: '00000000-0000-4000-8000-0000000000f2', name: 'Test Dad', tags: ['vetcher-family'] },
+  guest: { name: 'Guest', tags: [] },
+};
+const ADMIN = 'vetcher-admin', FAMILY = 'vetcher-family';
+
+// The couple's guest UUIDs, mapped to voters a and b (settings auth.couple; the dev guests when testing).
+function coupleIds(settings) {
+  const c = settings.auth.couple;
+  return { a: c.a || (DEV_LOGIN ? DEV_GUESTS.a.sub : null), b: c.b || (DEV_LOGIN ? DEV_GUESTS.b.sub : null) };
+}
+
+// { mode, sub, name, tags, voter } for whoever sent the request, or null when nobody valid is signed in.
+function identify(req, settings) {
+  if (settings.auth.mode === 'names') return { mode: 'names', sub: null, name: null, tags: [ADMIN, FAMILY], voter: null };
+  const t = verifyToken(readCookie(req, 'session'), SECRET);
+  if (!t) return null;
+  const c = coupleIds(settings);
+  const voter = !t.sub ? null : t.sub === c.a ? 'a' : t.sub === c.b ? 'b' : null;
+  return { mode: 'token', sub: t.sub || null, name: t.name || 'Guest', tags: t.tags, voter };
+}
+
+// Which tags open which paths (after basePath is stripped). The first match wins.
+const ANY = [ADMIN, FAMILY];
+const ACCESS = [
+  [/^\/(family(\/|$)|api\/family)/, [FAMILY]],
+  [/^\/demo(\/|$)/, ANY],
+  [/^\/(api\/(data|config)$|css\/|vendor\/|core\/|components\/|views\/|photos\/|[\w-]+\.js$)/, ANY],
+  [/.*/, [ADMIN]],
+];
+const needs = (p) => ACCESS.find(([re]) => re.test(p))[1];
+const loginUrl = (settings) => (DEV_LOGIN ? `${settings.basePath}/dev-login` : settings.auth.loginUrl);
+
+function notAvailable(res) {
+  res.writeHead(403, { 'content-type': MIME['.html'] }).end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not available</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;display:grid;place-content:center;min-height:90vh;text-align:center;color:#23201d;background:#faf6f1;padding:24px}a{color:#c2553f;font-weight:600}</style>
+<h1>Not available</h1><p>This page isn't available for your account.</p><p><a href="/">Back to the site</a></p>`);
+}
+
+// The stand-in login (DEV_LOGIN=1): pick a made-up guest and get the same cookie the wedding site would set.
+function devLogin(req, res, settings) {
+  const url = new URL(req.url, 'http://localhost');
+  const back = url.searchParams.get('return') || `${settings.basePath}/`;
+  const as = url.searchParams.get('as');
+  if (as === 'out') return res.writeHead(302, { 'set-cookie': sessionCookie('', 0), location: `${settings.basePath}/dev-login` }).end();
+  if (as && DEV_GUESTS[as]) {
+    const g = DEV_GUESTS[as], now = Math.floor(Date.now() / 1000);
+    const token = signToken({ ...(g.sub ? { sub: g.sub, guests: [g.sub] } : {}), name: g.name, tags: g.tags, iat: now, exp: now + 30 * 86400 }, SECRET);
+    return res.writeHead(302, { 'set-cookie': sessionCookie(token, 30 * 86400), location: back.startsWith('/') ? back : '/' }).end();
+  }
+  const links = Object.entries(DEV_GUESTS).map(([k, g]) => `<li><a href="?as=${k}&return=${encodeURIComponent(back)}">${g.name}</a> <small>${g.tags.join(', ') || 'no tags'}</small></li>`).join('');
+  res.writeHead(200, { 'content-type': MIME['.html'] }).end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Test login</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;max-width:420px;margin:40px auto;padding:0 16px}li{margin:10px 0}small{color:#888}</style>
+<h1>Test login</h1><p>Stand-in for the wedding site's login (DEV_LOGIN=1). Pick who to be:</p><ul>${links}</ul><p><a href="?as=out">Sign out</a></p>`);
+}
 
 // What a vote may look like in each of the three stages.
 const VALID = {
@@ -121,15 +188,26 @@ const server = http.createServer(async (req, res) => {
       p = p.slice(base.length);
     }
 
+    const settings = loadSettings();
+    if (DEV_LOGIN && settings.auth.mode === 'token' && p === '/dev-login') return devLogin(req, res, settings);
+    const me = identify(req, settings);
+    const isApi = p.startsWith('/api/');
+    if (!me) return isApi ? sendJson(res, 401, { error: 'Not signed in' }) : redirect(res, `${loginUrl(settings)}?return=${encodeURIComponent(req.url)}`);
+    if (!needs(p).some((t) => me.tags.includes(t))) return isApi ? sendJson(res, 403, { error: 'Not available for your account' }) : notAvailable(res);
+
     if (p === '/api/data' && req.method === 'GET') return sendJson(res, 200, getData());
-    if (p === '/api/config' && req.method === 'GET') return sendJson(res, 200, { saving: SAVING, settings: loadSettings() });
+    if (p === '/api/config' && req.method === 'GET') {
+      const { auth, ...shared } = settings; // the guest UUIDs stay on the server
+      return sendJson(res, 200, { saving: SAVING, settings: shared, who: { mode: me.mode, name: me.name, tags: me.tags, voter: me.voter } });
+    }
     if (p === '/api/state' && req.method === 'GET') return sendJson(res, 200, state);
     if (p.startsWith('/api/') && req.method === 'POST' && !SAVING) return sendJson(res, 403, { error: 'Saving is turned off' });
 
     if (p === '/api/voters' && req.method === 'POST') {
       const body = await readBody(req);
       // Accounts are claimed once; a name can't be overwritten from the sign-in screen.
-      for (const id of VOTERS) {
+      // With token login you can only name your own account.
+      for (const id of me.mode === 'token' ? [me.voter].filter(Boolean) : VOTERS) {
         if (typeof body[id] === 'string' && body[id].trim() && !state.voters[id]) state.voters[id] = body[id].trim().slice(0, 40);
       }
       saveState();
@@ -139,6 +217,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/vote' && req.method === 'POST') {
       const { voter, stage, key, value } = await readBody(req);
       if (!VOTERS.includes(voter) || !STAGES.includes(stage) || typeof key !== 'string' || !key) return sendJson(res, 400, { error: 'Bad vote' });
+      if (me.mode === 'token' && voter !== me.voter) return sendJson(res, 403, { error: 'You can only vote as yourself' });
       if (value === null) delete state[stage][voter][key];
       else if (VALID[stage](value)) state[stage][voter][key] = stage === 'venues' ? { events: value.events, reviewed: !!value.reviewed } : value;
       else return sendJson(res, 400, { error: 'Bad vote value' });
@@ -158,8 +237,10 @@ const server = http.createServer(async (req, res) => {
 // Check the settings and data once now, so a broken settings file stops the server with a clear message.
 // They're read again on every request that needs them, so edits apply on the next page load without a restart.
 try {
-  loadSettings();
+  const settings = loadSettings();
   getData();
+  if (settings.auth.mode === 'token' && !SECRET) throw new Error('settings auth.mode is "token" but SESSION_SECRET is not set (the secret shared with the wedding site).');
+  if (DEV_LOGIN && settings.auth.mode === 'token') console.log(`DEV_LOGIN is on: test login at ${settings.basePath}/dev-login (never enable this when deployed)`);
 } catch (err) {
   console.error(err.message);
   process.exit(1);

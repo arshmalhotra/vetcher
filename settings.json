@@ -34,5 +34,13 @@
         "description": "Whether the spaces suit the events: room for everyone, the right feel for each event, a backup if the weather turns. 1 = doesn't work, 5 = perfect."
       }
     ]
+  },
+  "auth": {
+    "mode": "names",
+    "loginUrl": "/login",
+    "couple": {
+      "a": null,
+      "b": null
+    }
   }
 }
