@@ -29,7 +29,7 @@ export function swipeView() {
   const now = D.now;
   const steps = stepper(now.stage === 'done' ? STAGES.length : STAGES.indexOf(now.stage));
   if (now.stage === 'done') {
-    return h('div', { class: 'deck-view' }, steps, emptyDeck(h('b', {}, 'That’s everything'), !settings.clusters.enabled ? 'You’ve both been through every region and venue.' : D.clusters.length ? 'You’ve both been through every region, venue and cluster.' : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
+    return h('div', { class: 'deck-view' }, steps, emptyDeck(h('b', {}, 'That’s everything'), D.clusters.length || !settings.clusters.enabled ? `You’ve both been through every ${[settings.regions.stage && 'region', 'venue', settings.clusters.enabled && 'cluster'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
   }
   if (now.waiting) {
     const partner = state.voters[other()];
