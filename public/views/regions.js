@@ -1,4 +1,5 @@
-// Regions: the first stage. Like or pass; a region is only eliminated when you both pass.
+// Regions: the first stage (unless turned off in settings). Like or pass; a region is eliminated when you both
+// pass, or when either of you does with regions.eliminateWhen "either".
 import { h } from '../core/dom.js';
 import { regions, venues, regionBy, me, settings } from '../core/store.js';
 import { has, avg, fmt, plural } from '../core/format.js';
@@ -59,7 +60,7 @@ function regionLists() {
       ['both', 'Both liked', 'You both want to look here. These venues come first.', (i) => regionStatus(i.key) === 'both'],
       ['mine', 'Only me', `You liked these, ${their} passed. Their venues are still in the deck, flagged.`, (i) => regionStatus(i.key) === 'mine'],
       ['theirs', `Only ${their}`, `${their} liked these, you passed. Their venues are still in the deck, flagged.`, (i) => regionStatus(i.key) === 'theirs'],
-      ['out', 'Eliminated', 'You both passed. Venues here are dropped.', (i) => regionStatus(i.key) === 'out'],
+      ['out', 'Eliminated', settings.regions.eliminateWhen === 'either' ? 'At least one of you passed. Venues here are dropped.' : 'You both passed. Venues here are dropped.', (i) => regionStatus(i.key) === 'out'],
       ['pending', 'Undecided', 'One of you hasn’t voted on these yet.', (i) => regionStatus(i.key) === 'pending' && regionVote(me, i.key)],
     ],
   };

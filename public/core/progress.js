@@ -18,8 +18,9 @@ export function shuffleRank(key) {
 export function derive(who) {
   const o = otherOf(who);
   const d = { who };
-  d.regionsLeft = regions.filter((r) => !regionVote(who, r.key));
-  d.partnerRegionsLeft = regions.filter((r) => !regionVote(o, r.key)).length;
+  const regionStage = settings.regions.stage;
+  d.regionsLeft = regionStage ? regions.filter((r) => !regionVote(who, r.key)) : [];
+  d.partnerRegionsLeft = regionStage ? regions.filter((r) => !regionVote(o, r.key)).length : 0;
   const rank = { both: 0, mine: 1, theirs: 2 };
   d.active = venues
     .filter((v) => regionStatus(v.regionKey, who) in rank)

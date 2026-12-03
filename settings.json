@@ -9,5 +9,10 @@
     "fallbackWalkKm": 0.65,
     "hubNeedsRooms": true
   },
-  "guests": 140
+  "guests": 140,
+  "regions": {
+    "stage": true,
+    "only": [],
+    "eliminateWhen": "both"
+  }
 }
