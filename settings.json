@@ -14,5 +14,9 @@
     "stage": true,
     "only": [],
     "eliminateWhen": "both"
+  },
+  "venues": {
+    "order": "shuffled",
+    "reviewMismatches": true
   }
 }
