@@ -74,11 +74,11 @@ setInterval(async () => {
   try {
     const [data, votes, config] = await Promise.all([api('/api/data'), api('/api/state'), api('/api/config')]);
     setState(votes);
+    setSettings(config.settings);
     // Biggest decisions first: regions with the most venues lead the deck.
     const withStats = data.regions.map((r) => ({ ...r, stats: regionStats(r, data.venues) })).sort((x, y) => y.stats.count - x.stats.count);
     setData({ venues: data.venues, airports: data.airports, walks: data.walks, regions: withStats });
     setSaving(config.saving);
-    setSettings(config.settings);
     if (!saving) {
       const session = JSON.parse(sessionStorage.getItem(TEST_KEY) || 'null');
       if (session) setState(session);

@@ -8,5 +8,6 @@
     "walkMinutes": 10,
     "fallbackWalkKm": 0.65,
     "hubNeedsRooms": true
-  }
+  },
+  "guests": 140
 }

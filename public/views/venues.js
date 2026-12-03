@@ -11,6 +11,17 @@ import { section, fact, flag, kv, scoreBars, linkChip } from '../components/deta
 import { directionsMap } from '../components/map.js';
 
 // ---------- shared with the other views ----------
+// Whether a venue's largest space holds the guest count in settings: 'fits', 'small', 'unknown' (no capacity
+// on file) or null when no guest count is set.
+export function capacityFit(v) {
+  if (!settings.guests) return null;
+  if (!v.maxCapacity) return 'unknown';
+  return v.maxCapacity >= settings.guests ? 'fits' : 'small';
+}
+const capacityFact = (v) => {
+  const fit = capacityFit(v), n = settings.guests;
+  return fit === 'fits' ? fact(`Fits ${n} guests`, 'good') : fit === 'small' ? fact(`Too small for ${n} guests`, 'bad') : fit === 'unknown' ? fact('Capacity unknown') : null;
+};
 export const lodgingPill = (v) => (v.hasLodging ? `Hotel · ${v.rooms} rooms` : v.hasLodging === false ? 'Event venue · no rooms' : 'Venue');
 export const placeLine = (v) => [v.city, v.region].filter(Boolean).join(' · ');
 export function regionFlag(v) {
@@ -47,7 +58,7 @@ function venueDetail(v) {
   const links = (v.photoLinks || []).filter((u) => typeof u === 'string' && /^https?:/i.test(u));
   const documented = /^documented/i.test(v.indianWeddings || '');
   return [
-    h('div', { class: 'facts' }, fact(lodgingPill(v)), fact(`★ ${fmt(v.score)}`), has(v.estNightlyRate) ? fact(`🛏 ${v.estNightlyRate} / night`) : null, documented ? fact('Indian weddings hosted', 'good') : null, v.fitsAllGuests ? fact('Fits all guests', 'good') : null),
+    h('div', { class: 'facts' }, fact(lodgingPill(v)), fact(`★ ${fmt(v.score)}`), has(v.estNightlyRate) ? fact(`🛏 ${v.estNightlyRate} / night`) : null, documented ? fact('Indian weddings hosted', 'good') : null, capacityFact(v)),
     [mismatchFlag(v), regionFlag(v)].filter(Boolean).map(flag),
     section('About', h('p', { class: 'bio' }, v.summary), has(v.type) ? h('p', { class: 'note' }, v.type) : null),
     section('Estimated nightly rate', h('p', { class: 'bio' }, has(v.estNightlyRate) ? v.estNightlyRate : v.rateNote ? 'No standard nightly rate.' : v.hasLodging ? 'Not researched yet.' : 'No rooms on site; guests would stay nearby.'), rateNote(v.rateNote)),

@@ -1,12 +1,13 @@
 // Regions: the first stage. Like or pass; a region is only eliminated when you both pass.
 import { h } from '../core/dom.js';
-import { regions, venues, regionBy, me } from '../core/store.js';
+import { regions, venues, regionBy, me, settings } from '../core/store.js';
 import { has, avg, fmt, plural } from '../core/format.js';
 import { other, nameOf, regionVote, regionStatus, yesNoLabel } from '../core/votes.js';
 import { defineKind } from '../core/kinds.js';
 import { section, fact, kv, scoreBars } from '../components/detail-parts.js';
 import { dotMap } from '../components/map.js';
 import { openDetail } from '../components/detail-sheet.js';
+import { capacityFit } from './venues.js';
 
 // Summary numbers for a region's card and details, worked out once at start-up.
 export function regionStats(r, venues) {
@@ -17,7 +18,8 @@ export function regionStats(r, venues) {
   const drives = list.map((v) => v.drive?.min).filter((x) => x != null).sort((x, y) => x - y);
   return {
     drive: drives.length ? { median: drives[Math.floor(drives.length / 2)], min: drives[0], max: drives.at(-1), n: drives.length } : null,
-    count: list.length, lodging: list.filter((v) => v.hasLodging).length, fits: list.filter((v) => v.fitsAllGuests).length,
+    count: list.length, lodging: list.filter((v) => v.hasLodging).length,
+    fit: { fits: list.filter((v) => capacityFit(v) === 'fits').length, small: list.filter((v) => capacityFit(v) === 'small').length, unknown: list.filter((v) => capacityFit(v) === 'unknown').length },
     documented: list.filter((v) => /^documented/i.test(v.indianWeddings || '')).length, directories: list.filter((v) => /^listed/i.test(v.indianWeddings || '')).length,
     score: mean('score'), indoor: mean('indoor'), visuals: mean('visuals'), activities: mean('activities'), access: mean('access'),
     rate: rates.length ? `$${Math.min(...rates)}–${Math.max(...rates)} a night` : null, rated: list.filter((v) => has(v.estNightlyRate)).length,
@@ -37,7 +39,7 @@ function regionDetail(r) {
       kv([
         ['Venues', `${s.count} total · ${s.lodging} with rooms on site · ${s.count - s.lodging} event-only or unknown`],
         ['Indian weddings', `${s.documented} documented at the venue · ${s.directories} more listed on Indian-wedding directories`],
-        ['Can fit everyone', s.fits ? `${s.fits} confirmed to fit all guests` : null],
+        ['Fits your guests', settings.guests ? [`${s.fit.fits} fit ${settings.guests} guests`, s.fit.small && `${s.fit.small} too small`, s.fit.unknown && `${s.fit.unknown} capacity unknown`].filter(Boolean).join(' · ') : null],
         ['Nightly rates', s.rate ? `${s.rate} (from the ${s.rated} venues with a researched rate)` : 'Not researched yet'],
         ['Where', s.cities],
       ])
