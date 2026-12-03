@@ -56,7 +56,7 @@ function rateNote(note) {
   return h('p', { class: 'note' }, 'Researched separately: ', text, url ? [' · ', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'source')] : null);
 }
 
-function venueDetail(v) {
+export function venueDetail(v) {
   const links = (v.photoLinks || []).filter((u) => typeof u === 'string' && /^https?:/i.test(u));
   const documented = /^documented/i.test(v.indianWeddings || '');
   return [

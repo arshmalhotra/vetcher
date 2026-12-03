@@ -215,6 +215,25 @@ const server = http.createServer(async (req, res) => {
     // In test mode votes live in the browser tab, so the server refuses them; family data is kept in memory instead.
     if ((p === '/api/vote' || p === '/api/voters') && req.method === 'POST' && !SAVING) return sendJson(res, 403, { error: 'Saving is turned off' });
 
+    // The family portal: what's shared, the rating aspects, and your own ratings (never anyone else's).
+    if (p.startsWith('/api/family') && !me.sub) return sendJson(res, 403, { error: 'The family page needs a personal login' });
+    if (p === '/api/family' && req.method === 'GET') {
+      return sendJson(res, 200, { name: me.name, couple: [state.voters.a, state.voters.b].filter(Boolean), aspects: settings.family.ratingAspects, shared: family.shared, mine: family.ratings[me.sub]?.items || {} });
+    }
+    // POST { item: { kind, key }, scores: { [category]: 1-5 }, notes } saves your rating of one shared item.
+    if (p === '/api/family/rating' && req.method === 'POST') {
+      const { item, scores = {}, notes = '' } = await readBody(req);
+      if (!item || !family.shared.some((s) => s.kind === item.kind && s.key === item.key)) return sendJson(res, 400, { error: 'That isn’t shared' });
+      const categories = settings.family.ratingAspects.map((a) => a.category);
+      const clean = Object.fromEntries(Object.entries(scores).filter(([c, n]) => categories.includes(c) && Number.isInteger(n) && n >= 1 && n <= 5));
+      if (typeof notes !== 'string' || notes.length > 4000) return sendJson(res, 400, { error: 'Notes are too long' });
+      const mine = (family.ratings[me.sub] ??= { name: me.name, items: {} });
+      mine.name = me.name;
+      mine.items[itemId(item)] = { scores: clean, notes: notes.trim(), updated: new Date().toISOString() };
+      saveFamily();
+      return sendJson(res, 200, mine.items);
+    }
+
     // Share with family (the couple only). POST { items: [...], on: true | false } adds or removes items.
     if (p === '/api/shared' && req.method === 'GET') return sendJson(res, 200, family.shared);
     if (p === '/api/shared' && req.method === 'POST') {
@@ -253,6 +272,8 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/')) return sendJson(res, 404, { error: 'Not found' });
     if (p.startsWith('/photos/')) return serveFile(res, PHOTOS_DIR, p.slice('/photos/'.length), 'public, max-age=3600');
     if (p === '/' || p === '/index.html') return servePage(res, 'index.html', base);
+    if (p === '/family') return redirect(res, `${base}/family/`);
+    if (p === '/family/') return servePage(res, 'family.html', base);
     return serveFile(res, PUBLIC_DIR, p.slice(1), 'no-cache');
   } catch (err) {
     sendJson(res, 500, { error: err.message });
