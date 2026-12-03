@@ -15,13 +15,16 @@ import { otherOf, other, nameOf, regionVote, venueVote, eventsOf, clusterVote, c
 import { km, walkText, nearestAirport } from './core/geo.js';
 import { clusterPhotos } from './core/clusters.js';
 import { derive, randomFill } from './core/progress.js';
+import { photoCard } from './components/card.js';
+import { rate, modalOpen, modalKey } from './components/rating.js';
+import { deck, clearDeck, swipeTop, currentCard } from './components/swipe-deck.js';
 import {
   STAGES, STAGE_TITLE, venues, regions, airports, walks, venueBy, regionBy, state, me, saving, D, nav, history,
   setData, setState, setSignedIn, setSaving, setDerived,
 } from './core/store.js';
 
 const app = document.getElementById('app');
-let detailEl = null, modalEl = null, topCard = null;
+let detailEl = null;
 
 // ---------- item lookups shared by cards, details and lists ----------
 const clusterByKey = (key) => D.clusters.find((c) => c.key === key);
@@ -56,135 +59,8 @@ function cardSpec({ kind, key }) {
     flags: [regionFlag(c.hub)].filter(Boolean),
   };
 }
-function makeCard(item) {
-  const spec = cardSpec(item);
-  let index = 0;
-  const photos = spec.photos || [];
-  const img = h('img', { class: 'photo', alt: '', draggable: 'false' });
-  const bars = h('div', { class: 'bars' }, photos.length > 1 ? photos.map(() => h('i')) : []);
-  const shot = h('div', { class: 'shot-label' });
-  const el = h(
-    'div',
-    { class: 'card' },
-    photos.length ? img : h('div', { class: 'placeholder' }, 'No photos yet'),
-    bars,
-    spec.labelled && photos.length ? shot : null,
-    h('div', { class: 'shade' }),
-    h(
-      'div',
-      { class: 'meta' },
-      (spec.flags || []).map((f) => h('div', { class: 'flag' }, '⚑ ' + f)),
-      h('div', { class: 'pill' }, spec.pill),
-      h('h2', {}, spec.title),
-      spec.lines.map((line, i) => h('div', { class: i === 0 ? 'region' : 'sub' }, line))
-    ),
-    h('div', { class: 'stamp yes' }, item.kind === 'venue' ? 'CONSIDER' : 'YES'),
-    h('div', { class: 'stamp no' }, 'NOPE')
-  );
-  const show = (i) => {
-    if (!photos.length) return;
-    index = Math.max(0, Math.min(photos.length - 1, i));
-    img.src = photos[index].url;
-    [...bars.children].forEach((b, n) => b.classList.toggle('on', n === index));
-    shot.textContent = photos[index].label || '';
-    if (photos[index + 1]) new Image().src = photos[index + 1].url;
-  };
-  show(0);
-  return { el, item, step: (d) => show(index + d) };
-}
+const makeCard = (item) => ({ ...photoCard(cardSpec(item), item.kind === 'venue' ? 'CONSIDER' : 'YES'), item });
 
-// ---------- rating ----------
-// Venues: "consider" asks how many events. Everything else is a plain yes / no.
-function askEvents(v, current, onPick, onCancel) {
-  closeModal();
-  const pick = (n) => { closeModal(); onPick(n); };
-  const btn = (n) => h('button', { class: 'num' + (current === n ? ' on' : ''), onclick: () => pick(n) }, String(n));
-  modalEl = h(
-    'div',
-    { class: 'modal-wrap', onclick: (e) => { if (e.target === modalEl) { closeModal(); onCancel?.(); } } },
-    h(
-      'div',
-      { class: 'modal' },
-      h('h3', {}, 'How many events could you see here?'),
-      h('p', {}, v.name),
-      h('div', { class: 'num-group' }, h('div', { class: 'nums' }, btn(1), btn(2), btn(3)), h('small', {}, 'One stop in a walkable cluster of venues')),
-      h('div', { class: 'num-group' }, h('div', { class: 'nums' }, btn(4), btn(5)), h('small', {}, 'Single venue for (nearly) everything. 4 usually means all but the welcome party.')),
-      h('button', { class: 'btn ghost', onclick: () => { closeModal(); onCancel?.(); } }, 'Cancel')
-    )
-  );
-  document.body.append(modalEl);
-}
-function closeModal() {
-  modalEl?.remove();
-  modalEl = null;
-}
-// Resolves a yes/no gesture on an item into a stored vote. Calls done(false) if the person backed out.
-function rate(item, yes, done) {
-  const stage = item.kind + 's';
-  if (item.kind !== 'venue') return castVote(stage, item.key, yes ? 'yes' : 'no').then(() => done(true));
-  if (!yes) return castVote('venues', item.key, { events: 0 }).then(() => done(true));
-  askEvents(venueBy[item.key], eventsOf(me, item.key), (n) => castVote('venues', item.key, { events: n }).then(() => done(true)), () => done(false));
-}
-
-function flyOut(card, yes) {
-  card.leaving = true;
-  card.el.querySelector(yes ? '.stamp.yes' : '.stamp.no').style.opacity = 1;
-  card.el.classList.add('fly');
-  card.el.style.transform = yes ? 'translate(140%, -6%) rotate(24deg)' : 'translate(-140%, -6%) rotate(-24deg)';
-}
-function resetCard(card) {
-  card.el.classList.add('settle');
-  card.el.style.transform = '';
-  card.el.querySelectorAll('.stamp').forEach((s) => (s.style.opacity = 0));
-}
-function swipeTop(yes) {
-  if (!topCard || topCard.leaving || modalEl) return;
-  const card = topCard;
-  const needsModal = card.item.kind === 'venue' && yes;
-  if (!needsModal) flyOut(card, yes);
-  rate(card.item, yes, (voted) => {
-    if (!voted) return resetCard(card);
-    if (needsModal) flyOut(card, yes);
-    setTimeout(render, 260);
-  });
-}
-
-function attachDrag(card) {
-  const el = card.el;
-  let start = null;
-  const yesStamp = el.querySelector('.stamp.yes'), noStamp = el.querySelector('.stamp.no');
-  el.addEventListener('pointerdown', (e) => {
-    if (card.leaving || e.target.closest('.info-btn')) return;
-    start = { x: e.clientX, y: e.clientY };
-    el.setPointerCapture(e.pointerId);
-    el.classList.remove('settle');
-  });
-  el.addEventListener('pointermove', (e) => {
-    if (!start) return;
-    const dx = e.clientX - start.x, dy = e.clientY - start.y;
-    el.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)`;
-    yesStamp.style.opacity = Math.max(0, Math.min(1, dx / 100));
-    noStamp.style.opacity = Math.max(0, Math.min(1, -dx / 100));
-  });
-  const end = (e) => {
-    if (!start) return;
-    const dx = e.clientX - start.x, dy = e.clientY - start.y;
-    start = null;
-    if (Math.hypot(dx, dy) < 8) {
-      // A tap: the bottom of the card opens the details, the rest flips through photos.
-      const r = el.getBoundingClientRect();
-      if (e.clientY > r.bottom - r.height * 0.28) openDetail(card.item);
-      else card.step(e.clientX < r.left + r.width / 2 ? -1 : 1);
-      el.style.transform = '';
-      return;
-    }
-    if (dx > 110) return swipeTop(true);
-    if (dx < -110) return swipeTop(false);
-    resetCard(card);
-  };
-  el.addEventListener('pointerup', end);
-  el.addEventListener('pointercancel', end);
-}
 
 // ---------- swipe view ----------
 function stepper() {
@@ -197,32 +73,23 @@ function testFill(who, label) {
 }
 function swipeView() {
   const now = D.now;
-  const deck = h('div', { class: 'deck' });
-  topCard = null;
+  const box = h('div', { class: 'deck' });
+  clearDeck();
   if (now.stage === 'done') {
-    deck.append(h('div', { class: 'empty' }, h('b', {}, 'That’s everything'), D.clusters.length ? 'You’ve both been through every region, venue and cluster.' : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
-    return h('div', { class: 'deck-view' }, stepper(), deck);
+    box.append(h('div', { class: 'empty' }, h('b', {}, 'That’s everything'), D.clusters.length ? 'You’ve both been through every region, venue and cluster.' : 'No clusters came out of your venue picks, so there is nothing left to vote on.', h('button', { class: 'btn', onclick: () => go('lists') }, 'See the results')));
+    return h('div', { class: 'deck-view' }, stepper(), box);
   }
   if (now.waiting) {
-    deck.append(h('div', { class: 'empty' }, h('b', {}, state.voters[other()] ? `Waiting for ${nameOf(other())}` : 'Waiting for your partner to sign in'), state.voters[other()] ? now.text : 'The second account hasn’t been created yet. The next stage opens once you have both finished this one.', saving ? h('button', { class: 'btn ghost', onclick: async () => { setState(await refreshState()); render(); } }, 'Check again') : h('p', {}, 'Test mode: tap your name to sign out and sign in as the other person, or:'), state.voters[other()] ? testFill(other(), `Test: fill in ${nameOf(other())}’s side at random`) : null));
-    return h('div', { class: 'deck-view' }, stepper(), deck);
+    box.append(h('div', { class: 'empty' }, h('b', {}, state.voters[other()] ? `Waiting for ${nameOf(other())}` : 'Waiting for your partner to sign in'), state.voters[other()] ? now.text : 'The second account hasn’t been created yet. The next stage opens once you have both finished this one.', saving ? h('button', { class: 'btn ghost', onclick: async () => { setState(await refreshState()); render(); } }, 'Check again') : h('p', {}, 'Test mode: tap your name to sign out and sign in as the other person, or:'), state.voters[other()] ? testFill(other(), `Test: fill in ${nameOf(other())}’s side at random`) : null));
+    return h('div', { class: 'deck-view' }, stepper(), box);
   }
-  if (now.items[1]) {
-    const behind = makeCard(now.items[1]);
-    behind.el.classList.add('behind');
-    deck.append(behind.el);
-  }
-  topCard = makeCard(now.items[0]);
-  topCard.el.append(h('button', { class: 'info-btn', 'aria-label': 'Details', onclick: () => openDetail(now.items[0]) }, 'i'));
-  attachDrag(topCard);
-  deck.append(topCard.el);
   const what = now.review ? 'mismatches reviewed' : `${now.stage} done`;
   return h(
     'div',
     { class: 'deck-view' },
     stepper(),
     now.review ? h('div', { class: 'review-note' }, `You and ${nameOf(other())} rated these differently. Have another look, then rate again (the same answer is fine).`) : null,
-    deck,
+    deck(now.items, makeCard, openDetail),
     h('div', { class: 'progress' }, `${now.done} of ${now.total} ${what}`, testFill(me, 'Test: fill in the rest at random')),
     h(
       'div',
@@ -542,23 +409,20 @@ function renderApp() {
 
 document.addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea')) return;
-  if (modalEl) {
-    if (e.key === 'Escape') modalEl.click();
-    else if (/^[1-5]$/.test(e.key)) [...modalEl.querySelectorAll('.num')].find((b) => b.textContent === e.key)?.click();
-    return;
-  }
+  if (modalOpen()) return modalKey(e.key);
   if (detailEl) {
     if (e.key === 'Escape') closeDetail();
     return;
   }
-  if (nav.view !== 'swipe' || !topCard) return;
-  const keys = { ArrowRight: () => swipeTop(true), ArrowLeft: () => swipeTop(false), ' ': () => topCard.step(1), Enter: () => openDetail(topCard.item), i: () => openDetail(topCard.item), z: undo, Backspace: undo };
+  const top = currentCard();
+  if (nav.view !== 'swipe' || !top) return;
+  const keys = { ArrowRight: () => swipeTop(true), ArrowLeft: () => swipeTop(false), ' ': () => top.step(1), Enter: () => openDetail(top.item), i: () => openDetail(top.item), z: undo, Backspace: undo };
   if (keys[e.key]) (e.preventDefault(), keys[e.key]());
 });
 
 // Pick up the other person's progress while you're waiting on them or reading the lists.
 setInterval(async () => {
-  if (!saving || !me || detailEl || modalEl || document.hidden || !(nav.view === 'lists' || D?.now.waiting)) return;
+  if (!saving || !me || detailEl || modalOpen() || document.hidden || !(nav.view === 'lists' || D?.now.waiting)) return;
   const fresh = await api('/api/state').catch(() => null);
   if (fresh && JSON.stringify(fresh) !== JSON.stringify(state)) (setState(fresh), render());
 }, 15000);
