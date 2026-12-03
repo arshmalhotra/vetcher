@@ -1,6 +1,6 @@
 /* Details sheet: facts, sections, scores, tables and maps. */
 
-.detail { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; animation: rise 0.22s ease; }
+.detail { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; max-width: var(--page-width); margin: 0 auto; animation: rise 0.22s ease; }
 .detail .scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .detail .hero { position: relative; height: min(58vh, 480px); }
 .detail .hero .card { border-radius: 0; box-shadow: none; touch-action: pan-y; }
@@ -52,7 +52,6 @@ div.map { z-index: 0; }
 .share-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-size: 13px; font-weight: 700; background: transparent; }
 .share-btn.on { background: var(--yes); border-color: var(--yes); color: #fff; }
 .list .share-btn { margin: 0 2px 12px; }
-.vote-tag.shared { color: var(--accent); border-color: var(--accent); }
 /* What the family thinks (the couple's view of family ratings). */
 .fam-feedback { display: grid; gap: 12px; margin-top: 16px; }
 .fam-one { padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }

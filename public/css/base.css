@@ -12,6 +12,7 @@
   --yes: #2f9e6e;
   --radius: 18px;
   --shadow: 0 10px 30px rgba(60, 40, 20, 0.16);
+  --page-width: 780px; /* the app column, and the details sheet over it */
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -30,7 +31,7 @@ html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); overscroll-behavior: none; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
 h1, h2, h3, p { margin: 0; }
-#app { height: 100dvh; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; }
+#app { height: 100dvh; display: flex; flex-direction: column; max-width: var(--page-width); margin: 0 auto; }
 .top {
   display: flex; align-items: center; gap: 10px;
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;

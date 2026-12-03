@@ -91,9 +91,10 @@ function ratingForm(r, onSaved) {
   notes.value = saved.notes || '';
   const saveBtn = h('button', { class: 'btn', onclick: save });
   const paint = () => {
+    // Every category needs a score before it can be saved; notes are optional.
     const missing = fam.aspects.filter((a) => !scores[a.category]).length;
-    saveBtn.disabled = missing === fam.aspects.length;
-    saveBtn.textContent = missing && missing < fam.aspects.length ? `Save (${plural(missing, 'score')} to go)` : 'Save';
+    saveBtn.disabled = missing > 0;
+    saveBtn.textContent = missing ? `Save (${plural(missing, 'score')} to go)` : 'Save';
   };
   const aspect = (a) => {
     const btns = [1, 2, 3, 4, 5].map((n) => h('button', { class: 'score-btn' + (scores[a.category] === n ? ' on' : ''), 'aria-label': `${a.category} ${n} of 5`, onclick: () => { scores[a.category] = n; btns.forEach((b, i) => b.classList.toggle('on', i + 1 === n)); status.textContent = ''; paint(); } }, String(n)));

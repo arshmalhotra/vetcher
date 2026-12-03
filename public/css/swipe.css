@@ -41,3 +41,10 @@
 
 /* The demo's "fill in the rest" button (a proper button rather than the test-mode link). */
 .demo-fill { padding: 7px 14px; font-size: 13px; margin-top: 2px; }
+
+/* On bigger screens, don't let the card grow taller than it's useful: a tall, narrow card crops the (mostly
+   landscape) photos. The column stays centred instead. */
+@media (min-width: 560px) {
+  .deck-view { justify-content: center; }
+  .deck { flex: 1 1 auto; max-height: 720px; }
+}

@@ -77,11 +77,12 @@ function devLogin(req, res, settings) {
   const url = new URL(req.url, 'http://localhost');
   const back = url.searchParams.get('return') || `${settings.basePath}/`;
   const as = url.searchParams.get('as');
-  if (as === 'out') return res.writeHead(302, { 'set-cookie': sessionCookie('', 0), location: `${settings.basePath}/dev-login` }).end();
+  const https = req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https';
+  if (as === 'out') return res.writeHead(302, { 'set-cookie': sessionCookie('', 0, https), location: `${settings.basePath}/dev-login` }).end();
   if (as && DEV_GUESTS[as]) {
     const g = DEV_GUESTS[as], now = Math.floor(Date.now() / 1000);
     const token = signToken({ ...(g.sub ? { sub: g.sub, guests: [g.sub] } : {}), name: g.name, tags: g.tags, iat: now, exp: now + 30 * 86400 }, SECRET);
-    return res.writeHead(302, { 'set-cookie': sessionCookie(token, 30 * 86400), location: back.startsWith('/') ? back : '/' }).end();
+    return res.writeHead(302, { 'set-cookie': sessionCookie(token, 30 * 86400, https), location: back.startsWith('/') ? back : '/' }).end();
   }
   const links = Object.entries(DEV_GUESTS).map(([k, g]) => `<li><a href="?as=${k}&return=${encodeURIComponent(back)}">${g.name}</a> <small>${g.tags.join(', ') || 'no tags'}</small></li>`).join('');
   res.writeHead(200, { 'content-type': MIME['.html'] }).end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Test login</title>
@@ -230,6 +231,7 @@ const server = http.createServer(async (req, res) => {
       if (!item || !family.shared.some((s) => s.kind === item.kind && s.key === item.key)) return sendJson(res, 400, { error: 'That isn’t shared' });
       const categories = settings.family.ratingAspects.map((a) => a.category);
       const clean = Object.fromEntries(Object.entries(scores).filter(([c, n]) => categories.includes(c) && Number.isInteger(n) && n >= 1 && n <= 5));
+      if (categories.some((c) => !(c in clean))) return sendJson(res, 400, { error: 'Every category needs a score (notes are optional)' });
       if (typeof notes !== 'string' || notes.length > 4000) return sendJson(res, 400, { error: 'Notes are too long' });
       const mine = (family.ratings[me.sub] ??= { name: me.name, items: {} });
       mine.name = me.name;
