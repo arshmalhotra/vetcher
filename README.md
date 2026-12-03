@@ -99,7 +99,6 @@ around: for example, changing `clusters.maxEventsPerVenue` re-sorts venues you'v
 | `private/` | Git-ignored. Local-only files: coordinates and travel times you keep to yourself (`geocodes.local.json`, `travel.local.json`, read by the server only) and extra search engines for the photo script (`search-engines.mjs`). |
 | `data/votes.json` | Accounts and both people's votes. Only written in real mode. Delete it to start over. |
 | `data/family.json` | What you shared with family and their ratings (token login only). Only written in real mode. |
-| `docs/login-handoff.md` | How the wedding website tells Vetcher who is signed in. |
 | `server.js`, `lib/` | The server and the data loading it shares with the scripts. |
 | `public/` | The web app (see below). |
 | `scripts/` | Geocoding, travel times and the photo pipeline. |
@@ -136,7 +135,7 @@ To add something new to vote on, write a view that calls `defineKind()` (see the
 
 Inside the wedding website, Vetcher also lets both families weigh in on your shortlist. This needs token login
 (`auth.mode: "token"`): the wedding site signs people in and Vetcher reads who they are from its cookie, as
-described in [docs/login-handoff.md](docs/login-handoff.md). Access is by tags on each guest:
+described below. Access is by tags on each guest:
 
 | Page | Tag | What it is |
 | --- | --- | --- |
@@ -152,6 +151,12 @@ described in [docs/login-handoff.md](docs/login-handoff.md). Access is by tags o
   list rows show how many rated and the average.
 - **The demo:** you play one partner and the app plays the other, filling in their side of each stage as soon as you
   finish yours. A button fills in the rest of a stage at random. Nothing is saved, and it never sees your votes.
+
+**The login cookie** (what the other site must set): a cookie named `session` (`Path=/`, `HttpOnly`, `Secure`,
+`SameSite=Lax`) holding a JWT signed with HMAC-SHA256 using the shared `SESSION_SECRET`. Its payload is
+`{ sub, guests, name, tags, iat, exp }`: `sub` is the signed-in person's ID (matched against `auth.couple`), `tags`
+decides what they can open, and `exp` is when it expires. Not signed in or expired → redirect to `auth.loginUrl`
+with `?return=<the page>`; signed in without the right tag → a "not available" page.
 
 Running it with token login:
 

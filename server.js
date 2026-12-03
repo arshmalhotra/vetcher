@@ -27,7 +27,7 @@ const VOTERS = ['a', 'b'];
 // ---------- who is signing in ----------
 // settings auth.mode "names": the original two-account sign-in (type your name), everything open.
 // auth.mode "token": the wedding site's signed `session` cookie decides who you are and what you can open
-// (docs/login-handoff.md). DEV_LOGIN=1 adds a stand-in login page for testing; never enable it when deployed.
+// (README: Family portal and demo). DEV_LOGIN=1 adds a stand-in login page for testing; never enable it when deployed.
 const DEV_LOGIN = process.env.DEV_LOGIN === '1';
 const SECRET = process.env.SESSION_SECRET || (DEV_LOGIN ? randomBytes(32).toString('hex') : '');
 const DEV_GUESTS = {

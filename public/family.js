@@ -1,6 +1,6 @@
 // The family portal (/family/): rate the venues and clusters the couple shared, on the aspects in settings.json
 // (family.ratingAspects), with notes. Only the couple sees the answers. Needs token login, since that's how one
-// family member is told from another (docs/login-handoff.md).
+// family member is told from another (README: Family portal and demo).
 //
 // Two screens: the list of shared items, and one item's page (photos, details, your rating). The item on show
 // is in the URL hash (#venue:<key>), so the phone's back button works.
