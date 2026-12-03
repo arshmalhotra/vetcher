@@ -1,4 +1,4 @@
-# Venue Tinder: a small Node server with no dependencies.
+# Vetcher: a small Node server with no dependencies.
 # Photos and saved votes are mounted as volumes (see docker-compose.yml), so the image stays tiny.
 FROM node:22-alpine
 WORKDIR /app

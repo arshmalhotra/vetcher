@@ -1,7 +1,7 @@
 // Talking to the server, or to the tab-only test session when saving is off.
 import { state, saving } from './store.js';
 
-export const TEST_KEY = 'venueTinder.testSession.v2';
+export const TEST_KEY = 'vetcher.testSession';
 // Where "who is signed in" is remembered: for good in real mode, for this tab only in test mode.
 export const storage = () => (saving ? localStorage : sessionStorage);
 

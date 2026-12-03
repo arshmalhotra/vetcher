@@ -10,8 +10,9 @@ const sameName = (x, y) => x.trim().toLowerCase() === y.trim().toLowerCase();
 // Sign in as 'a' or 'b' on this device, or out with null.
 export function setMe(id) {
   setSignedIn(id);
-  if (id) storage().setItem('venueTinder.me', id);
-  else storage().removeItem('venueTinder.me');
+  if (id) storage().setItem('vetcher.me', id);
+  else storage().removeItem('vetcher.me');
+  storage().removeItem('venueTinder.me'); // from before the app was renamed
   history.length = 0;
   nav.view = 'swipe';
   render();
@@ -50,7 +51,7 @@ export function signInView() {
         }
       },
     },
-    h('h1', {}, '💍 Venue Tinder'),
+    h('h1', {}, '💍 Vetcher'),
     h('p', {}, 'Regions first, then venues, then clusters. Vote separately and see where you agree.'),
     input,
     button,

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Venue Tinder server. No dependencies: `node server.js`, then open the printed URL.
+// Vetcher server. No dependencies: `node server.js`, then open the printed URL.
 // Serves the web app and the data (venues.json + regions.json + geocodes + photos) and, when saving
 // is on, stores both people's votes in data/votes.json.
 
@@ -149,7 +149,7 @@ try {
 }
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`\nVenue Tinder is running\n\n  On this computer:   http://localhost:${PORT}`);
+  console.log(`\nVetcher is running\n\n  On this computer:   http://localhost:${PORT}`);
   for (const list of Object.values(os.networkInterfaces())) {
     for (const net of list || []) {
       if (net.family === 'IPv4' && !net.internal) console.log(`  On the network:     http://${net.address}:${PORT}`);

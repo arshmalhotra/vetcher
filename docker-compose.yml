@@ -1,7 +1,7 @@
 services:
-  venue-tinder:
+  vetcher:
     build: .
-    container_name: venue-tinder
+    container_name: vetcher
     restart: unless-stopped
     ports:
       - "4321:4321"

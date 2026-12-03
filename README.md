@@ -1,4 +1,4 @@
-# Venue Tinder
+# Vetcher
 
 A Tinder-like way to find the right wedding venue for you and your partner. You each vote on your own, in up to
 three stages, and see where you agree.

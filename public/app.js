@@ -1,4 +1,4 @@
-// Venue Tinder front end. Plain DOM and native ES modules, no build step.
+// Vetcher front end. Plain DOM and native ES modules, no build step.
 //
 // Three stages, each person voting separately:
 //   1. Regions   like / pass. A region is only eliminated when both people pass on it.
@@ -84,7 +84,8 @@ setInterval(async () => {
       if (session) setState(session);
     }
     const fromLink = new URLSearchParams(location.search).get('me');
-    setSignedIn(['a', 'b'].includes(fromLink) ? fromLink : storage().getItem('venueTinder.me'));
+    // (venueTinder.me is where this was remembered before the app was renamed.)
+    setSignedIn(['a', 'b'].includes(fromLink) ? fromLink : storage().getItem('vetcher.me') ?? storage().getItem('venueTinder.me'));
     setRenderer(renderApp);
     render();
   } catch (err) {

@@ -8,7 +8,7 @@ import { computeClusters } from './clusters.js';
 
 // A stable pseudo-random number per venue, so a shuffled deck doesn't jump around between sessions.
 // With `who`, each person gets their own order; without, everyone gets the same one. Change SHUFFLE_SEED to reshuffle.
-const SHUFFLE_SEED = 'venue-tinder-1';
+const SHUFFLE_SEED = 'vetcher-1';
 export function shuffleRank(key, who = '') {
   let h = 2166136261;
   for (const ch of SHUFFLE_SEED + who + key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
