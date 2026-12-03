@@ -8,6 +8,7 @@ three stages, and see where you agree.
 ```sh
 npm start            # test mode: nothing is saved
 npm run start:save   # real mode: votes are saved to data/votes.json
+npm run preview      # starts from what's saved in data/, but saves nothing (and turns on the test login)
 ```
 
 Open the URL it prints (port 4321; set `PORT` to change it). No dependencies to install. Needs Node 18+.

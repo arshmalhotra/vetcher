@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node server.js",
     "start:save": "SAVE=1 node server.js",
+    "preview": "PREVIEW=1 DEV_LOGIN=1 node server.js",
     "photos": "node scripts/fetch-photos.mjs",
     "geocode": "node scripts/geocode.mjs",
     "travel": "node scripts/travel.mjs"

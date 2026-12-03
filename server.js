@@ -19,6 +19,9 @@ const VOTES_FILE = path.join(DATA_DIR, 'votes.json');
 // Saving is OFF unless the server is started with SAVE=1 (npm run start:save).
 // While it is off the server stores nothing and every browser tab keeps its own throwaway session.
 const SAVING = process.env.SAVE === '1';
+// PREVIEW=1 (with saving off): start from what's saved in data/ (your real votes, sharing, family ratings) but
+// still write nothing. Votes you change stay in the browser tab; sharing and ratings stay in memory until restart.
+const PREVIEW = !SAVING && process.env.PREVIEW === '1';
 const VOTERS = ['a', 'b'];
 
 // ---------- who is signing in ----------
@@ -97,7 +100,7 @@ const STAGES = Object.keys(VALID);
 // state = { voters: { a: "Name", b: "Name" }, regions: { a: { [key]: vote }, b: {} }, venues: {...}, clusters: {...} }
 const emptyVotes = () => ({ a: {}, b: {} });
 let state = { voters: { a: '', b: '' }, regions: emptyVotes(), venues: emptyVotes(), clusters: emptyVotes() };
-if (SAVING && existsSync(VOTES_FILE)) state = { ...state, ...JSON.parse(readFileSync(VOTES_FILE, 'utf8')) };
+if ((SAVING || PREVIEW) && existsSync(VOTES_FILE)) state = { ...state, ...JSON.parse(readFileSync(VOTES_FILE, 'utf8')) };
 function writeJson(file, value) {
   mkdirSync(DATA_DIR, { recursive: true });
   writeFileSync(file + '.tmp', JSON.stringify(value, null, 1));
@@ -112,7 +115,7 @@ const saveState = () => writeJson(VOTES_FILE, state);
 // In test mode this lives in memory only (until the server restarts).
 const FAMILY_FILE = path.join(DATA_DIR, 'family.json');
 let family = { shared: [], ratings: {} };
-if (SAVING && existsSync(FAMILY_FILE)) family = { ...family, ...JSON.parse(readFileSync(FAMILY_FILE, 'utf8')) };
+if ((SAVING || PREVIEW) && existsSync(FAMILY_FILE)) family = { ...family, ...JSON.parse(readFileSync(FAMILY_FILE, 'utf8')) };
 const saveFamily = () => SAVING && writeJson(FAMILY_FILE, family);
 const itemId = (i) => `${i.kind}:${i.key}`;
 
@@ -305,5 +308,5 @@ server.listen(PORT, '0.0.0.0', () => {
       if (net.family === 'IPv4' && !net.internal) console.log(`  On the network:     http://${net.address}:${PORT}`);
     }
   }
-  console.log(SAVING ? `\nVotes are saved to ${path.relative(ROOT, VOTES_FILE)}\n` : '\nTEST MODE: nothing is saved. Start with SAVE=1 (npm run start:save) to keep votes.\n');
+  console.log(SAVING ? `\nVotes are saved to ${path.relative(ROOT, VOTES_FILE)}\n` : PREVIEW ? `\nPREVIEW: starting from what's saved in ${path.relative(ROOT, DATA_DIR)}/, but nothing is saved.\n` : '\nTEST MODE: nothing is saved. Start with SAVE=1 (npm run start:save) to keep votes.\n');
 });
