@@ -15,7 +15,7 @@
 import { h } from './core/dom.js';
 import { api, save, storage, TEST_KEY } from './core/api.js';
 import { render, setRenderer, go } from './core/ui.js';
-import { state, me, saving, D, nav, who, setData, setState, setSignedIn, setSaving, setDerived, setSettings, setWho, setShared } from './core/store.js';
+import { state, me, saving, D, nav, who, setData, setState, setSignedIn, setSaving, setDerived, setSettings, setWho, setShared, setFeedback } from './core/store.js';
 import { undo } from './core/votes.js';
 import { derive } from './core/progress.js';
 import { modalOpen, modalKey } from './components/rating.js';
@@ -96,7 +96,10 @@ setInterval(async () => {
       // The wedding site already told the server who you are. Name your account after you the first time.
       setSignedIn(who.voter);
       if (who.voter && !state.voters[who.voter]) setState(await save('/api/voters', { [who.voter]: who.name }));
-      if (canShare()) setShared(await api('/api/shared'));
+      if (canShare()) {
+        setShared(await api('/api/shared'));
+        setFeedback(await api('/api/feedback'));
+      }
     } else {
       const fromLink = new URLSearchParams(location.search).get('me');
       // (venueTinder.me is where this was remembered before the app was renamed.)

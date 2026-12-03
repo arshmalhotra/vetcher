@@ -234,6 +234,9 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, mine.items);
     }
 
+    // Everyone's ratings, for the couple.
+    if (p === '/api/feedback' && req.method === 'GET') return sendJson(res, 200, family.ratings);
+
     // Share with family (the couple only). POST { items: [...], on: true | false } adds or removes items.
     if (p === '/api/shared' && req.method === 'GET') return sendJson(res, 200, family.shared);
     if (p === '/api/shared' && req.method === 'POST') {

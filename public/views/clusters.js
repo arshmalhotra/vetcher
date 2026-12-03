@@ -12,6 +12,7 @@ import { dotMap } from '../components/map.js';
 import { openDetail } from '../components/detail-sheet.js';
 import { placeLine, regionFlag, gettingThere } from './venues.js';
 import { canShare, isShared, shareButton } from '../components/share.js';
+import { feedbackSection } from '../components/feedback.js';
 
 function clusterDetail(c) {
   const hub = c.hub, o = other();
@@ -23,6 +24,7 @@ function clusterDetail(c) {
     h('div', { class: 'facts' }, fact(plural(all.length, 'venue')), hub.hasLodging ? fact(`Stay at ${hub.name}`) : null, has(hub.estNightlyRate) ? fact(`🛏 ${hub.estNightlyRate} / night`) : null, fact(`All within ${allReal ? '' : '~'}${far} min walk`, 'good')),
     regionFlag(hub) ? flag(regionFlag(hub)) : null,
     shareButton('cluster', c),
+    feedbackSection({ kind: 'cluster', key: c.key }),
     section('About', h('p', { class: 'bio' }, `${hub.hasLodging ? `Everyone stays at ${hub.name} (${hub.rooms} rooms)` : `Centred on ${hub.name} (no rooms on site)`} and walks to ${c.members.length === 1 ? c.members[0].venue.name : `${c.members.length} other venues`}, the farthest about ${far} minutes away. Between them you rated enough space for ${total(me)} events (you) and ${total(o)} (${nameOf(o)}).`), h('p', { class: 'bio' }, hub.summary)),
     section(
       'Venues and how many events you each picked',

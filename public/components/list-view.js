@@ -6,6 +6,7 @@ import { other, nameOf, voteClass } from '../core/votes.js';
 import { kinds, getItem, cardSpec, voteOn, voteLabel } from '../core/kinds.js';
 import { openDetail } from './detail-sheet.js';
 import { canShare, isShared } from './share.js';
+import { feedbackTag } from './feedback.js';
 
 // Your partner's answer only shows on things you have already voted on yourself.
 function voteTags(item) {
@@ -15,7 +16,7 @@ function voteTags(item) {
     const text = hidden ? 'hidden until you vote' : voteLabel(item, v);
     return h('span', { class: 'vote-tag ' + (hidden ? '' : voteClass(v)) }, `${nameOf(who)}: ${text}`);
   };
-  return h('div', { class: 'votes' }, tag(me), tag(other()), canShare() && isShared(item) ? h('span', { class: 'vote-tag shared' }, 'Shared') : null);
+  return h('div', { class: 'votes' }, tag(me), tag(other()), canShare() && isShared(item) ? h('span', { class: 'vote-tag shared' }, 'Shared') : null, feedbackTag(item));
 }
 
 export function listRow(item) {

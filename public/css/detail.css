@@ -53,3 +53,11 @@ div.map { z-index: 0; }
 .share-btn.on { background: var(--yes); border-color: var(--yes); color: #fff; }
 .list .share-btn { margin: 0 2px 12px; }
 .vote-tag.shared { color: var(--accent); border-color: var(--accent); }
+/* What the family thinks (the couple's view of family ratings). */
+.fam-feedback { display: grid; gap: 12px; margin-top: 16px; }
+.fam-one { padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.fam-who { display: flex; justify-content: space-between; align-items: baseline; }
+.fam-who small { color: var(--muted); font-size: 12px; }
+.fam-scores { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.fam-notes { margin-top: 8px; font-size: 15px; line-height: 1.45; }
+.vote-tag.family { color: var(--yes); border-color: var(--yes); }

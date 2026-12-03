@@ -10,6 +10,7 @@ import { defineKind } from '../core/kinds.js';
 import { section, fact, flag, kv, scoreBars, linkChip } from '../components/detail-parts.js';
 import { directionsMap } from '../components/map.js';
 import { canShare, isShared, setSharing, shareButton } from '../components/share.js';
+import { feedbackSection } from '../components/feedback.js';
 import { render } from '../core/ui.js';
 
 // ---------- shared with the other views ----------
@@ -63,6 +64,7 @@ export function venueDetail(v) {
     h('div', { class: 'facts' }, fact(lodgingPill(v)), fact(`★ ${fmt(v.score)}`), has(v.estNightlyRate) ? fact(`🛏 ${v.estNightlyRate} / night`) : null, documented ? fact('Indian weddings hosted', 'good') : null, capacityFact(v)),
     [mismatchFlag(v), regionFlag(v)].filter(Boolean).map(flag),
     shareButton('venue', v),
+    feedbackSection({ kind: 'venue', key: v.key }),
     section('About', h('p', { class: 'bio' }, v.summary), has(v.type) ? h('p', { class: 'note' }, v.type) : null),
     section('Estimated nightly rate', h('p', { class: 'bio' }, has(v.estNightlyRate) ? v.estNightlyRate : v.rateNote ? 'No standard nightly rate.' : v.hasLodging ? 'Not researched yet.' : 'No rooms on site; guests would stay nearby.'), rateNote(v.rateNote)),
     gettingThere(v),
