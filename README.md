@@ -32,7 +32,7 @@ Each stage opens once **both** people have finished the one before.
 3. **Clusters** — generated from your picks. Every venue with rooms that at least one of you put in the 1–3 pile
    becomes a hub, joined by every other venue you'd both hold at least one event at within a 10 minute walk.
    Walking times are real walking routes from `travel.json`; where a pair has no route on file it falls back to
-   650 m straight-line (`WALK_MIN` and `WALK_KM` in `public/app.js`). A + B and B + A both appear, once per hub.
+   650 m straight-line (`WALK_MIN` and `WALK_KM` in `public/core/geo.js`). A + B and B + A both appear, once per hub.
    Yes or no.
 
 Swipe right / left or use the buttons; tap the sides of a photo to flip through; tap the name or **i** for details.
@@ -56,7 +56,9 @@ Tap anything to re-read it and change your vote. Your partner's answer is hidden
 | `muse/` | Hand-picked photo links (`photos.json`) and links reviewed and rejected (`rejected-photos.json`), both read by `npm run photos`. |
 | `private/` | Git-ignored. Local-only files: coordinates and travel times you keep to yourself (`geocodes.local.json`, `travel.local.json`, read by the server only) and extra search engines for the photo script (`search-engines.mjs`). |
 | `data/votes.json` | Accounts and both people's votes. Only written in real mode. Delete it to start over. |
-| `server.js`, `public/`, `lib/`, `scripts/` | The app. |
+| `server.js`, `lib/` | The server and the data loading it shares with the scripts. |
+| `public/` | The web app (see below). |
+| `scripts/` | Geocoding, travel times and the photo pipeline. |
 
 ## On a fresh clone
 
@@ -68,6 +70,22 @@ npm run photos -- --restore
 ```
 
 Links that have since died are listed at the end; `npm run photos` refills those sets from the hand-picked links.
+
+## How the front end is laid out
+
+Plain DOM and native ES modules, so there is no build step: the browser loads `public/app.js` and follows its
+imports.
+
+| Path | What's in it |
+| --- | --- |
+| `app.js` | The shell: loads the data, draws the header and the current screen, keyboard shortcuts. |
+| `core/` | No DOM beyond the `h()` helper. `store.js` holds the shared state (read the live exports, change it with the setters), `votes.js` reads and casts votes, `progress.js` works out each person's stage and what's left, `clusters.js` and `geo.js` build clusters and walking/driving times, `kinds.js` is the registry the three views fill in, `api.js` talks to the server, `ui.js` is the render loop. |
+| `components/` | Reusable pieces: `card.js` (photo card), `swipe-deck.js` (drag to vote), `rating.js` (the events prompt), `detail-sheet.js` and `detail-parts.js` (the details sheet), `list-view.js` (tabbed lists), `stepper.js`, `map.js`. |
+| `views/` | `regions.js`, `venues.js` and `clusters.js` each register one kind of item: its card, details, list line and list tabs. `sign-in.js`, `swipe.js` and `lists.js` are the screens. |
+| `css/` | One stylesheet per screen or component, loaded in order from `index.html`. |
+
+To add something new to vote on, write a view that calls `defineKind()` (see the comment at the top of
+`core/kinds.js`) and give it a stage in `core/progress.js`.
 
 ## After changing venues.json
 
