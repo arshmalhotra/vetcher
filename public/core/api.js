@@ -5,8 +5,10 @@ export const TEST_KEY = 'vetcher.testSession';
 // Where "who is signed in" is remembered: for good in real mode, for this tab only in test mode.
 export const storage = () => (saving ? localStorage : sessionStorage);
 
+// Paths are written from the app's root ('/api/state'); the leading slash is dropped so they resolve against the
+// page's <base href>, which is wherever the app is served from (settings basePath).
 export const api = async (path, body) => {
-  const res = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const res = await fetch(path.replace(/^\//, ''), body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
   return res.json();
 };

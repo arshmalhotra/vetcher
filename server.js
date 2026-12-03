@@ -46,7 +46,7 @@ function getData() {
   if (stamp !== cache.stamp) {
     const manifest = existsSync(MANIFEST_FILE) ? JSON.parse(readFileSync(MANIFEST_FILE, 'utf8')) : {};
     const geo = loadGeocodes({ local: true });
-    const photos = (key) => (manifest[key]?.photos || []).map((p) => ({ url: `/photos/${key}/${p.file}`, src: p.src }));
+    const photos = (key) => (manifest[key]?.photos || []).map((p) => ({ url: `photos/${key}/${p.file}`, src: p.src })); // relative to <base href>
     const travel = loadTravel({ local: true });
     const rates = loadRates();
     // Travel times are only used while they still match the venue's current location.
@@ -82,6 +82,15 @@ function sendJson(res, code, body) {
   res.end(JSON.stringify(body));
 }
 
+const redirect = (res, to) => res.writeHead(302, { location: to }).end();
+const notFound = (res) => res.writeHead(404).end('Not found');
+
+// An HTML page with its <base href> pointed at basePath, so its relative URLs work wherever the app is served.
+function servePage(res, file, base) {
+  const html = readFileSync(path.join(PUBLIC_DIR, file), 'utf8').replace('<base href="/" />', `<base href="${base}/" />`);
+  res.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' }).end(html);
+}
+
 function serveFile(res, baseDir, relPath, cacheControl) {
   const file = path.normalize(path.join(baseDir, relPath));
   if (!file.startsWith(baseDir + path.sep) || !existsSync(file) || !statSync(file).isFile()) {
@@ -103,7 +112,14 @@ async function readBody(req) {
 
 const server = http.createServer(async (req, res) => {
   try {
-    const p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    let p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    // Everything lives under settings basePath (e.g. /vetcher when it runs inside the wedding website).
+    const base = loadSettings().basePath;
+    if (base) {
+      if (p === base) return redirect(res, base + '/');
+      if (!p.startsWith(base + '/')) return notFound(res);
+      p = p.slice(base.length);
+    }
 
     if (p === '/api/data' && req.method === 'GET') return sendJson(res, 200, getData());
     if (p === '/api/config' && req.method === 'GET') return sendJson(res, 200, { saving: SAVING, settings: loadSettings() });
@@ -132,7 +148,8 @@ const server = http.createServer(async (req, res) => {
 
     if (p.startsWith('/api/')) return sendJson(res, 404, { error: 'Not found' });
     if (p.startsWith('/photos/')) return serveFile(res, PHOTOS_DIR, p.slice('/photos/'.length), 'public, max-age=3600');
-    return serveFile(res, PUBLIC_DIR, p === '/' ? 'index.html' : p.slice(1), 'no-cache');
+    if (p === '/' || p === '/index.html') return servePage(res, 'index.html', base);
+    return serveFile(res, PUBLIC_DIR, p.slice(1), 'no-cache');
   } catch (err) {
     sendJson(res, 500, { error: err.message });
   }

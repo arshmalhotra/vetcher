@@ -1,4 +1,5 @@
 {
+  "basePath": "",
   "events": {
     "max": 5
   },
