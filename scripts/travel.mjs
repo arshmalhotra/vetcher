@@ -7,7 +7,6 @@
 import { writeFileSync, renameSync } from 'node:fs';
 import { loadVenues, loadRegions, loadGeocodes, loadAirports, loadTravel, km, TRAVEL_FILE } from '../lib/venues.mjs';
 
-const MINOR_AIRPORTS = ['STS', 'SAF', 'MRY', 'CHO', 'FLG', 'SWF', 'HPN', 'ISP', 'TVC', 'YTZ', 'ELM'];
 const geo = loadGeocodes();
 const airports = loadAirports();
 const venues = loadVenues().map((v) => ({ ...v, at: geo[v.key]?.lat != null ? [geo[v.key].lat, geo[v.key].lng] : null })).filter((v) => v.at);
@@ -74,7 +73,8 @@ async function drives() {
   for (const v of venues) {
     if (out.drives[v.key]) continue;
     let codes = (regions[v.regionKey].airports || []).filter((c) => airports[c]);
-    if (codes.some((c) => !MINOR_AIRPORTS.includes(c))) codes = codes.filter((c) => !MINOR_AIRPORTS.includes(c));
+    const minor = (c) => airports[c][3] === 'minor'; // small regional airports only count when there's nothing bigger
+    if (codes.some((c) => !minor(c))) codes = codes.filter((c) => !minor(c));
     if (!codes.length) continue;
     const code = codes.sort((x, y) => km(v.at, airports[x].slice(1)) - km(v.at, airports[y].slice(1)))[0];
     const r = await osrm('car', 'route', [airports[code].slice(1), v.at], 'overview=false');

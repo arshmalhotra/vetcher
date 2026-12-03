@@ -3,7 +3,6 @@ import { walks, airports, regionBy } from './store.js';
 
 export const WALK_MIN = 10; // longest walk, in minutes of real walking route, for two venues to share a cluster
 export const WALK_KM = 0.65; // fallback when no walking route is on file: straight-line distance treated as walkable
-export const MINOR_AIRPORTS = ['STS', 'SAF', 'MRY', 'CHO', 'FLG', 'SWF', 'HPN', 'ISP', 'TVC', 'YTZ', 'ELM'];
 
 export function km(a, b) {
   const rad = Math.PI / 180, dLat = (b[0] - a[0]) * rad, dLng = (b[1] - a[1]) * rad;
@@ -24,7 +23,9 @@ export const walkText = (w) => `${w.real ? '' : '~'}${w.min} min walk`;
 export function nearestAirport(v) {
   const region = regionBy[v.regionKey];
   let codes = (region.airports || []).filter((c) => airports[c]);
-  if (codes.some((c) => !MINOR_AIRPORTS.includes(c))) codes = codes.filter((c) => !MINOR_AIRPORTS.includes(c));
+  // Small regional airports (marked "minor" in lib/airports.json) only count when the region has nothing bigger.
+  const minor = (c) => airports[c][3] === 'minor';
+  if (codes.some((c) => !minor(c))) codes = codes.filter((c) => !minor(c));
   if (!codes.length) return null;
   if (v.drive) return { code: v.drive.airport, name: airports[v.drive.airport]?.[0], minutes: v.drive.min, miles: Math.round(v.drive.km * 0.621), real: true };
   if (v.lat == null) return { code: codes[0], name: airports[codes[0]][0] };
