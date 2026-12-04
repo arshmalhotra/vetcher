@@ -235,3 +235,8 @@ The maps load tiles from OpenStreetMap and Google Maps, so the browser needs int
 - Maps drawn with [Leaflet](https://leafletjs.com/) (BSD 2-Clause), bundled in `public/vendor/`.
 - Photos belong to the venues and photographers who published them. They aren't redistributed here; the
   manifest only records where each one came from.
+
+## License
+
+The code is under the [MIT License](LICENSE). It doesn't cover the venue information, map data or photos described
+under Credits, which stay with their owners and licenses.
